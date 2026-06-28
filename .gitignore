@@ -1,2 +1,5 @@
-# Local Netlify folder
-.netlify
+backend/
+node_modules/
+.env
+*.log
+.DS_Store
