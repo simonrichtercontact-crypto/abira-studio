@@ -4360,7 +4360,21 @@ function openApptView(id) {
   document.getElementById('apptModalTitle').textContent = 'Termin bearbeiten';
   document.getElementById('apptClient').value = appt.clientName;
   populateApptServiceDropdown();
-  document.getElementById('apptService').value = appt.serviceId;
+  // Try serviceId first; fallback: match by name for AI-booked appointments
+  if (appt.serviceId) {
+    document.getElementById('apptService').value = appt.serviceId;
+  } else if (appt.serviceName) {
+    const services = getServices();
+    const match = services.find(s =>
+      s.name && appt.serviceName &&
+      s.name.toLowerCase().trim() === appt.serviceName.toLowerCase().trim()
+    );
+    if (match) document.getElementById('apptService').value = match.id;
+  }
+  // Also fill notes with WhatsApp info if empty
+  if (!appt.notes && appt.source === 'whatsapp') {
+    document.getElementById('apptNotes').value = 'Via WhatsApp gebucht';
+  }
   const tog = document.getElementById('apptNewToggle'); if(tog) tog.dataset.on = appt.isNew?'true':'false';
   document.getElementById('apptDate').value = appt.date;
   document.getElementById('apptManualTime').value = appt.time;
