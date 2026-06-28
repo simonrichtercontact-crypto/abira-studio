@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Termin buchen – Abira</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #8B5CF6; --primary-dark: #7C3AED; --accent: #EC4899;
+      --success: #10B981; --danger: #EF4444; --warning: #F59E0B;
+      --bg: #0A0A14; --surface: #12121F; --surface-2: #1A1A2E;
+      --text: #F0F0FF; --text-muted: #8888AA;
+      --border: rgba(139,92,246,0.2); --radius: 12px; --t: 0.2s ease;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 99px; }
+
+    /* HEADER */
+    .bk-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 50; }
+    .bk-logo { font-size: 20px; font-weight: 800; background: linear-gradient(135deg, #A78BFA, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .bk-salon-name { font-size: 14px; color: var(--text-muted); margin-left: auto; }
+
+    /* LAYOUT */
+    .bk-wrap { max-width: 780px; margin: 0 auto; padding: 32px 16px 60px; }
+    .bk-title { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .bk-subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+
+    /* STEPS */
+    .steps { display: flex; gap: 0; margin-bottom: 32px; }
+    .step { flex: 1; display: flex; align-items: center; gap: 0; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; transition: all var(--t); }
+    .step.active .step-num { background: var(--primary); border-color: var(--primary); color: white; }
+    .step.done .step-num { background: var(--success); border-color: var(--success); color: white; }
+    .step-label { font-size: 12px; color: var(--text-muted); margin-left: 8px; font-weight: 500; white-space: nowrap; }
+    .step.active .step-label { color: var(--text); }
+    .step-line { flex: 1; height: 1px; background: var(--border); margin: 0 8px; }
+
+    /* CARDS / PANELS */
+    .bk-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; }
+    .bk-card-title { font-size: 15px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+    /* SERVICE GRID */
+    .cat-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 8px; }
+    .cat-label:first-child { margin-top: 0; }
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .svc-card { background: var(--surface-2); border: 2px solid transparent; border-radius: 10px; padding: 14px; cursor: pointer; transition: all var(--t); }
+    .svc-card:hover { border-color: var(--primary); }
+    .svc-card.selected { border-color: var(--primary); background: rgba(139,92,246,0.1); }
+    .svc-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .svc-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 8px; }
+    .svc-price { color: var(--success); font-weight: 600; }
+
+    /* CALENDAR */
+    .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .cal-nav-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .cal-nav-btn:hover { border-color: var(--primary); }
+    .cal-month { font-size: 15px; font-weight: 700; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-day-hdr { text-align: center; font-size: 11px; color: var(--text-muted); font-weight: 600; padding: 4px 0; }
+    .cal-day { text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 13px; cursor: pointer; border: 1px solid transparent; transition: all var(--t); }
+    .cal-day.empty { cursor: default; }
+    .cal-day.past { color: var(--text-muted); opacity: 0.4; cursor: not-allowed; }
+    .cal-day.today { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+    .cal-day.available:hover { background: var(--surface-2); border-color: var(--border); }
+    .cal-day.selected { background: var(--primary); color: white; border-color: var(--primary); font-weight: 700; }
+
+    /* TIME SLOTS */
+    .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px; margin-top: 12px; }
+    .slot { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; font-size: 13px; font-weight: 600; cursor: pointer; transition: all var(--t); }
+    .slot:hover { border-color: var(--primary); color: var(--primary); }
+    .slot.selected { background: var(--primary); border-color: var(--primary); color: white; }
+    .slot.booked { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+
+    /* FORM */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media(max-width:480px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .form-input { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 13px; padding: 10px 14px; width: 100%; outline: none; transition: border-color var(--t); }
+    .form-input:focus { border-color: var(--primary); }
+
+    /* SUMMARY BOX */
+    .summary-box { background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.25); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .sum-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .sum-label { color: var(--text-muted); }
+    .sum-val { font-weight: 600; }
+    .sum-total { border-top: 1px solid rgba(139,92,246,0.2); padding-top: 10px; margin-top: 4px; font-size: 15px; }
+
+    /* BUTTON */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all var(--t); width: 100%; margin-top: 16px; }
+    .btn-primary { background: linear-gradient(135deg, #8B5CF6, #7C3AED); color: white; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(139,92,246,0.35); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-ghost { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { color: var(--text); }
+
+    /* SUCCESS */
+    .success-screen { text-align: center; padding: 48px 24px; }
+    .success-icon { font-size: 64px; margin-bottom: 16px; }
+    .success-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .success-sub { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+    .success-detail { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 24px auto; max-width: 360px; text-align: left; display: flex; flex-direction: column; gap: 10px; }
+    .sd-row { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+    .sd-icon { font-size: 16px; flex-shrink: 0; }
+    .sd-val { color: var(--text); font-weight: 500; }
+
+    /* LOADING */
+    .spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+
+    /* STAFF PICKER */
+    .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+    .staff-card { background: var(--surface-2); border: 2px solid transparent; border-radius: 10px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all var(--t); }
+    .staff-card:hover { border-color: var(--primary); }
+    .staff-card.selected { border-color: var(--primary); background: rgba(139,92,246,0.1); }
+    .staff-avatar { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: white; }
+    .staff-sname { font-size: 12px; font-weight: 600; color: var(--text); }
+    .staff-role { font-size: 10px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<div class="bk-header">
+  <div class="bk-logo">✦ Abira</div>
+  <div class="bk-salon-name" id="headerSalonName">Online Buchung</div>
+</div>
+
+<div class="bk-wrap">
+  <div id="loadingState" style="text-align:center;padding:80px 0">
+    <div class="spinner" style="margin:0 auto 16px;width:36px;height:36px;border-width:3px"></div>
+    <div style="color:var(--text-muted);font-size:14px">Salon wird geladen…</div>
+  </div>
+
+  <div id="notFound" class="hidden" style="text-align:center;padding:80px 0">
+    <div style="font-size:48px;margin-bottom:16px">😕</div>
+    <div style="font-size:20px;font-weight:700;margin-bottom:8px">Salon nicht gefunden</div>
+    <div style="color:var(--text-muted);font-size:14px">Bitte überprüfen Sie den Link.</div>
+  </div>
+
+  <div id="mainContent" class="hidden">
+    <h1 class="bk-title" id="pageTitle">Termin buchen</h1>
+    <p class="bk-subtitle" id="pageSubtitle">Wählen Sie Ihre gewünschte Behandlung und einen passenden Termin.</p>
+
+    <!-- STEPS -->
+    <div class="steps">
+      <div class="step active" id="step1ind"><div class="step-num">1</div><div class="step-label">Service</div></div>
+      <div class="step-line"></div>
+      <div class="step" id="step2ind"><div class="step-num">2</div><div class="step-label">Datum</div></div>
+      <div class="step-line"></div>
+      <div class="step" id="step3ind"><div class="step-num">3</div><div class="step-label">Ihre Daten</div></div>
+      <div class="step-line"></div>
+      <div class="step" id="step4ind"><div class="step-num">4</div><div class="step-label">Bestätigung</div></div>
+    </div>
+
+    <!-- STEP 1: SERVICE -->
+    <div id="step1">
+      <div class="bk-card">
+        <div class="bk-card-title">💆 Behandlung wählen</div>
+        <div id="serviceList"></div>
+      </div>
+      <button class="btn btn-primary" id="step1Btn" onclick="goStep(2)" disabled>Weiter → Datum wählen</button>
+    </div>
+
+    <!-- STEP 2: DATE + TIME + STAFF -->
+    <div id="step2" class="hidden">
+      <div class="bk-card">
+        <div class="bk-card-title">📅 Datum wählen</div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+          <div class="cal-month" id="calMonth"></div>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="bk-card hidden" id="timeCard">
+        <div class="bk-card-title">🕐 Uhrzeit wählen</div>
+        <div class="slots-grid" id="timeSlots"></div>
+      </div>
+      <div class="bk-card hidden" id="staffCard">
+        <div class="bk-card-title">👩 Mitarbeiter wählen <span style="font-size:11px;color:var(--text-muted);font-weight:400">(optional)</span></div>
+        <div class="staff-grid" id="staffList"></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-ghost" onclick="goStep(1)" style="width:auto;padding:12px 20px">← Zurück</button>
+        <button class="btn btn-primary" id="step2Btn" onclick="goStep(3)" disabled>Weiter → Ihre Daten</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: CLIENT DATA -->
+    <div id="step3" class="hidden">
+      <div class="bk-card">
+        <div class="bk-card-title">👤 Ihre Kontaktdaten</div>
+        <div class="form-grid">
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label">Vollständiger Name *</label>
+            <input class="form-input" id="bkName" placeholder="z.B. Anna Müller" oninput="validateStep3()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp-Nummer *</label>
+            <input class="form-input" id="bkPhone" placeholder="+49 170 1234567" oninput="validateStep3()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-Mail (optional)</label>
+            <input class="form-input" id="bkEmail" placeholder="anna@example.com" type="email">
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label">Anmerkungen (optional)</label>
+            <textarea class="form-input" id="bkNotes" rows="3" placeholder="Allergien, Wünsche, Besonderheiten…" style="resize:vertical"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-card-title">📋 Ihre Buchung</div>
+        <div class="summary-box" id="summaryBox"></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-ghost" onclick="goStep(2)" style="width:auto;padding:12px 20px">← Zurück</button>
+        <button class="btn btn-primary" id="step3Btn" onclick="submitBooking()" disabled>
+          <span id="step3BtnTxt">✓ Termin verbindlich buchen</span>
+          <div class="spinner hidden" id="step3Spinner"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 4: SUCCESS -->
+    <div id="step4" class="hidden">
+      <div class="success-screen">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">Termin bestätigt!</div>
+        <div class="success-sub">Sie erhalten in Kürze eine WhatsApp-Bestätigung.<br>Wir freuen uns auf Ihren Besuch!</div>
+        <div class="success-detail" id="successDetail"></div>
+        <button class="btn btn-ghost" onclick="resetBooking()" style="max-width:280px;margin:0 auto">Weiteren Termin buchen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Config ────────────────────────────────────────────────
+const BACKEND = 'https://glowdesk-backend-production.up.railway.app';
+
+// ── State ─────────────────────────────────────────────────
+let salonData   = null;
+let categories  = [];
+let staffList   = [];
+let selService  = null;
+let selDate     = null;
+let selTime     = null;
+let selStaff    = null;
+let calYear     = new Date().getFullYear();
+let calMonth_   = new Date().getMonth();
+const MONTHS    = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const DAYS      = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+
+// ── Load salon from URL param ─────────────────────────────
+async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const salonId = params.get('salon');
+  if (!salonId) { showNotFound(); return; }
+
+  try {
+    const res = await fetch(`${BACKEND}/salons/${salonId}/public`);
+    if (!res.ok) { showNotFound(); return; }
+    salonData = await res.json();
+    categories = salonData.categories || [];
+    staffList  = salonData.staff || [];
+    document.getElementById('loadingState').classList.add('hidden');
+    document.getElementById('mainContent').classList.remove('hidden');
+    document.getElementById('headerSalonName').textContent = salonData.name || 'Ihr Salon';
+    document.getElementById('pageTitle').textContent = 'Termin bei ' + (salonData.name || 'Ihrem Salon');
+    document.title = 'Termin buchen – ' + (salonData.name || 'Salon');
+    renderServices();
+  } catch(e) {
+    showNotFound();
+  }
+}
+
+function showNotFound() {
+  document.getElementById('loadingState').classList.add('hidden');
+  document.getElementById('notFound').classList.remove('hidden');
+}
+
+// ── Services ──────────────────────────────────────────────
+function renderServices() {
+  const el = document.getElementById('serviceList');
+  if (!categories.length) {
+    el.innerHTML = '<p style="color:var(--text-muted);font-size:13px">Keine Leistungen gefunden.</p>';
+    return;
+  }
+  el.innerHTML = categories.filter(c => c.services && c.services.length).map(cat => `
+    <div class="cat-label">${cat.icon || ''} ${esc(cat.name)}</div>
+    <div class="svc-grid">
+      ${cat.services.map(s => `
+        <div class="svc-card" id="svc_${s.id}" onclick="selectService('${s.id}')">
+          <div class="svc-name">${esc(s.name)}</div>
+          <div class="svc-meta">
+            ${s.duration ? `<span>⏱ ${s.duration} Min</span>` : ''}
+            <span class="svc-price">${s.priceMin ? '€' + s.priceMin + (s.priceMax && s.priceMax !== s.priceMin ? '–' + s.priceMax : '') : ''}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function selectService(id) {
+  document.querySelectorAll('.svc-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('svc_' + id)?.classList.add('selected');
+  const allSvcs = categories.flatMap(c => c.services || []);
+  selService = allSvcs.find(s => s.id === id);
+  document.getElementById('step1Btn').disabled = false;
+}
+
+// ── Calendar ──────────────────────────────────────────────
+function renderCalendar() {
+  document.getElementById('calMonth').textContent = MONTHS[calMonth_] + ' ' + calYear;
+  const grid = document.getElementById('calGrid');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const first = new Date(calYear, calMonth_, 1);
+  const last  = new Date(calYear, calMonth_ + 1, 0);
+  // Monday-first offset
+  let startDow = first.getDay(); // 0=Sun
+  startDow = startDow === 0 ? 6 : startDow - 1;
+
+  let html = DAYS.map(d => `<div class="cal-day-hdr">${d}</div>`).join('');
+  for (let i = 0; i < startDow; i++) html += '<div class="cal-day empty"></div>';
+  for (let d = 1; d <= last.getDate(); d++) {
+    const date = new Date(calYear, calMonth_, d);
+    const isPast = date < today;
+    const isSel  = selDate && date.toISOString().slice(0,10) === selDate;
+    const isToday = date.getTime() === today.getTime();
+    let cls = 'cal-day';
+    if (isPast) cls += ' past';
+    else if (isSel) cls += ' selected';
+    else cls += ' available' + (isToday ? ' today' : '');
+    const onclick = isPast ? '' : `onclick="selectDate('${date.toISOString().slice(0,10)}')"`;
+    html += `<div class="${cls}" ${onclick}>${d}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function changeMonth(dir) {
+  calMonth_ += dir;
+  if (calMonth_ > 11) { calMonth_ = 0; calYear++; }
+  if (calMonth_ < 0)  { calMonth_ = 11; calYear--; }
+  renderCalendar();
+}
+
+function selectDate(dateStr) {
+  selDate = dateStr;
+  selTime = null;
+  renderCalendar();
+  renderTimeSlots();
+  document.getElementById('timeCard').classList.remove('hidden');
+  document.getElementById('step2Btn').disabled = true;
+}
+
+// ── Time Slots ────────────────────────────────────────────
+function renderTimeSlots() {
+  const el = document.getElementById('timeSlots');
+  const hours   = salonData.hours || 'Mo–Sa 09:00–19:00';
+  // Generate slots from 09:00 to 18:00 every 30 min (simplified)
+  const slots = [];
+  for (let h = 9; h < 19; h++) {
+    slots.push(`${String(h).padStart(2,'0')}:00`);
+    slots.push(`${String(h).padStart(2,'0')}:30`);
+  }
+  el.innerHTML = slots.map(t => `
+    <div class="slot${t === selTime ? ' selected' : ''}" onclick="selectTime('${t}')">${t}</div>
+  `).join('');
+}
+
+function selectTime(t) {
+  selTime = t;
+  document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+  event.target.classList.add('selected');
+  if (staffList.length) {
+    renderStaffPicker();
+    document.getElementById('staffCard').classList.remove('hidden');
+  }
+  validateStep2();
+}
+
+// ── Staff ─────────────────────────────────────────────────
+function renderStaffPicker() {
+  const colors = ['linear-gradient(135deg,#8B5CF6,#EC4899)','linear-gradient(135deg,#10B981,#06B6D4)','linear-gradient(135deg,#F59E0B,#EF4444)','linear-gradient(135deg,#6366F1,#8B5CF6)'];
+  document.getElementById('staffList').innerHTML = [
+    { id: 'any', name: 'Kein Wunsch', role: 'Erste Verfügbarkeit', initials: '🎲' },
+    ...staffList
+  ].map((s, i) => `
+    <div class="staff-card${selStaff === s.id ? ' selected' : ''}" onclick="selectStaff('${s.id}')">
+      <div class="staff-avatar" style="background:${i === 0 ? 'var(--surface-2)' : colors[(i-1) % colors.length]};${i===0?'border:1px solid var(--border)':''}">
+        ${s.initials || s.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase()}
+      </div>
+      <div class="staff-sname">${esc(s.name)}</div>
+      <div class="staff-role">${esc(s.role || '')}</div>
+    </div>
+  `).join('');
+}
+
+function selectStaff(id) {
+  selStaff = id;
+  document.querySelectorAll('.staff-card').forEach(c => c.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+}
+
+function validateStep2() {
+  document.getElementById('step2Btn').disabled = !(selDate && selTime);
+}
+
+// ── Steps ─────────────────────────────────────────────────
+function goStep(n) {
+  [1,2,3,4].forEach(i => {
+    document.getElementById('step' + i).classList.toggle('hidden', i !== n);
+    const ind = document.getElementById('step' + i + 'ind');
+    if (ind) {
+      ind.classList.remove('active','done');
+      if (i < n) ind.classList.add('done');
+      else if (i === n) ind.classList.add('active');
+    }
+  });
+  if (n === 2) renderCalendar();
+  if (n === 3) renderSummary();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderSummary() {
+  if (!selService || !selDate || !selTime) return;
+  const dateObj = new Date(selDate);
+  const dateFmt = dateObj.toLocaleDateString('de-DE', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+  const staffName = selStaff && selStaff !== 'any' ? (staffList.find(s=>s.id===selStaff)||{}).name : null;
+  document.getElementById('summaryBox').innerHTML = `
+    <div class="sum-row"><span class="sum-label">Behandlung</span><span class="sum-val">${esc(selService.name)}</span></div>
+    <div class="sum-row"><span class="sum-label">Dauer</span><span class="sum-val">${selService.duration ? selService.duration + ' Min' : '–'}</span></div>
+    <div class="sum-row"><span class="sum-label">Datum</span><span class="sum-val">${dateFmt}</span></div>
+    <div class="sum-row"><span class="sum-label">Uhrzeit</span><span class="sum-val">${selTime} Uhr</span></div>
+    ${staffName ? `<div class="sum-row"><span class="sum-label">Mitarbeiter</span><span class="sum-val">${esc(staffName)}</span></div>` : ''}
+    <div class="sum-row sum-total"><span class="sum-label">Preis</span><span class="sum-val" style="color:var(--success);font-size:17px">${selService.priceMin ? '€' + selService.priceMin + (selService.priceMax && selService.priceMax !== selService.priceMin ? '–' + selService.priceMax : '') : 'auf Anfrage'}</span></div>
+  `;
+}
+
+function validateStep3() {
+  const name  = document.getElementById('bkName').value.trim();
+  const phone = document.getElementById('bkPhone').value.trim();
+  document.getElementById('step3Btn').disabled = !(name && phone);
+}
+
+// ── Submit ────────────────────────────────────────────────
+async function submitBooking() {
+  const name  = document.getElementById('bkName').value.trim();
+  const phone = document.getElementById('bkPhone').value.trim();
+  const email = document.getElementById('bkEmail').value.trim();
+  const notes = document.getElementById('bkNotes').value.trim();
+  if (!name || !phone) return;
+
+  document.getElementById('step3BtnTxt').classList.add('hidden');
+  document.getElementById('step3Spinner').classList.remove('hidden');
+  document.getElementById('step3Btn').disabled = true;
+
+  try {
+    const res = await fetch(`${BACKEND}/salons/${salonData.id}/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        salonId:     salonData.id,
+        serviceName: selService.name,
+        serviceId:   selService.id,
+        price:       selService.priceMax || selService.priceMin || 0,
+        duration:    selService.duration || 60,
+        date:        selDate,
+        time:        selTime,
+        staffId:     selStaff && selStaff !== 'any' ? selStaff : null,
+        clientName:  name,
+        clientPhone: phone,
+        clientEmail: email,
+        notes:       notes
+      })
+    });
+
+    if (!res.ok) throw new Error('server error');
+
+    const dateObj = new Date(selDate);
+    const dateFmt = dateObj.toLocaleDateString('de-DE', { weekday:'long', day:'2-digit', month:'long' });
+    document.getElementById('successDetail').innerHTML = `
+      <div class="sd-row"><div class="sd-icon">💆</div><div><div style="font-size:11px;color:var(--text-muted)">Behandlung</div><div class="sd-val">${esc(selService.name)}</div></div></div>
+      <div class="sd-row"><div class="sd-icon">📅</div><div><div style="font-size:11px;color:var(--text-muted)">Datum & Uhrzeit</div><div class="sd-val">${dateFmt} · ${selTime} Uhr</div></div></div>
+      <div class="sd-row"><div class="sd-icon">📍</div><div><div style="font-size:11px;color:var(--text-muted)">Salon</div><div class="sd-val">${esc(salonData.name || '')}</div></div></div>
+      ${salonData.address ? `<div class="sd-row"><div class="sd-icon">🗺</div><div><div class="sd-val" style="font-size:12px;color:var(--text-muted)">${esc(salonData.address)}</div></div></div>` : ''}
+    `;
+    goStep(4);
+  } catch(e) {
+    document.getElementById('step3BtnTxt').classList.remove('hidden');
+    document.getElementById('step3Spinner').classList.add('hidden');
+    document.getElementById('step3Btn').disabled = false;
+    alert('Fehler beim Buchen. Bitte versuchen Sie es erneut.');
+  }
+}
+
+function resetBooking() {
+  selService = selDate = selTime = selStaff = null;
+  document.getElementById('bkName').value = '';
+  document.getElementById('bkPhone').value = '';
+  document.getElementById('bkEmail').value = '';
+  document.getElementById('bkNotes').value = '';
+  goStep(1);
+}
+
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+init();
+</script>
+</body>
+</html>

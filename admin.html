@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abira – Admin Dashboard</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#8B5CF6;--primary-dark:#7C3AED;
+  --accent:#EC4899;--success:#10B981;--warning:#F59E0B;--danger:#EF4444;--info:#06B6D4;
+  --bg:#0A0A14;--surface:#12121F;--surface-2:#1A1A2E;--surface-3:#1E1E35;
+  --text:#F0F0FF;--text-muted:#8888AA;
+  --border:rgba(139,92,246,0.15);--border-light:rgba(255,255,255,0.06);
+  --sidebar-width:240px;--radius:12px;--radius-lg:16px;--t:0.2s ease;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(139,92,246,.3);border-radius:99px}
+.layout{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-width);background:var(--surface);border-right:1px solid var(--border-light);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;overflow-y:auto}
+.sidebar-logo{padding:20px 20px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border-light)}
+.logo-text{font-size:17px;font-weight:700;background:linear-gradient(135deg,#A78BFA,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-badge{font-size:9px;font-weight:700;background:linear-gradient(135deg,#EF4444,#F97316);color:white;padding:2px 7px;border-radius:99px;margin-left:auto}
+.sidebar-nav{flex:1;padding:12px 10px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;transition:all var(--t);color:var(--text-muted);font-size:13.5px;font-weight:500;margin-bottom:2px;border:1px solid transparent}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.active{background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(236,72,153,.1));color:var(--text);border-color:rgba(139,92,246,.3)}
+.nav-item.active svg{color:var(--primary)}
+.nav-icon{width:18px;height:18px;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--accent);color:white;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.sidebar-footer{padding:12px;border-top:1px solid var(--border-light)}
+.admin-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-2);border-radius:10px;border:1px solid rgba(139,92,246,.2)}
+.admin-avatar{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0}
+.admin-info .admin-name{font-size:12px;font-weight:600;color:var(--text)}
+.admin-info .admin-role{font-size:10px;color:var(--primary)}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-width);flex:1;display:flex;flex-direction:column}
+.topbar{height:60px;background:var(--surface);border-bottom:1px solid var(--border-light);display:flex;align-items:center;padding:0 24px;gap:16px;position:sticky;top:0;z-index:50}
+.topbar-title{font-size:15px;font-weight:600}
+.topbar-sub{font-size:11px;color:var(--text-muted)}
+.topbar-spacer{flex:1}
+.topbar-btn{width:36px;height:36px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);transition:all var(--t);position:relative}
+.topbar-btn:hover{background:var(--surface-3);color:var(--text)}
+.notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:var(--accent);border-radius:50%;border:2px solid var(--surface)}
+.content{padding:24px;flex:1}
+.page{display:none}.page.active{display:block}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi-card{background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:20px;position:relative;overflow:hidden;transition:transform var(--t),border-color var(--t)}
+.kpi-card:hover{transform:translateY(-2px);border-color:var(--border)}
+.kpi-card::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;filter:blur(30px);opacity:.5}
+.kpi-card.violet::before{background:var(--primary)}.kpi-card.pink::before{background:var(--accent)}.kpi-card.green::before{background:var(--success)}.kpi-card.amber::before{background:var(--warning)}
+.kpi-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kpi-label{font-size:12px;color:var(--text-muted);font-weight:500}
+.kpi-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.kpi-icon.violet{background:rgba(139,92,246,.15);color:var(--primary)}.kpi-icon.pink{background:rgba(236,72,153,.15);color:var(--accent)}.kpi-icon.green{background:rgba(16,185,129,.15);color:var(--success)}.kpi-icon.amber{background:rgba(245,158,11,.15);color:var(--warning)}
+.kpi-value{font-size:28px;font-weight:700;line-height:1;margin-bottom:6px;letter-spacing:-.5px}
+.kpi-change{font-size:12px;display:flex;align-items:center;gap:4px}
+.kpi-change.up{color:var(--success)}.kpi-change.neutral{color:var(--text-muted)}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border-light)}
+.card-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card-action{font-size:12px;color:var(--primary);cursor:pointer;font-weight:500}
+.card-title-icon{width:18px;height:18px;color:var(--primary)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+
+/* STATUS BADGE */
+.status-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st-new{background:rgba(139,92,246,.15);color:var(--primary)}
+.st-contacted{background:rgba(6,182,212,.15);color:var(--info)}
+.st-demo{background:rgba(245,158,11,.15);color:var(--warning)}
+.st-active{background:rgba(16,185,129,.15);color:var(--success)}
+.st-cancelled{background:rgba(239,68,68,.15);color:var(--danger)}
+
+/* CLIENT TABLE */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;padding:10px 16px;text-align:left;border-bottom:1px solid var(--border-light);white-space:nowrap}
+td{padding:12px 16px;font-size:13px;border-bottom:1px solid var(--border-light);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(139,92,246,.03)}
+.client-avatar{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;outline:none;transition:all var(--t)}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text-muted);border:1px solid var(--border-light)}
+.btn-ghost:hover{color:var(--text);background:var(--surface-2)}
+.btn-sm{padding:5px 11px;font-size:12px;border-radius:6px}
+.btn-danger{background:rgba(239,68,68,.12);color:var(--danger);border:1px solid rgba(239,68,68,.2)}
+.btn-success{background:rgba(16,185,129,.12);color:var(--success);border:1px solid rgba(16,185,129,.2)}
+.icon-btn{width:28px;height:28px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border-light);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);transition:all var(--t)}
+.icon-btn:hover{background:var(--surface-3);color:var(--text)}
+select.status-sel{background:var(--surface-2);border:1px solid var(--border-light);border-radius:6px;color:var(--text);padding:4px 8px;font-size:12px;outline:none;cursor:pointer}
+
+/* SEARCH BAR */
+.search-bar{display:flex;gap:10px;margin-bottom:20px;align-items:center}
+.search-input{flex:1;background:var(--surface);border:1px solid var(--border-light);border-radius:8px;padding:9px 14px 9px 36px;color:var(--text);font-size:13px;outline:none;transition:border-color var(--t);position:relative}
+.search-input:focus{border-color:var(--primary)}
+.search-wrap{position:relative;flex:1}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+.filter-tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border-light);border-radius:8px;padding:3px}
+.ftab{padding:5px 14px;border-radius:6px;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--text-muted);transition:all var(--t);white-space:nowrap}
+.ftab:hover{color:var(--text)}
+.ftab.active{background:var(--surface-2);color:var(--text)}
+
+/* CHAT */
+.chat-layout{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 108px);gap:0;background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden}
+.chat-list{border-right:1px solid var(--border-light);overflow-y:auto;display:flex;flex-direction:column}
+.chat-list-header{padding:14px 16px;border-bottom:1px solid var(--border-light);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.chat-item{padding:12px 14px;cursor:pointer;transition:background var(--t);border-bottom:1px solid rgba(255,255,255,.04);display:flex;gap:10px;align-items:flex-start;position:relative}
+.chat-item:hover{background:var(--surface-2)}
+.chat-item.active{background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(236,72,153,.05))}
+.chat-item-avatar{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;flex-shrink:0}
+.chat-item-body{flex:1;min-width:0}
+.chat-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.chat-item-name{font-size:13px;font-weight:600;color:var(--text)}
+.chat-item-time{font-size:10.5px;color:var(--text-muted)}
+.chat-item-msg{font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unread-badge{position:absolute;top:12px;right:12px;background:var(--accent);color:white;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.chat-right{display:flex;flex-direction:column}
+.chat-right-header{padding:14px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg-in,.msg-out{display:flex;gap:8px;max-width:72%}
+.msg-out{margin-left:auto;flex-direction:row-reverse}
+.mbubble{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.55}
+.msg-in .mbubble{background:var(--surface-2);color:var(--text);border-radius:2px 12px 12px 12px}
+.msg-out .mbubble{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-radius:12px 2px 12px 12px}
+.msg-time{font-size:10px;color:var(--text-muted);margin-top:3px;padding:0 4px}
+.msg-out .msg-time{text-align:right}
+.chat-input-area{padding:12px 16px;border-top:1px solid var(--border-light);display:flex;gap:10px;align-items:flex-end;flex-shrink:0}
+.chat-input{flex:1;background:var(--surface-2);border:1px solid var(--border-light);border-radius:10px;padding:10px 14px;color:var(--text);font-size:13px;outline:none;resize:none;min-height:40px;max-height:120px;transition:border-color var(--t);font-family:inherit}
+.chat-input:focus{border-color:var(--primary)}
+.send-btn{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform var(--t)}
+.send-btn:hover{transform:scale(1.05)}
+.chat-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;color:var(--text-muted);gap:12px}
+.chat-empty-icon{font-size:40px;opacity:.5}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.modal-overlay.show{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border-light);border-radius:20px;width:100%;max-width:520px;overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.5)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border-light)}
+.modal-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.modal-close{width:28px;height:28px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border-light);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:all var(--t)}
+.modal-close:hover{background:var(--surface-3);color:var(--text)}
+.modal-body{padding:20px 22px}
+.modal-footer{padding:14px 22px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;gap:8px}
+.form-group{margin-bottom:14px}
+.form-label{font-size:11.5px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px}
+.form-input{width:100%;background:var(--surface-2);border:1px solid var(--border-light);border-radius:8px;padding:9px 13px;color:var(--text);font-size:13px;outline:none;transition:border-color var(--t)}
+.form-input:focus{border-color:var(--primary)}
+textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
+
+/* TOAST */
+.toast-wrap{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:500;background:var(--surface-2);border:1px solid var(--border-light);box-shadow:0 8px 24px rgba(0,0,0,.3);animation:slideIn .25s ease;min-width:260px}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast.success{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.08)}.toast.success .toast-dot{background:var(--success)}
+.toast.error{border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.08)}.toast.error .toast-dot{background:var(--danger)}
+.toast-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ACTIVITY FEED */
+.activity-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border-light)}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.activity-text{font-size:12.5px;color:var(--text);flex:1}
+.activity-time{font-size:11px;color:var(--text-muted);white-space:nowrap}
+
+/* NEW CLIENT ALERT */
+.new-alert{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(236,72,153,.06));border:1px solid rgba(139,92,246,.25);border-radius:12px;padding:14px 16px;margin-bottom:20px;cursor:pointer;transition:all var(--t)}
+.new-alert:hover{border-color:rgba(139,92,246,.5);background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(236,72,153,.1))}
+.new-alert-dot{width:10px;height:10px;background:var(--accent);border-radius:50%;flex-shrink:0;animation:pulse 1.5s infinite}
+.new-alert-text{flex:1;font-size:13px;font-weight:500}
+.new-alert-text strong{color:var(--text)}
+.new-alert-text span{color:var(--text-muted)}
+
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}.chat-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- CREATE ACCOUNT MODAL -->
+<div class="modal-overlay" id="createAccModal">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header">
+      <div class="modal-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        <span id="accModalTitle">Account erstellen</span>
+      </div>
+      <button class="modal-close" onclick="closeModal('createAccModal')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="accClientPhone">
+      <input type="hidden" id="accLeadId" value="">
+      <!-- Account Type -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+        <label id="typeDemo" onclick="selectAccType('demo')" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:2px solid var(--primary);background:rgba(139,92,246,.08);cursor:pointer;transition:all .2s">
+          <input type="radio" name="accType" value="demo" checked style="accent-color:var(--primary)">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--primary)">🎯 Demo-Account</div>
+            <div style="font-size:11px;color:var(--text-muted)">14 Tage testen · alle Features</div>
+          </div>
+        </label>
+        <label id="typeLive" onclick="selectAccType('live')" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:2px solid var(--border-light);background:transparent;cursor:pointer;transition:all .2s">
+          <input type="radio" name="accType" value="live" style="accent-color:var(--success)">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--success)">✅ Live-Account</div>
+            <div style="font-size:11px;color:var(--text-muted)">Vollzugang · bezahlter Plan</div>
+          </div>
+        </label>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Name</label>
+          <input class="form-input" id="accName" placeholder="Vollständiger Name">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Salonname</label>
+          <input class="form-input" id="accSalon" placeholder="Studio / Salon">
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:14px">
+        <label class="form-label">E-Mail (Login)</label>
+        <input class="form-input" id="accEmail" type="email" placeholder="client@example.de">
+      </div>
+      <div class="form-group" style="position:relative">
+        <label class="form-label" style="display:flex;align-items:center;justify-content:space-between">
+          Passwort
+          <span onclick="generatePassword()" style="color:var(--primary);cursor:pointer;font-weight:600;font-size:11px;text-transform:none;letter-spacing:0">↻ Auto-generieren</span>
+        </label>
+        <input class="form-input" id="accPassword" placeholder="Min. 6 Zeichen" style="padding-right:80px">
+        <span id="accPwdToggle" onclick="toggleAccPwd()" style="position:absolute;right:12px;bottom:9px;font-size:11px;color:var(--primary);cursor:pointer;font-weight:600">Zeigen</span>
+      </div>
+      <div class="form-group" id="accPlanGroup" style="margin-bottom:0;display:none">
+        <label class="form-label">Plan</label>
+        <select class="form-input" id="accPlan">
+          <option value="starter">Starter</option>
+          <option value="pro" selected>Pro</option>
+          <option value="enterprise">Enterprise</option>
+        </select>
+      </div>
+      <div id="accSuccessBox" style="display:none;margin-top:14px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);border-radius:10px;padding:14px 16px">
+        <div style="font-size:13px;font-weight:700;color:var(--success);margin-bottom:8px">✓ Account erstellt! Zugangsdaten:</div>
+        <div style="font-size:12.5px;font-family:monospace;color:var(--text);line-height:2" id="accCredText"></div>
+        <button onclick="copyCredentials()" class="btn btn-success btn-sm" style="margin-top:8px">📋 Kopieren</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('createAccModal')">Schließen</button>
+      <button class="btn btn-primary" id="accSaveBtn" onclick="saveAccount()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Account erstellen
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT DETAIL MODAL -->
+<div class="modal-overlay" id="clientModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="clientModalName">Klient</span>
+      </div>
+      <button class="modal-close" onclick="closeModal('clientModal')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="modalClientPhone">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+        <div><div class="form-label">WhatsApp</div><div id="modalPhone" style="font-size:13px;color:var(--text)"></div></div>
+        <div><div class="form-label">Salon</div><div id="modalSalon" style="font-size:13px;color:var(--text)"></div></div>
+        <div><div class="form-label">Gewünschter Slot</div><div id="modalSlot" style="font-size:13px;color:var(--text)"></div></div>
+        <div><div class="form-label">Angemeldet am</div><div id="modalDate" style="font-size:13px;color:var(--text)"></div></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select class="form-input" id="modalStatus">
+          <option value="new">🆕 Neu</option>
+          <option value="contacted">📞 Kontaktiert</option>
+          <option value="demo">🎥 Demo-Termin</option>
+          <option value="active">✅ Aktiv</option>
+          <option value="cancelled">❌ Abgesagt</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Plan</label>
+        <select class="form-input" id="modalPlan">
+          <option value="">Noch nicht zugewiesen</option>
+          <option value="starter">Starter</option>
+          <option value="pro">Pro</option>
+          <option value="enterprise">Enterprise</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Interne Notiz</label>
+        <textarea class="form-input" id="modalNotes" placeholder="Interne Notizen zu diesem Klienten…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('clientModal')">Abbrechen</button>
+      <button class="btn btn-primary" onclick="saveClientModal()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Speichern
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#EC4899"/></linearGradient></defs>
+        <rect width="36" height="36" rx="10" fill="url(#lg1)" opacity=".12"/>
+        <rect width="36" height="36" rx="10" stroke="url(#lg1)" stroke-width="1.5" fill="none"/>
+        <path d="M18 7L19.8 13.8L27 16L19.8 18.2L18 25L16.2 18.2L9 16L16.2 13.8L18 7Z" fill="url(#lg1)"/>
+      </svg>
+      <span class="logo-text">Abira</span>
+      <span class="logo-badge">ADMIN</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div style="font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:8px 10px 4px">Admin Panel</div>
+      <div class="nav-item active" data-page="overview" onclick="navigateTo('overview')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Übersicht
+      </div>
+      <div class="nav-item" data-page="clients" onclick="navigateTo('clients')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Klienten
+        <span class="nav-badge" id="sideNewBadge">0</span>
+      </div>
+      <div class="nav-item" data-page="chat" onclick="navigateTo('chat')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Nachrichten
+        <span class="nav-badge" id="sideChatBadge" style="display:none">!</span>
+      </div>
+      <div class="nav-item" data-page="support" onclick="navigateTo('support')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="12" cy="10" r="1" fill="currentColor"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="16" cy="10" r="1" fill="currentColor"/></svg>
+        Support
+        <span class="nav-badge" id="sideSupportBadge" style="display:none">!</span>
+      </div>
+      <div class="nav-item" data-page="settings" onclick="navigateTo('settings')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        Einstellungen
+      </div>
+      <div style="font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:16px 10px 4px">Vorschau</div>
+      <div class="nav-item" onclick="window.open('index.html?adminPreview=1','_blank')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Client-Dashboard →
+      </div>
+      <div class="nav-item" onclick="openCreateAcc('')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        + Neuer Account
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-chip" style="cursor:default">
+        <div class="admin-avatar">NA</div>
+        <div class="admin-info">
+          <div class="admin-name">Noureddine A.</div>
+          <div class="admin-role">Super Admin</div>
+        </div>
+        <svg onclick="adminLogout()" title="Abmelden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2" style="cursor:pointer;flex-shrink:0;opacity:.7" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.7"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="topbarTitle">Übersicht</div>
+        <div class="topbar-sub" id="topbarSub"></div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="topbar-btn" onclick="refreshData()" title="Aktualisieren">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+        </div>
+        <div class="topbar-btn" id="notifBtn" onclick="navigateTo('chat')" title="Neue Nachrichten">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <div class="notif-dot" id="notifDot" style="display:none"></div>
+        </div>
+        <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;cursor:pointer" onclick="navigateTo('settings')">NA</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ===== OVERVIEW PAGE ===== -->
+      <div class="page active" id="page-overview">
+        <!-- Quick Actions -->
+        <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="openCreateAcc('')" style="font-size:13px;padding:9px 16px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Neuer Account
+          </button>
+          <button class="btn btn-ghost" onclick="navigateTo('clients')" style="font-size:13px;padding:9px 16px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Klienten verwalten
+          </button>
+          <button class="btn btn-ghost" onclick="navigateTo('chat')" style="font-size:13px;padding:9px 16px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            Nachrichten
+          </button>
+          <button class="btn btn-ghost" onclick="window.open('index.html?adminPreview=1','_blank')" style="font-size:13px;padding:9px 16px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Client-Dashboard ansehen
+          </button>
+        </div>
+        <div id="newClientAlerts"></div>
+        <div class="kpi-grid" id="overviewKpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                Neue Anmeldungen
+              </div>
+              <span class="card-action" onclick="navigateTo('clients')">Alle →</span>
+            </div>
+            <div id="recentSignups" style="padding:0 0 8px"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Aktivität heute
+              </div>
+            </div>
+            <div id="activityFeed" style="padding:8px 20px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Ausstehende Demos
+            </div>
+            <span class="card-action" onclick="setFilter('demo');navigateTo('clients')">Verwalten →</span>
+          </div>
+          <div id="pendingDemos" style="overflow-x:auto"></div>
+        </div>
+      </div>
+
+      <!-- ===== CLIENTS PAGE ===== -->
+      <div class="page" id="page-clients">
+        <!-- Page Header -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+          <div>
+            <div style="font-size:20px;font-weight:800;color:var(--text)">Klienten</div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">Demo-Anfragen verwalten & Accounts erstellen</div>
+          </div>
+          <button class="btn btn-primary" onclick="openCreateAcc('')" style="gap:8px;padding:10px 18px;font-size:13px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            Neuer Account erstellen
+          </button>
+        </div>
+        <div class="search-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="search-input" id="clientSearch" placeholder="Name, Salon, Nummer suchen…" oninput="renderClients()">
+          </div>
+          <div class="filter-tabs" id="filterTabs">
+            <div class="ftab active" onclick="setFilter('all',this)">Alle</div>
+            <div class="ftab" onclick="setFilter('new',this)">Neu</div>
+            <div class="ftab" onclick="setFilter('contacted',this)">Kontaktiert</div>
+            <div class="ftab" onclick="setFilter('demo',this)">Demo</div>
+            <div class="ftab" onclick="setFilter('active',this)">Aktiv</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Klient</th>
+                  <th>Salon</th>
+                  <th>WhatsApp</th>
+                  <th>Demo-Slot</th>
+                  <th>Angemeldet</th>
+                  <th>Status</th>
+                  <th>Plan</th>
+                  <th>Aktionen</th>
+                </tr>
+              </thead>
+              <tbody id="clientsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- LIVE ACCOUNTS SECTION -->
+        <div class="card" style="margin-top:20px">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Live-Accounts
+              <span id="accCount" style="font-size:11px;font-weight:500;color:var(--text-muted)"></span>
+            </div>
+          </div>
+          <div id="accountsList" style="overflow-x:auto"></div>
+        </div>
+      </div>
+
+      <!-- ===== CHAT PAGE ===== -->
+      <div class="page" id="page-chat">
+        <div class="chat-layout">
+          <div class="chat-list">
+            <div class="chat-list-header">
+              Nachrichten
+              <span style="font-size:11px;font-weight:500;color:var(--text-muted)" id="chatUnreadCount"></span>
+            </div>
+            <div id="chatListItems"></div>
+          </div>
+          <div class="chat-right" id="chatRight">
+            <div class="chat-empty">
+              <div class="chat-empty-icon">💬</div>
+              <div style="font-size:14px;font-weight:600">Gespräch auswählen</div>
+              <div style="font-size:12.5px;text-align:center">Wählen Sie links einen Klienten aus<br>um das Gespräch zu öffnen</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SUPPORT INBOX PAGE ===== -->
+      <div class="page" id="page-support">
+        <div style="max-width:700px">
+          <div class="card">
+            <div class="card-header" style="justify-content:space-between">
+              <div class="card-title">Support-Nachrichten</div>
+              <button class="btn btn-ghost btn-sm" onclick="clearSupportMsgs()" style="font-size:11.5px">Verlauf löschen</button>
+            </div>
+            <div id="supportInboxEmpty" style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px;display:none">
+              <div style="font-size:32px;margin-bottom:8px">💬</div>
+              Keine Support-Nachrichten vorhanden
+            </div>
+            <div id="supportInboxMsgs" style="padding:16px;display:flex;flex-direction:column;gap:10px;max-height:520px;overflow-y:auto"></div>
+            <div style="padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:10px">
+              <input id="supportReplyInput" class="form-input" style="flex:1;font-size:13px" placeholder="Antwort an Client schreiben…" onkeydown="if(event.key==='Enter')sendSupportReply()">
+              <button class="btn btn-primary btn-sm" onclick="sendSupportReply()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Senden
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS PAGE ===== -->
+      <div class="page" id="page-settings">
+        <div style="max-width:520px">
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-header"><div class="card-title">Admin-Profil</div></div>
+            <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">Name</label>
+                <input class="form-input" id="settingName" value="Noureddine Alaoui">
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">E-Mail (Admin)</label>
+                <input class="form-input" id="settingEmail" value="noureddinealaoui999@gmail.com" readonly style="opacity:.6">
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">WhatsApp (Support)</label>
+                <input class="form-input" id="settingWa" placeholder="+49 151 …">
+              </div>
+              <button class="btn btn-primary btn-sm" style="width:fit-content" onclick="saveAdminSettings()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Speichern
+              </button>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-header"><div class="card-title">Benachrichtigungen</div></div>
+            <div style="padding:20px;display:flex;flex-direction:column;gap:12px">
+              <label style="display:flex;align-items:center;gap:12px;cursor:pointer">
+                <input type="checkbox" checked id="notifNew" style="accent-color:var(--primary)">
+                <div><div style="font-size:13px;font-weight:600">Neue Anmeldungen</div><div style="font-size:11.5px;color:var(--text-muted)">Bei neuer Demo-Anfrage benachrichtigen</div></div>
+              </label>
+              <label style="display:flex;align-items:center;gap:12px;cursor:pointer">
+                <input type="checkbox" checked id="notifChat" style="accent-color:var(--primary)">
+                <div><div style="font-size:13px;font-weight:600">Neue Nachrichten</div><div style="font-size:11.5px;color:var(--text-muted)">Bei eingehenden Nachrichten benachrichtigen</div></div>
+              </label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title" style="color:var(--danger)">Daten</div></div>
+            <div style="padding:20px;display:flex;flex-direction:column;gap:10px">
+              <button class="btn btn-danger btn-sm" onclick="clearTestData()">Test-Daten löschen</button>
+              <div style="font-size:11.5px;color:var(--text-muted)">Löscht alle Demo-Anfragen und Chats (nur für Entwicklung)</div>
+              <button class="btn btn-ghost btn-sm" onclick="window.location.href='landing.html'">← Zurück zur Landing Page</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+</div>
+
+<script>
+// ===== CONSTANTS =====
+const ADMIN_EMAIL = 'noureddinealaoui999@gmail.com';
+const BACKEND = 'https://glowdesk-backend-production.up.railway.app';
+let _leadsFromAPI = []; // cache from Supabase
+let _salonsFromAPI = []; // all salons from Supabase
+const STATUS_LABELS = { new:'🆕 Neu', contacted:'📞 Kontaktiert', demo:'🎥 Demo-Termin', active:'✅ Aktiv', cancelled:'❌ Abgesagt' };
+const STATUS_CLASS  = { new:'st-new', contacted:'st-contacted', demo:'st-demo', active:'st-active', cancelled:'st-cancelled' };
+const PLAN_LABELS   = { '':'—', starter:'Starter', pro:'Pro', enterprise:'Enterprise' };
+const AVATAR_GRADS  = ['linear-gradient(135deg,#667eea,#764ba2)','linear-gradient(135deg,#f093fb,#f5576c)','linear-gradient(135deg,#4facfe,#00f2fe)','linear-gradient(135deg,#43e97b,#38f9d7)','linear-gradient(135deg,#fa709a,#fee140)','linear-gradient(135deg,#a18cd1,#fbc2eb)','linear-gradient(135deg,#ffecd2,#fcb69f)','linear-gradient(135deg,#2d3561,#c05c7e)'];
+
+const PAGE_TITLES = { overview:'Übersicht', clients:'Klienten', chat:'Nachrichten', support:'Support-Inbox', settings:'Einstellungen' };
+
+// ===== DATA =====
+let _apiLeadsLoaded = false; // true once API responded (even empty)
+
+function getRequests() {
+  // If API responded, use real data only (even if empty)
+  if (_apiLeadsLoaded) {
+    return _leadsFromAPI.map(l => ({
+      id:    l.id,
+      name:  l.name,
+      salon: l.salon_name || '',
+      phone: l.phone,
+      email: l.email || '',
+      slot:  l.slot  || 'nächstmöglich',
+      ts:    l.created_at,
+      status: l.status || 'new'
+    }));
+  }
+  // API not yet loaded — show nothing (not demo data)
+  return [];
+}
+
+async function loadLeadsFromAPI() {
+  try {
+    const res = await fetch(`${BACKEND}/leads`);
+    if (!res.ok) return;
+    _leadsFromAPI = await res.json();
+    _apiLeadsLoaded = true;
+    renderOverview();
+    renderClients();
+    updateBadges();
+  } catch(e) { /* offline */ }
+}
+
+async function loadSalonsFromAPI() {
+  try {
+    const res = await fetch(`${BACKEND}/salons/all`);
+    if (!res.ok) return;
+    _salonsFromAPI = await res.json();
+    // Merge into localStorage so they appear in Live-Accounts
+    const existing = getAccounts();
+    const existingIds = new Set(existing.map(a => a.supabaseId || a.id));
+    let changed = false;
+    for (const s of _salonsFromAPI) {
+      if (!existingIds.has(s.id)) {
+        existing.push({
+          id: 'acc_' + s.id.slice(0, 8),
+          supabaseId: s.id,
+          name: s.name || s.email,
+          salon: s.name || '',
+          email: s.email,
+          phone: s.wa_phone || '',
+          passHash: '',
+          plan: s.plan || 'pro',
+          accountType: 'live',
+          preloadDemo: false,
+          trialDays: null,
+          createdAt: s.created_at,
+          status: 'active'
+        });
+        changed = true;
+      }
+    }
+    if (changed) saveAccounts(existing);
+    renderClients();
+    updateBadges();
+  } catch(e) { /* offline */ }
+}
+function getMeta() {
+  try { return JSON.parse(localStorage.getItem('admin_meta') || '{}'); } catch { return {}; }
+}
+function saveMeta(m) { localStorage.setItem('admin_meta', JSON.stringify(m)); }
+function getChats() {
+  try { return JSON.parse(localStorage.getItem('admin_chats') || '{}'); } catch { return {}; }
+}
+function saveChats(c) { localStorage.setItem('admin_chats', JSON.stringify(c)); }
+
+function getDefaultRequests() {
+  const now = new Date();
+  const d = (h) => { const x = new Date(now); x.setHours(x.getHours()-h); return x.toISOString(); };
+  // Generate 5 upcoming weekday slots from tomorrow
+  const slots = [];
+  const dayNames = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const monthNames = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  const times = ['10:00','14:00','11:00','15:00','09:00'];
+  let cursor = new Date(now); cursor.setDate(cursor.getDate()+1); cursor.setHours(0,0,0,0);
+  while (slots.length < 5) {
+    if (cursor.getDay() !== 0) {
+      const dn = dayNames[cursor.getDay()];
+      const mn = monthNames[cursor.getMonth()];
+      slots.push(`${dn} ${cursor.getDate()}. ${mn} · ${times[slots.length]}`);
+    }
+    cursor.setDate(cursor.getDate()+1);
+  }
+  return [
+    { name:'Fatima Zahra Benali', salon:'Beauté Studio Köln',      phone:'+49 176 12345678', slot:slots[0], ts:d(2) },
+    { name:'Ayşe Kaya',           salon:'Laser & Beauty München',  phone:'+49 151 98765432', slot:slots[1], ts:d(18) },
+    { name:'Maria Santos',        salon:'Glow Studio Hamburg',     phone:'+49 162 34567890', slot:slots[2], ts:d(36) },
+    { name:'Nadia Oufkir',        salon:'NailArt Berlin',          phone:'+49 173 23456789', slot:slots[3], ts:d(50) },
+    { name:'Zeynep Arslan',       salon:'Beauty Lounge Frankfurt', phone:'+49 160 11223344', slot:slots[4], ts:d(72) },
+  ];
+}
+
+function ensureChats() {
+  const reqs = getRequests();
+  let chats = getChats();
+  let changed = false;
+  reqs.forEach(r => {
+    if (!chats[r.phone]) {
+      const ts = new Date(r.ts);
+      const tStr = ts.toLocaleTimeString('de',{hour:'2-digit',minute:'2-digit'});
+      chats[r.phone] = [
+        { from:'client', text:`Hallo! 👋 Ich habe gerade eine Demo für ${r.slot} gebucht. Ich freue mich sehr darauf, Abira kennenzulernen und mehr über die WhatsApp-KI zu erfahren. Bis dann! 🎉`, ts: r.ts }
+      ];
+      changed = true;
+    }
+  });
+  if (changed) saveChats(chats);
+}
+
+function getUnreadCount() {
+  const chats = getChats();
+  const meta = getMeta();
+  let cnt = 0;
+  Object.keys(chats).forEach(phone => {
+    const msgs = chats[phone];
+    const lastRead = meta[phone]?.lastRead || '';
+    const lastClientMsg = msgs.filter(m=>m.from==='client').pop();
+    if (lastClientMsg && lastClientMsg.ts > lastRead) cnt++;
+  });
+  return cnt;
+}
+
+// ===== NAVIGATION =====
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page)?.classList.add('active');
+  document.querySelectorAll('.nav-item[data-page]').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  document.getElementById('topbarTitle').textContent = PAGE_TITLES[page] || 'Admin';
+  const now = new Date();
+  document.getElementById('topbarSub').textContent = now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if (page === 'overview') renderOverview();
+  if (page === 'clients') { renderClients(); renderAccounts(); }
+  if (page === 'chat') renderChatList();
+  if (page === 'support') renderSupportInbox();
+}
+
+// ===== OVERVIEW =====
+let _clientFilter = 'all';
+function setFilter(f, el) {
+  _clientFilter = f;
+  if (el) {
+    document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+  renderClients();
+}
+
+function renderOverview() {
+  const reqs = getRequests();
+  const meta = getMeta();
+  const total = reqs.length;
+  const newOnes = reqs.filter(r => (meta[r.phone]?.status || 'new') === 'new');
+  const active = reqs.filter(r => (meta[r.phone]?.status || 'new') === 'active');
+  const demos = reqs.filter(r => (meta[r.phone]?.status || 'new') === 'demo');
+
+  // Alerts for newest new clients
+  const alertEl = document.getElementById('newClientAlerts');
+  if (alertEl) {
+    alertEl.innerHTML = newOnes.slice(0,2).map(r => `
+      <div class="new-alert" onclick="openChatFor('${r.phone}')">
+        <div class="new-alert-dot"></div>
+        <div class="new-alert-text">
+          <strong>${escH(r.name)}</strong>
+          <span> aus ${escH(r.salon)} hat soeben eine Demo gebucht — </span>
+          <strong style="color:var(--primary)">${escH(r.slot)}</strong>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openChatFor('${r.phone}')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Antworten
+        </button>
+      </div>`).join('');
+  }
+
+  // KPIs
+  const kpiEl = document.getElementById('overviewKpis');
+  if (kpiEl) kpiEl.innerHTML = `
+    <div class="kpi-card violet"><div class="kpi-header"><span class="kpi-label">Anmeldungen gesamt</span><div class="kpi-icon violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div></div><div class="kpi-value">${total}</div><div class="kpi-change up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+${newOnes.length} neu diese Woche</div></div>
+    <div class="kpi-card amber"><div class="kpi-header"><span class="kpi-label">Neue (unbearbeitet)</span><div class="kpi-icon amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div></div><div class="kpi-value">${newOnes.length}</div><div class="kpi-change neutral">Warten auf Kontakt</div></div>
+    <div class="kpi-card green"><div class="kpi-header"><span class="kpi-label">Aktive Klienten</span><div class="kpi-icon green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div></div><div class="kpi-value">${active.length}</div><div class="kpi-change up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>nutzen Abira aktiv</div></div>
+    <div class="kpi-card pink"><div class="kpi-header"><span class="kpi-label">Demo-Termine</span><div class="kpi-icon pink"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div><div class="kpi-value">${demos.length + newOnes.length}</div><div class="kpi-change neutral">geplant / neu</div></div>
+  `;
+
+  // Recent signups
+  const rsEl = document.getElementById('recentSignups');
+  if (rsEl) {
+    rsEl.innerHTML = reqs.slice(0,5).map((r,i) => {
+      const st = meta[r.phone]?.status || 'new';
+      const dt = new Date(r.ts);
+      const ago = _timeAgo(dt);
+      return `<div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border-light)${i===4?';border-bottom:none':''}">
+        <div class="client-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]}">${r.name[0]}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600;color:var(--text)">${escH(r.name)}</div>
+          <div style="font-size:11.5px;color:var(--text-muted)">${escH(r.salon)} · ${ago}</div>
+        </div>
+        <span class="status-badge ${STATUS_CLASS[st]||'st-new'}">${STATUS_LABELS[st]||st}</span>
+        <button class="btn btn-ghost btn-sm" onclick="openChatFor('${r.phone}')">💬</button>
+        <button class="btn btn-ghost btn-sm" onclick="openCreateAcc('${r.phone}')" title="Account erstellen">+</button>
+      </div>`;
+    }).join('');
+  }
+
+  // Activity feed
+  const actEl = document.getElementById('activityFeed');
+  const activities = [
+    { color:'var(--success)', text:`<strong>${reqs[0]?.name || 'Fatima Zahra'}</strong> hat eine Demo gebucht`, time:_timeAgo(new Date(reqs[0]?.ts||Date.now()-7200000)) },
+    { color:'var(--primary)', text:'Admin-Dashboard geöffnet', time:'gerade eben' },
+    { color:'var(--info)', text:`${total} Anmeldungen gesamt im System`, time:'Heute' },
+    { color:'var(--warning)', text:`${newOnes.length} neue Anfragen warten auf Bearbeitung`, time:'Heute' },
+  ];
+  if (actEl) actEl.innerHTML = activities.map(a => `
+    <div class="activity-item">
+      <div class="activity-dot" style="background:${a.color}"></div>
+      <div class="activity-text">${a.text}</div>
+      <div class="activity-time">${a.time}</div>
+    </div>`).join('');
+
+  // Pending demos table
+  const pdEl = document.getElementById('pendingDemos');
+  const pending = reqs.filter(r => ['new','demo'].includes(meta[r.phone]?.status || 'new'));
+  if (pdEl) {
+    if (!pending.length) {
+      pdEl.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-muted);font-size:13px">Keine ausstehenden Demos 🎉</div>`;
+    } else {
+      pdEl.innerHTML = `<table style="width:100%"><thead><tr>
+        <th>Name</th><th>Salon</th><th>WhatsApp</th><th>Slot</th><th>Status</th><th>Aktion</th>
+      </tr></thead><tbody>${pending.map((r,i) => {
+        const st = meta[r.phone]?.status || 'new';
+        return `<tr>
+          <td><div style="display:flex;align-items:center;gap:8px"><div class="client-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]};width:28px;height:28px;font-size:11px">${r.name[0]}</div><strong>${escH(r.name)}</strong></div></td>
+          <td style="color:var(--text-muted)">${escH(r.salon)}</td>
+          <td style="color:var(--info);font-size:12px">${escH(r.phone)}</td>
+          <td><span style="font-size:12px;font-weight:600;color:var(--primary)">${escH(r.slot)}</span></td>
+          <td><span class="status-badge ${STATUS_CLASS[st]||'st-new'}">${STATUS_LABELS[st]||st}</span></td>
+          <td style="display:flex;gap:6px"><button class="btn btn-success btn-sm" onclick="openChatFor('${r.phone}')">💬</button><button class="btn btn-primary btn-sm" onclick="openCreateAcc('${r.phone}')">+ Account</button><button class="btn btn-ghost btn-sm" onclick="previewClientDash('${r.phone}','${r.name.replace(/'/g,'')}')">👁</button></td>
+        </tr>`;
+      }).join('')}</tbody></table>`;
+    }
+  }
+}
+
+// ===== CLIENTS TABLE =====
+function renderClients() {
+  const reqs = getRequests();
+  const meta = getMeta();
+  const q = (document.getElementById('clientSearch')?.value || '').toLowerCase();
+
+  let filtered = reqs.filter(r => {
+    if (_clientFilter !== 'all' && (meta[r.phone]?.status || 'new') !== _clientFilter) return false;
+    if (q && !r.name.toLowerCase().includes(q) && !r.salon.toLowerCase().includes(q) && !r.phone.includes(q)) return false;
+    return true;
+  });
+
+  const tbody = document.getElementById('clientsTableBody');
+  if (!tbody) return;
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--text-muted)">Keine Klienten gefunden.</td></tr>`;
+    return;
+  }
+
+  const accs = getAccounts();
+  tbody.innerHTML = filtered.map((r,i) => {
+    const m = meta[r.phone] || {};
+    const st = m.status || 'new';
+    const dt = new Date(r.ts);
+    const hasAcc = accs.some(a => a.phone === r.phone || (a.email && m.email && a.email===m.email));
+    return `<tr>
+      <td style="color:var(--text-muted);font-size:12px">${i+1}</td>
+      <td><div style="display:flex;align-items:center;gap:8px">
+        <div class="client-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]}">${r.name[0]}</div>
+        <div><div style="font-size:13px;font-weight:600;color:var(--text)">${escH(r.name)}</div>${m.notes?`<div style="font-size:11px;color:var(--text-muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escH(m.notes)}</div>`:''}
+      </div></div></td>
+      <td style="color:var(--text-muted)">${escH(r.salon)}</td>
+      <td><a style="color:var(--info);font-size:12.5px;text-decoration:none" href="https://wa.me/${r.phone.replace(/\D/g,'')}" target="_blank">${escH(r.phone)}</a></td>
+      <td><span style="font-size:12px;font-weight:500;color:var(--primary)">${escH(r.slot)}</span></td>
+      <td style="font-size:12px;color:var(--text-muted)">${dt.toLocaleDateString('de-DE')}<br><span style="font-size:10px">${_timeAgo(dt)}</span></td>
+      <td>
+        <select class="status-sel" onchange="quickStatus('${r.phone}',this.value)">
+          ${['new','contacted','demo','active','cancelled'].map(s => `<option value="${s}" ${st===s?'selected':''}>${STATUS_LABELS[s]}</option>`).join('')}
+        </select>
+      </td>
+      <td><span style="font-size:12px;color:var(--text-muted)">${PLAN_LABELS[m.plan||'']}</span></td>
+      <td>
+        <div style="display:flex;gap:4px;align-items:center">
+          <button class="icon-btn" title="Details" onclick="openClientModal('${r.phone}')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+          <button class="icon-btn" title="Chat" onclick="openChatFor('${r.phone}')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </button>
+          <button class="icon-btn" title="Dashboard-Vorschau" onclick="previewClientDash('${r.phone}','${r.name.replace(/'/g,'')}')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          ${hasAcc
+            ? `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(16,185,129,.12);color:var(--success);white-space:nowrap">✓ Account</span>`
+            : `<button class="btn btn-primary btn-sm" onclick="openCreateAcc('${r.phone}')" style="white-space:nowrap;font-size:11px;background:linear-gradient(135deg,var(--primary),var(--primary-dark))">+ Account</button>`}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function quickStatus(phone, status) {
+  const meta = getMeta();
+  if (!meta[phone]) meta[phone] = {};
+  meta[phone].status = status;
+  saveMeta(meta);
+  showToast(`Status auf "${STATUS_LABELS[status]}" gesetzt`, 'success');
+  updateBadges();
+}
+
+// ===== CLIENT MODAL =====
+let _modalPhone = '';
+function openClientModal(phone) {
+  _modalPhone = phone;
+  const reqs = getRequests();
+  const r = reqs.find(x => x.phone === phone);
+  const meta = getMeta();
+  const m = meta[phone] || {};
+  if (!r) return;
+  document.getElementById('clientModalName').textContent = r.name;
+  document.getElementById('modalClientPhone').value = phone;
+  document.getElementById('modalPhone').textContent = r.phone;
+  document.getElementById('modalSalon').textContent = r.salon;
+  document.getElementById('modalSlot').textContent = r.slot;
+  document.getElementById('modalDate').textContent = new Date(r.ts).toLocaleString('de-DE');
+  document.getElementById('modalStatus').value = m.status || 'new';
+  document.getElementById('modalPlan').value = m.plan || '';
+  document.getElementById('modalNotes').value = m.notes || '';
+  document.getElementById('clientModal').classList.add('show');
+}
+function closeModal(id) { document.getElementById(id)?.classList.remove('show'); }
+function saveClientModal() {
+  const phone = document.getElementById('modalClientPhone').value;
+  const meta = getMeta();
+  if (!meta[phone]) meta[phone] = {};
+  meta[phone].status = document.getElementById('modalStatus').value;
+  meta[phone].plan = document.getElementById('modalPlan').value;
+  meta[phone].notes = document.getElementById('modalNotes').value;
+  saveMeta(meta);
+  closeModal('clientModal');
+  renderClients();
+  updateBadges();
+  showToast('Gespeichert!', 'success');
+}
+
+// ===== ACCOUNTS =====
+function getAccounts() {
+  try { return JSON.parse(localStorage.getItem('gd_accounts') || '[]'); } catch { return []; }
+}
+function saveAccounts(a) { localStorage.setItem('gd_accounts', JSON.stringify(a)); }
+
+let _pendingCreds = '';
+let _accType = 'demo';
+
+function selectAccType(type) {
+  _accType = type;
+  const demoEl = document.getElementById('typeDemo');
+  const liveEl = document.getElementById('typeLive');
+  const planGroup = document.getElementById('accPlanGroup');
+  const titleEl = document.getElementById('accModalTitle');
+  if (type === 'demo') {
+    demoEl.style.border = '2px solid var(--primary)';
+    demoEl.style.background = 'rgba(139,92,246,.08)';
+    liveEl.style.border = '2px solid var(--border-light)';
+    liveEl.style.background = 'transparent';
+    planGroup.style.display = 'none';
+    if (titleEl) titleEl.textContent = '🎯 Demo-Account erstellen';
+  } else {
+    liveEl.style.border = '2px solid var(--success)';
+    liveEl.style.background = 'rgba(16,185,129,.08)';
+    demoEl.style.border = '2px solid var(--border-light)';
+    demoEl.style.background = 'transparent';
+    planGroup.style.display = '';
+    if (titleEl) titleEl.textContent = '✅ Live-Account erstellen';
+  }
+}
+
+function openCreateAcc(phone) {
+  const reqs = getRequests();
+  const r = reqs.find(x => x.phone === phone) || {};
+  document.getElementById('accClientPhone').value = phone;
+  document.getElementById('accLeadId').value = r.id || '';
+  document.getElementById('accName').value = r.name || '';
+  document.getElementById('accSalon').value = r.salon_name || r.salon || '';
+  document.getElementById('accEmail').value = '';
+  document.getElementById('accPassword').value = '';
+  document.getElementById('accPlan').value = 'pro';
+  document.getElementById('accSuccessBox').style.display = 'none';
+  document.getElementById('accSaveBtn').style.display = '';
+  // Reset to demo type
+  _accType = 'demo';
+  selectAccType('demo');
+  document.querySelector('input[name="accType"][value="demo"]').checked = true;
+  const titleEl = document.getElementById('accModalTitle');
+  if (titleEl) titleEl.textContent = phone ? '🎯 Account erstellen' : 'Neuer Account';
+  document.getElementById('createAccModal').classList.add('show');
+}
+
+function generatePassword() {
+  const words = ['Glow','Star','Beauty','Salon','Pro','Style'];
+  const w = words[Math.floor(Math.random()*words.length)];
+  const n = String(Math.floor(1000 + Math.random()*9000));
+  const pwd = w + n + '!';
+  const inp = document.getElementById('accPassword');
+  inp.value = pwd;
+  inp.type = 'text';
+  document.getElementById('accPwdToggle').textContent = 'Verstecken';
+}
+
+function toggleAccPwd() {
+  const inp = document.getElementById('accPassword');
+  const btn = document.getElementById('accPwdToggle');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.textContent = inp.type === 'password' ? 'Zeigen' : 'Verstecken';
+}
+
+async function saveAccount() {
+  const name   = document.getElementById('accName').value.trim();
+  const salon  = document.getElementById('accSalon').value.trim();
+  const email  = document.getElementById('accEmail').value.trim().toLowerCase();
+  const pwd    = document.getElementById('accPassword').value;
+  const plan   = document.getElementById('accPlan').value;
+  const phone  = document.getElementById('accClientPhone').value;
+
+  if (!name)  { showToast('Bitte Name eingeben.','error'); return; }
+  if (!salon) { showToast('Bitte Salonname eingeben.','error'); return; }
+  if (!email||!email.includes('@')) { showToast('Bitte gültige E-Mail eingeben.','error'); return; }
+  if (!pwd||pwd.length<6) { showToast('Passwort min. 6 Zeichen.','error'); return; }
+
+  const accs = getAccounts();
+  const isDemoAcc = _accType === 'demo';
+  const saveBtn = document.getElementById('accSaveBtn');
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Wird erstellt…'; }
+
+  const leadId = document.getElementById('accLeadId')?.value || '';
+  let backendOk = false;
+
+  try {
+    let res, d;
+    if (leadId) {
+      // Lead from Supabase — use approve flow (sends WhatsApp creds)
+      res = await fetch(`${BACKEND}/leads/${leadId}/approve`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pwd })
+      });
+    } else {
+      // Manual creation — create salon directly in Supabase
+      res = await fetch(`${BACKEND}/salons/admin-create`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: pwd, name: salon, phone, plan: isDemoAcc ? 'trial' : plan })
+      });
+    }
+    if (res && res.ok) {
+      d = await res.json();
+      backendOk = true;
+      _pendingCreds = `E-Mail: ${d.email || email}\nPasswort: ${d.password || pwd}\nLogin: https://abira.studio`;
+      document.getElementById('accCredText').innerHTML =
+        `✅ <strong>Account in Supabase erstellt!</strong><br>E-Mail: <strong style="color:var(--success)">${escH(d.email || email)}</strong><br>Passwort: <strong style="color:var(--success)">${escH(d.password || pwd)}</strong><br><small style="color:var(--text-muted)">${leadId ? 'Zugangsdaten wurden per WhatsApp gesendet ✓' : 'Salon in Supabase gespeichert ✓'}</small>`;
+      // Also save to localStorage so it appears in admin list
+      const acc = {
+        id: d.salonId || 'acc_'+Math.random().toString(36).substr(2,8),
+        name, salon, email, phone,
+        passHash: btoa(pwd),
+        plan: isDemoAcc ? 'demo' : plan,
+        accountType: _accType,
+        preloadDemo: isDemoAcc,
+        trialDays: isDemoAcc ? 14 : null,
+        createdAt: new Date().toISOString(),
+        status: 'active',
+        supabaseId: d.salonId
+      };
+      accs.push(acc);
+      saveAccounts(accs);
+      if (leadId) await loadLeadsFromAPI();
+    } else if (res) {
+      const errData = await res.json().catch(() => ({}));
+      console.error('[saveAccount] backend error:', res.status, errData);
+      showToast('Backend error ' + res.status + ': ' + JSON.stringify(errData), 'error');
+    }
+  } catch(e) {
+    console.error('[saveAccount]', e);
+    showToast('Network error: ' + e.message, 'error');
+  }
+
+  if (!backendOk) {
+    // localStorage fallback (offline only)
+    const acc = {
+      id: 'acc_'+Math.random().toString(36).substr(2,8),
+      name, salon, email, phone,
+      passHash: btoa(pwd),
+      plan: isDemoAcc ? 'demo' : plan,
+      accountType: _accType,
+      preloadDemo: isDemoAcc,
+      trialDays: isDemoAcc ? 14 : null,
+      createdAt: new Date().toISOString(),
+      status: 'active'
+    };
+    accs.push(acc);
+    saveAccounts(accs);
+    const meta = getMeta();
+    if (!meta[phone]) meta[phone] = {};
+    meta[phone].status = 'active';
+    meta[phone].plan = plan;
+    saveMeta(meta);
+    const accTypeLabel = isDemoAcc ? '🎯 Demo (14 Tage)' : '✅ Live';
+    _pendingCreds = `Typ: ${isDemoAcc?'Demo-Account':'Live-Account'}\nE-Mail: ${email}\nPasswort: ${pwd}\nLogin: abira.studio`;
+    document.getElementById('accCredText').innerHTML =
+      `Typ: <strong style="color:${isDemoAcc?'var(--primary)':'var(--success)'}">${accTypeLabel}</strong><br>E-Mail: <strong style="color:var(--success)">${escH(email)}</strong><br>Passwort: <strong style="color:var(--success)">${escH(pwd)}</strong>`;
+  }
+
+  document.getElementById('accSuccessBox').style.display = 'block';
+  document.getElementById('accSaveBtn').style.display = 'none';
+  showToast('Account erstellt! ✅', 'success');
+  renderClients();
+  renderAccounts();
+  updateBadges();
+}
+
+function copyCredentials() {
+  navigator.clipboard?.writeText(_pendingCreds).then(()=>{
+    showToast('Zugangsdaten kopiert! 📋','success');
+  }).catch(()=>{
+    showToast('Bitte manuell kopieren.','error');
+  });
+}
+
+function renderAccounts() {
+  const accs = getAccounts();
+  const el = document.getElementById('accountsList');
+  const cnt = document.getElementById('accCount');
+  if (cnt) cnt.textContent = `· ${accs.length} Accounts`;
+  if (!el) return;
+  if (!accs.length) {
+    el.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-muted);font-size:13px">Noch keine Live-Accounts erstellt.<br><span style="font-size:12px">Klicken Sie auf "Account erstellen" in der Klienten-Tabelle.</span></div>`;
+    return;
+  }
+  const planLabels = {demo:'Demo 🎯',starter:'Starter',pro:'Pro',enterprise:'Enterprise'};
+  const planColors = {demo:'var(--primary)',starter:'var(--info)',pro:'var(--primary)',enterprise:'var(--warning)'};
+  el.innerHTML = `<table style="width:100%"><thead><tr>
+    <th>Name</th><th>Salon</th><th>E-Mail</th><th>Typ</th><th>Plan</th><th>Erstellt</th><th>Aktion</th>
+  </tr></thead><tbody>${accs.map((a,i)=>{
+    const isDemo = a.accountType==='demo'||a.plan==='demo';
+    const typeLabel = isDemo ? '🎯 Demo' : '✅ Live';
+    const typeColor = isDemo ? 'var(--primary)' : 'var(--success)';
+    let trialInfo = '';
+    if (isDemo && a.createdAt) {
+      const daysLeft = 14 - Math.floor((Date.now()-new Date(a.createdAt).getTime())/(1000*86400));
+      trialInfo = `<br><span style="font-size:10px;color:${daysLeft>0?'var(--warning)':'var(--danger)'}">${daysLeft>0?daysLeft+' Tage übrig':'Abgelaufen'}</span>`;
+    }
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:8px"><div class="client-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]};width:28px;height:28px;font-size:11px">${a.name[0]}</div><strong>${escH(a.name)}</strong></div></td>
+      <td style="color:var(--text-muted)">${escH(a.salon)}</td>
+      <td style="color:var(--info);font-size:12.5px">${escH(a.email)}</td>
+      <td><span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:${typeColor}22;color:${typeColor}">${typeLabel}</span>${trialInfo}</td>
+      <td><span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:${planColors[a.plan]||'var(--primary)'}22;color:${planColors[a.plan]||'var(--primary)'}">${planLabels[a.plan]||a.plan}</span></td>
+      <td style="font-size:12px;color:var(--text-muted)">${new Date(a.createdAt).toLocaleDateString('de-DE')}</td>
+      <td style="display:flex;gap:6px">
+        ${isDemo?`<button class="btn btn-success btn-sm" onclick="upgradeToLive('${a.id}')" title="Zu Live upgraden">→ Live</button>`:''}
+        <button class="btn btn-danger btn-sm" onclick="deleteAccount('${a.id}')">Löschen</button>
+      </td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+function deleteAccount(id) {
+  if (!confirm('Account wirklich löschen?')) return;
+  const accs = getAccounts().filter(a => a.id !== id);
+  saveAccounts(accs);
+  renderAccounts();
+  showToast('Account gelöscht.','success');
+}
+function previewClientDash(phone, name) {
+  const encodedName = encodeURIComponent(name);
+  window.open(`index.html?adminPreview=1&phone=${encodeURIComponent(phone)}&client=${encodedName}`, '_blank');
+}
+
+function upgradeToLive(id) {
+  const accs = getAccounts();
+  const a = accs.find(x => x.id === id);
+  if (!a) return;
+  const plan = prompt('Plan wählen (starter / pro / enterprise):', 'pro');
+  if (!plan || !['starter','pro','enterprise'].includes(plan)) return;
+  a.accountType = 'live';
+  a.plan = plan;
+  a.trialDays = null;
+  saveAccounts(accs);
+  renderAccounts();
+  renderClients();
+  showToast(`${a.name} zu Live-${plan} upgraded! ✅`, 'success');
+}
+
+// ===== CHAT =====
+let _activeChatPhone = null;
+
+function renderChatList() {
+  const reqs = getRequests();
+  const meta = getMeta();
+  const chats = getChats();
+  const el = document.getElementById('chatListItems');
+  if (!el) return;
+
+  const unread = getUnreadCount();
+  const ucEl = document.getElementById('chatUnreadCount');
+  if (ucEl) ucEl.textContent = unread ? `${unread} ungelesen` : '';
+
+  el.innerHTML = reqs.map((r,i) => {
+    const msgs = chats[r.phone] || [];
+    const last = msgs[msgs.length-1];
+    const lastRead = meta[r.phone]?.lastRead || '';
+    const hasUnread = last && last.from==='client' && last.ts > lastRead;
+    const timeStr = last ? _timeAgo(new Date(last.ts)) : _timeAgo(new Date(r.ts));
+    const lastText = last ? last.text : `Demo gebucht: ${r.slot}`;
+    return `<div class="chat-item${_activeChatPhone===r.phone?' active':''}" onclick="openChat('${r.phone}')">
+      <div class="chat-item-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]}">${r.name[0]}</div>
+      <div class="chat-item-body">
+        <div class="chat-item-top"><span class="chat-item-name">${escH(r.name)}</span><span class="chat-item-time">${timeStr}</span></div>
+        <div class="chat-item-msg">${hasUnread?'<strong style="color:var(--text)">':''}${escH(lastText.slice(0,55))}${lastText.length>55?'…':''}${hasUnread?'</strong>':''}</div>
+      </div>
+      ${hasUnread?`<div class="unread-badge">!</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function openChat(phone) {
+  _activeChatPhone = phone;
+  // Mark as read
+  const meta = getMeta();
+  const chats = getChats();
+  const msgs = chats[phone] || [];
+  if (!meta[phone]) meta[phone] = {};
+  if (msgs.length) meta[phone].lastRead = msgs[msgs.length-1].ts;
+  saveMeta(meta);
+
+  const reqs = getRequests();
+  const r = reqs.find(x => x.phone === phone);
+  if (!r) return;
+  const i = reqs.indexOf(r);
+
+  renderChatList();
+  const cr = document.getElementById('chatRight');
+  if (!cr) return;
+
+  cr.innerHTML = `
+    <div class="chat-right-header">
+      <div class="chat-item-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]};width:36px;height:36px">${r.name[0]}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:700;color:var(--text)">${escH(r.name)}</div>
+        <div style="font-size:11.5px;color:var(--text-muted)">${escH(r.salon)} · <span style="color:var(--info)">${escH(r.phone)}</span></div>
+      </div>
+      <span class="status-badge ${STATUS_CLASS[meta[phone]?.status||'new']}">${STATUS_LABELS[meta[phone]?.status||'new']}</span>
+      <button class="btn btn-ghost btn-sm" onclick="openClientModal('${phone}')">Details</button>
+    </div>
+    <div class="chat-messages" id="msgArea">${renderMessages(phone)}</div>
+    <div class="chat-input-area">
+      <textarea class="chat-input" id="chatInput" placeholder="Antwort an ${escH(r.name)}…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+      <button class="send-btn" onclick="sendMsg()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>`;
+
+  document.getElementById('msgArea')?.scrollTo(0, 99999);
+}
+
+function openChatFor(phone) {
+  navigateTo('chat');
+  setTimeout(() => openChat(phone), 50);
+}
+
+function renderMessages(phone) {
+  const chats = getChats();
+  const msgs = chats[phone] || [];
+  if (!msgs.length) return `<div style="text-align:center;color:var(--text-muted);font-size:13px;margin-top:40px">Noch keine Nachrichten</div>`;
+  const reqs = getRequests();
+  const r = reqs.find(x => x.phone === phone);
+  const clientInitial = r ? r.name[0] : '?';
+  const idx = reqs.indexOf(r);
+  const grad = AVATAR_GRADS[idx >= 0 ? idx % AVATAR_GRADS.length : 0];
+  return msgs.map(m => {
+    const isAdmin = m.from === 'admin';
+    const t = new Date(m.ts).toLocaleTimeString('de',{hour:'2-digit',minute:'2-digit'});
+    if (isAdmin) return `<div class="msg-out"><div><div class="mbubble">${escH(m.text).replace(/\n/g,'<br>')}</div><div class="msg-time">${t} · Du</div></div></div>`;
+    return `<div class="msg-in"><div class="chat-item-avatar" style="background:${grad};width:28px;height:28px;font-size:12px;border-radius:8px">${clientInitial}</div><div><div class="mbubble">${escH(m.text).replace(/\n/g,'<br>')}</div><div class="msg-time">${t} · Klient</div></div></div>`;
+  }).join('');
+}
+
+function sendMsg() {
+  const inp = document.getElementById('chatInput');
+  if (!inp || !inp.value.trim() || !_activeChatPhone) return;
+  const text = inp.value.trim();
+  inp.value = '';
+  const chats = getChats();
+  if (!chats[_activeChatPhone]) chats[_activeChatPhone] = [];
+  chats[_activeChatPhone].push({ from:'admin', text, ts: new Date().toISOString() });
+  saveChats(chats);
+  document.getElementById('msgArea').innerHTML = renderMessages(_activeChatPhone);
+  document.getElementById('msgArea')?.scrollTo(0, 99999);
+  renderChatList();
+  showToast('Nachricht gesendet!', 'success');
+}
+
+// ===== SETTINGS =====
+function saveAdminSettings() {
+  localStorage.setItem('admin_name', document.getElementById('settingName')?.value || 'Noureddine Alaoui');
+  showToast('Gespeichert!', 'success');
+}
+function clearTestData() {
+  if (!confirm('Alle Demo-Anfragen und Chats wirklich löschen?')) return;
+  localStorage.removeItem('gd_demo_requests');
+  localStorage.removeItem('admin_meta');
+  localStorage.removeItem('admin_chats');
+  location.reload();
+}
+function adminLogout() {
+  localStorage.removeItem('gd_is_admin');
+  showToast('Abgemeldet…', 'success');
+  setTimeout(() => { window.location.href = 'landing.html'; }, 800);
+}
+
+// ===== SUPPORT INBOX =====
+function renderSupportInbox() {
+  const msgs = JSON.parse(localStorage.getItem('gd_support_msgs') || '[]');
+  const container = document.getElementById('supportInboxMsgs');
+  const emptyEl   = document.getElementById('supportInboxEmpty');
+  if (!container) return;
+
+  // Update badge
+  const badge = document.getElementById('sideSupportBadge');
+  if (badge) badge.style.display = 'none';
+
+  if (!msgs.length) {
+    container.style.display = 'none';
+    if (emptyEl) emptyEl.style.display = 'block';
+    return;
+  }
+  container.style.display = 'flex';
+  if (emptyEl) emptyEl.style.display = 'none';
+
+  container.innerHTML = msgs.map(m => {
+    const isClient = m.type === 'out'; // 'out' = sent by client
+    const time = m.time ? new Date(m.time).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
+    return `
+      <div style="display:flex;flex-direction:column;align-items:${isClient ? 'flex-end' : 'flex-start'};gap:2px">
+        <div style="font-size:10.5px;color:var(--text-muted);margin-bottom:1px">${isClient ? 'Client' : 'Abira Support'}${time ? ' · ' + time : ''}</div>
+        <div style="max-width:75%;padding:9px 13px;border-radius:12px;${isClient
+          ? 'background:linear-gradient(135deg,var(--primary),#7C3AED);color:#fff;border-bottom-right-radius:4px'
+          : 'background:var(--surface-2);color:var(--text);border-bottom-left-radius:4px'};font-size:13px;line-height:1.5">
+          ${escH(m.text)}
+        </div>
+      </div>`;
+  }).join('');
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendSupportReply() {
+  const input = document.getElementById('supportReplyInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  const stored = JSON.parse(localStorage.getItem('gd_support_msgs') || '[]');
+  stored.push({ text, type: 'in', time: Date.now() }); // 'in' = from support side
+  localStorage.setItem('gd_support_msgs', JSON.stringify(stored));
+  localStorage.setItem('gd_support_unread', '1'); // notify client
+  renderSupportInbox();
+  showToast('Antwort gesendet', 'success');
+}
+
+function clearSupportMsgs() {
+  if (!confirm('Support-Verlauf wirklich löschen?')) return;
+  localStorage.removeItem('gd_support_msgs');
+  localStorage.removeItem('gd_support_unread');
+  renderSupportInbox();
+}
+
+// ===== BADGES =====
+function updateBadges() {
+  const reqs = getRequests();
+  const meta = getMeta();
+  const newCount = reqs.filter(r => (meta[r.phone]?.status || 'new') === 'new').length;
+  const badge = document.getElementById('sideNewBadge');
+  if (badge) { badge.textContent = newCount; badge.style.display = newCount ? '' : 'none'; }
+  const unread = getUnreadCount();
+  const chatBadge = document.getElementById('sideChatBadge');
+  const notifDot = document.getElementById('notifDot');
+  if (chatBadge) chatBadge.style.display = unread ? '' : 'none';
+  if (notifDot) notifDot.style.display = unread ? '' : 'none';
+  // Support badge — show if client has new messages not yet seen by admin
+  const supportMsgs = JSON.parse(localStorage.getItem('gd_support_msgs') || '[]');
+  const hasClientMsgs = supportMsgs.some(m => m.type === 'out');
+  const supportBadge = document.getElementById('sideSupportBadge');
+  if (supportBadge) supportBadge.style.display = hasClientMsgs ? '' : 'none';
+}
+
+// ===== UTILS =====
+function escH(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showToast(msg, type='success') {
+  const w = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = `<div class="toast-dot"></div>${msg}`;
+  w.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+function _timeAgo(date) {
+  const diff = (Date.now() - date.getTime()) / 1000;
+  if (diff < 60) return 'gerade eben';
+  if (diff < 3600) return `vor ${Math.floor(diff/60)} Min`;
+  if (diff < 86400) return `vor ${Math.floor(diff/3600)} Std`;
+  return `vor ${Math.floor(diff/86400)} Tag${diff/86400>=2?'en':''}`;
+}
+function refreshData() { navigateTo('overview'); showToast('Daten aktualisiert', 'success'); }
+
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded', () => {
+  // Guard: only admins may access this page
+  if (localStorage.getItem('gd_is_admin') !== '1') {
+    window.location.replace('landing.html');
+    return;
+  }
+  ensureChats();
+  navigateTo('overview');
+  updateBadges();
+  loadLeadsFromAPI();
+  loadSalonsFromAPI();
+  // Set date
+  const now = new Date();
+  document.getElementById('topbarSub').textContent = now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  // Auto-open newest chat on load
+  const reqs = getRequests();
+  if (reqs.length) {
+    const newest = reqs[0];
+    setTimeout(() => {
+      const meta = getMeta();
+      const chats = getChats();
+      const lastRead = meta[newest.phone]?.lastRead || '';
+      const msgs = chats[newest.phone] || [];
+      const hasUnread = msgs.some(m => m.from==='client' && m.ts > lastRead);
+      if (hasUnread) {
+        const dot = document.getElementById('notifDot');
+        if (dot) dot.style.display = '';
+        const badge = document.getElementById('sideChatBadge');
+        if (badge) badge.style.display = '';
+      }
+    }, 500);
+  }
+  // Refresh every 30s (simulates real-time)
+  setInterval(() => { updateBadges(); }, 30000);
+});
+
+// Close modals on backdrop click
+['clientModal','createAccModal'].forEach(id => {
+  document.getElementById(id)?.addEventListener('click', e => {
+    if (e.target.id === id) closeModal(id);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:jade-nasturtium-898725.netlify.app)",
+      "Bash(node --check index.html)",
+      "Bash(node --check /tmp/main_script.js)",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}
