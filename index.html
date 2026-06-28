@@ -2277,6 +2277,17 @@ function navigateTo(page) {
     if (page === 'whatsapp' && typeof renderWaTemplates === 'function') renderWaTemplates();
     if (page === 'staff' && typeof renderStaffPage === 'function') renderStaffPage();
   } catch(e) {}
+  window._currentPage = page;
+}
+var _apptRefreshInterval = null;
+function _startApptAutoRefresh() {
+  if (_apptRefreshInterval) clearInterval(_apptRefreshInterval);
+  _apptRefreshInterval = setInterval(function() {
+    if (window._currentPage === 'appointments' && typeof _loadCloudData === 'function' && typeof renderCalendar === 'function') {
+      _cloudDataLoaded = false;
+      _loadCloudData().then(function(){ renderCalendar(); });
+    }
+  }, 30000);
 }
 function toggleSidebar() {
   var s = document.getElementById('sidebar');
@@ -2416,6 +2427,7 @@ window.addEventListener('DOMContentLoaded', function() {
     window.location.replace('landing.html');
     return;
   }
+  _startApptAutoRefresh();
   // Admin guard
   const _previewPhone = _urlParams.get('phone') || '';
   const _previewName  = _urlParams.get('client') || '';
