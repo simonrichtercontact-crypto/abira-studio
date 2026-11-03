@@ -358,6 +358,10 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
         Einstellungen
       </div>
+      <div class="nav-item" data-page="abonnements" onclick="navigateTo('abonnements')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Abonnements
+      </div>
       <div style="font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:16px 10px 4px">Vorschau</div>
       <div class="nav-item" onclick="window.open('index.html?adminPreview=1','_blank')">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -640,8 +644,139 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
         </div>
       </div>
 
+      <!-- ABONNEMENTS PAGE -->
+      <div class="page" id="page-abonnements">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h2 style="font-size:20px;font-weight:700;margin-bottom:4px">Abonnements</h2>
+            <p style="font-size:13px;color:var(--text-muted)">Verwalten Sie monatliche Zahlungen per Banküberweisung.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div style="background:var(--surface-2);border:1px solid var(--border-light);border-radius:8px;padding:8px 14px;font-size:12px">
+              <span style="color:var(--text-muted)">Abira IBAN:</span>
+              <strong id="aboIBANDisplay" style="font-family:monospace;margin-left:6px">DE89 3704 0044 0532 0130 00</strong>
+              <span style="color:var(--text-muted);margin-left:6px">· BIC: COBADEFFXXX</span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openAboIBANEdit()">✏️ IBAN ändern</button>
+          </div>
+        </div>
+
+        <!-- Summary KPIs -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px">
+          <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:12px;padding:16px">
+            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Aktive Abos</div>
+            <div id="aboKpiActive" style="font-size:26px;font-weight:700;color:var(--success)">—</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:12px;padding:16px">
+            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Überfällig</div>
+            <div id="aboKpiOverdue" style="font-size:26px;font-weight:700;color:var(--danger)">—</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:12px;padding:16px">
+            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">MRR (Soll)</div>
+            <div id="aboKpiMRR" style="font-size:26px;font-weight:700;color:var(--primary)">—</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:12px;padding:16px">
+            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Diesen Monat</div>
+            <div id="aboKpiThisMonth" style="font-size:26px;font-weight:700;color:var(--warning)">—</div>
+          </div>
+        </div>
+
+        <!-- Salons table -->
+        <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:12px;overflow:hidden">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;gap:10px">
+            <span style="font-size:14px;font-weight:600">Alle Salons</span>
+            <span style="font-size:11px;color:var(--text-muted);margin-left:auto">Klick auf Salon → Abo bearbeiten · Klick auf ✓ → Zahlung einbuchen</span>
+          </div>
+          <div id="aboTableBody" style="font-size:13px">
+            <div style="padding:40px;text-align:center;color:var(--text-muted)">Lade Daten…</div>
+          </div>
+        </div>
+      </div>
+      <!-- /ABONNEMENTS PAGE -->
+
     </div><!-- /content -->
   </main>
+</div>
+
+<!-- ABONNEMENTS MODAL -->
+<div class="modal-overlay" id="aboModal">
+  <div class="modal" style="max-width:480px;width:90%">
+    <div class="modal-header">
+      <div class="modal-title" id="aboModalTitle">Abonnement bearbeiten</div>
+      <button class="modal-close" onclick="closeModal('aboModal')">✕</button>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+      <input type="hidden" id="aboSalonId">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">Plan</label>
+          <select class="form-input" id="aboPlan">
+            <option value="">— Kein Abo —</option>
+            <option value="starter">Starter (79€)</option>
+            <option value="pro">Pro (149€)</option>
+            <option value="enterprise">Enterprise (299€)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">Preis / Monat (€)</label>
+          <input class="form-input" id="aboPrice" type="number" min="0" placeholder="149">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">Startdatum</label>
+          <input class="form-input" id="aboStart" type="date">
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">Fällig am (Tag)</label>
+          <input class="form-input" id="aboBillingDay" type="number" min="1" max="28" placeholder="1">
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">Verwendungszweck</label>
+        <input class="form-input" id="aboBankRef" readonly style="font-family:monospace;font-size:12px;opacity:.8">
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Kunde nutzt diesen Verwendungszweck bei der Überweisung.</div>
+      </div>
+
+      <!-- Payment history -->
+      <div id="aboPaymentHistory" style="background:var(--surface-2);border-radius:8px;padding:12px;font-size:12px;max-height:160px;overflow-y:auto"></div>
+
+      <div id="aboSaveStatus" style="font-size:12px;min-height:16px"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" style="flex:1" onclick="closeModal('aboModal')">Abbrechen</button>
+        <button class="btn btn-ghost" style="flex:1" id="aboMarkPaidBtn" onclick="markCurrentMonthPaid()">✓ Zahlung empfangen</button>
+        <button class="btn btn-primary" style="flex:1" id="aboSaveBtn" onclick="saveAbo()">Speichern</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABO IBAN EDIT MODAL -->
+<div class="modal-overlay" id="aboIBANModal">
+  <div class="modal" style="max-width:380px;width:90%">
+    <div class="modal-header">
+      <div class="modal-title">Abira Bankdaten</div>
+      <button class="modal-close" onclick="closeModal('aboIBANModal')">✕</button>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">IBAN</label>
+        <input class="form-input" id="aboIBANInput" placeholder="DE89 3704 0044 …" style="font-family:monospace">
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">BIC</label>
+        <input class="form-input" id="aboBICInput" placeholder="COBADEFFXXX">
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">Kontoinhaber</label>
+        <input class="form-input" id="aboOwnerInput" placeholder="Abira GmbH">
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" style="flex:1" onclick="closeModal('aboIBANModal')">Abbrechen</button>
+        <button class="btn btn-primary" style="flex:1" onclick="saveAboIBAN()">Speichern</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -657,7 +792,7 @@ const STATUS_CLASS  = { new:'st-new', contacted:'st-contacted', demo:'st-demo', 
 const PLAN_LABELS   = { '':'—', starter:'Starter', pro:'Pro', enterprise:'Enterprise' };
 const AVATAR_GRADS  = ['linear-gradient(135deg,#667eea,#764ba2)','linear-gradient(135deg,#f093fb,#f5576c)','linear-gradient(135deg,#4facfe,#00f2fe)','linear-gradient(135deg,#43e97b,#38f9d7)','linear-gradient(135deg,#fa709a,#fee140)','linear-gradient(135deg,#a18cd1,#fbc2eb)','linear-gradient(135deg,#ffecd2,#fcb69f)','linear-gradient(135deg,#2d3561,#c05c7e)'];
 
-const PAGE_TITLES = { overview:'Übersicht', clients:'Klienten', chat:'Nachrichten', support:'Support-Inbox', settings:'Einstellungen' };
+const PAGE_TITLES = { overview:'Übersicht', clients:'Klienten', chat:'Nachrichten', support:'Support-Inbox', settings:'Einstellungen', abonnements:'Abonnements' };
 
 // ===== DATA =====
 let _apiLeadsLoaded = false; // true once API responded (even empty)
@@ -804,6 +939,7 @@ function navigateTo(page) {
   if (page === 'clients') { renderClients(); renderAccounts(); }
   if (page === 'chat') loadAllConversations();
   if (page === 'support') renderSupportInbox();
+  if (page === 'abonnements') loadAbonnements();
 }
 
 // ===== OVERVIEW =====
@@ -1741,6 +1877,254 @@ async function saveWaConfig() {
     if (d.ok) { statusEl.textContent = '✅ Gespeichert! Salon ist jetzt aktiv.'; statusEl.style.color = 'var(--success)'; }
     else { statusEl.textContent = '❌ ' + (d.error || 'Fehler'); statusEl.style.color = 'var(--danger)'; }
   } catch(e) { statusEl.textContent = '❌ ' + e.message; statusEl.style.color = 'var(--danger)'; }
+}
+
+// ── Abonnements ───────────────────────────────────────────
+
+let _aboSalonsCache = [];
+
+const ABIRA_BANK_KEY = 'abira_bank_info';
+function getAbiraBank() {
+  try { return JSON.parse(localStorage.getItem(ABIRA_BANK_KEY)) || {}; } catch { return {}; }
+}
+function saveAbiraBank(data) { localStorage.setItem(ABIRA_BANK_KEY, JSON.stringify(data)); }
+
+function getAboBank() {
+  const b = getAbiraBank();
+  return { iban: b.iban || 'DE89 3704 0044 0532 0130 00', bic: b.bic || 'COBADEFFXXX', owner: b.owner || 'Abira GmbH' };
+}
+
+function getCurrentMonthStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+}
+
+function openAboModalByIdx(idx) {
+  const s = _aboSalonsCache[idx];
+  if (!s) return;
+  openAboModal(s.id, s.name || '', s.settings_data?.subscription || {});
+}
+
+async function loadAbonnements() {
+  _aboSalonsCache = [];
+  const bank = getAboBank();
+  document.getElementById('aboIBANDisplay').textContent = bank.iban + ' · BIC: ' + bank.bic;
+
+  const body = document.getElementById('aboTableBody');
+  body.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-muted)">Lade Salons…</div>';
+  try {
+    const res = await adminFetch(BACKEND + '/salons/all');
+    const salons = await res.json();
+
+    let active = 0, overdue = 0, mrr = 0, thisMonthPaid = 0;
+    const curMonth = getCurrentMonthStr();
+
+    const rows = salons.map(s => {
+      const sub = s.settings_data?.subscription || {};
+      const price = sub.monthlyPrice || 0;
+      if (sub.plan) { active++; mrr += price; }
+      const payments = sub.payments || [];
+      const curPay = payments.find(p => p.month === curMonth);
+      const isPaid = curPay?.paid === true;
+      const isOverdue = sub.plan && !isPaid && sub.startDate && new Date(sub.startDate) <= new Date();
+      if (isOverdue) overdue++;
+      if (isPaid) thisMonthPaid += price;
+
+      const statusBadge = !sub.plan
+        ? '<span style="background:rgba(136,136,170,.15);color:var(--text-muted);padding:2px 9px;border-radius:99px;font-size:11px">Kein Abo</span>'
+        : isPaid
+          ? '<span style="background:rgba(16,185,129,.15);color:var(--success);padding:2px 9px;border-radius:99px;font-size:11px">✓ Bezahlt</span>'
+          : '<span style="background:rgba(239,68,68,.15);color:var(--danger);padding:2px 9px;border-radius:99px;font-size:11px">⚠ Ausstehend</span>';
+
+      const planLabel = { starter:'Starter', pro:'Pro', enterprise:'Enterprise' }[sub.plan] || '—';
+      const billingDay = sub.billingDay ? `${sub.billingDay}. des Monats` : '—';
+
+      const sIdx = _aboSalonsCache.length;
+      _aboSalonsCache.push(s);
+      return `<div onclick="openAboModalByIdx(${sIdx})"
+        style="display:grid;grid-template-columns:2fr 1fr 80px 100px 110px 80px;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border-light);cursor:pointer;transition:background .15s"
+        onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background=''">
+        <div>
+          <div style="font-weight:600;font-size:13.5px">${escH(s.name||'')}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${escH(s.email||'')}</div>
+        </div>
+        <div style="font-size:13px">${planLabel}</div>
+        <div style="font-size:13px;font-weight:600">${price ? price+'€' : '—'}</div>
+        <div style="font-size:12px;color:var(--text-muted)">${billingDay}</div>
+        <div>${statusBadge}</div>
+        <div style="text-align:right">
+          ${sub.plan && !isPaid ? `<button onclick="event.stopPropagation();quickMarkPaid('${s.id}')" style="background:rgba(16,185,129,.15);color:var(--success);border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;font-weight:600">✓ Bezahlt</button>` : ''}
+        </div>
+      </div>`;
+    });
+
+    document.getElementById('aboKpiActive').textContent = active;
+    document.getElementById('aboKpiOverdue').textContent = overdue;
+    document.getElementById('aboKpiMRR').textContent = mrr ? mrr+'€' : '0€';
+    document.getElementById('aboKpiThisMonth').textContent = thisMonthPaid ? thisMonthPaid+'€' : '0€';
+
+    body.innerHTML = `<div style="display:grid;grid-template-columns:2fr 1fr 80px 100px 110px 80px;gap:12px;padding:10px 20px;border-bottom:1px solid var(--border-light)">
+      <span style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px">Salon</span>
+      <span style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px">Plan</span>
+      <span style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px">Preis</span>
+      <span style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px">Fälligkeit</span>
+      <span style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px">Status</span>
+      <span></span>
+    </div>` + (rows.length ? rows.join('') : '<div style="padding:40px;text-align:center;color:var(--text-muted)">Keine Salons gefunden</div>');
+  } catch(e) {
+    body.innerHTML = `<div style="padding:40px;text-align:center;color:var(--danger)">Fehler: ${e.message}</div>`;
+  }
+}
+
+function escH(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+let _aboCurrentSalonId = null;
+let _aboCurrentSub = null;
+
+function openAboModal(salonId, salonName, subObj) {
+  _aboCurrentSalonId = salonId;
+  _aboCurrentSub = (subObj && typeof subObj === 'object') ? subObj : {};
+  const sub = _aboCurrentSub;
+
+  document.getElementById('aboSalonId').value = salonId;
+  document.getElementById('aboModalTitle').textContent = 'Abo: ' + salonName;
+  document.getElementById('aboPlan').value = sub.plan || '';
+  document.getElementById('aboPrice').value = sub.monthlyPrice || '';
+  document.getElementById('aboStart').value = sub.startDate || new Date().toISOString().split('T')[0];
+  document.getElementById('aboBillingDay').value = sub.billingDay || 1;
+  document.getElementById('aboBankRef').value = sub.bankRef || 'ABIRA-' + salonId.slice(0,8).toUpperCase();
+  document.getElementById('aboSaveStatus').textContent = '';
+
+  // Set bankRef default
+  if (!sub.bankRef) document.getElementById('aboBankRef').value = 'ABIRA-' + salonId.slice(0,8).toUpperCase();
+
+  // Render payment history
+  const payments = sub.payments || [];
+  const histEl = document.getElementById('aboPaymentHistory');
+  if (!payments.length) {
+    histEl.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:8px">Noch keine Zahlungen erfasst</div>';
+  } else {
+    histEl.innerHTML = '<div style="font-weight:600;margin-bottom:8px;font-size:12px">Zahlungshistorie</div>' +
+      [...payments].reverse().slice(0,6).map(p => {
+        const icon = p.paid ? '✅' : '⏳';
+        const paidAt = p.paidAt ? ' · ' + new Date(p.paidAt).toLocaleDateString('de-DE') : '';
+        return `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border-light)">
+          <span>${icon} ${p.month}</span>
+          <span style="color:var(--text-muted)">${p.amount||'?'}€${paidAt}</span>
+        </div>`;
+      }).join('');
+  }
+
+  openModal('aboModal');
+}
+
+async function saveAbo() {
+  const btn = document.getElementById('aboSaveBtn');
+  const status = document.getElementById('aboSaveStatus');
+  btn.disabled = true; btn.textContent = '…';
+
+  const salonId = _aboCurrentSalonId;
+  const sub = {
+    ...(_aboCurrentSub || {}),
+    plan: document.getElementById('aboPlan').value,
+    monthlyPrice: Number(document.getElementById('aboPrice').value) || 0,
+    startDate: document.getElementById('aboStart').value,
+    billingDay: Number(document.getElementById('aboBillingDay').value) || 1,
+    bankRef: document.getElementById('aboBankRef').value,
+    updatedAt: new Date().toISOString()
+  };
+  if (!sub.signedAt && sub.plan) sub.signedAt = new Date().toISOString();
+
+  try {
+    const getRes = await adminFetch(`${BACKEND}/salons/${salonId}/data`);
+    const salonData = await getRes.json();
+    const currentSettings = { ...(salonData.settings || {}) };
+    currentSettings.subscription = sub;
+
+    const saveRes = await adminFetch(`${BACKEND}/salons/${salonId}/data`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ settings: currentSettings })
+    });
+    if (!saveRes.ok) throw new Error('HTTP ' + saveRes.status);
+
+    status.textContent = '✅ Gespeichert';
+    status.style.color = 'var(--success)';
+    _aboCurrentSub = sub;
+    setTimeout(() => { closeModal('aboModal'); loadAbonnements(); }, 800);
+  } catch(e) {
+    status.textContent = '❌ ' + e.message;
+    status.style.color = 'var(--danger)';
+  }
+  btn.disabled = false; btn.textContent = 'Speichern';
+}
+
+async function markCurrentMonthPaid() {
+  const salonId = _aboCurrentSalonId;
+  if (!salonId) return;
+  const curMonth = getCurrentMonthStr();
+  const sub = { ...(_aboCurrentSub || {}) };
+  if (!sub.payments) sub.payments = [];
+  const existing = sub.payments.find(p => p.month === curMonth);
+  if (existing) { existing.paid = true; existing.paidAt = new Date().toISOString(); }
+  else sub.payments.push({ month: curMonth, paid: true, paidAt: new Date().toISOString(), amount: sub.monthlyPrice || 0 });
+
+  try {
+    const getRes = await adminFetch(`${BACKEND}/salons/${salonId}/data`);
+    const salonData = await getRes.json();
+    const settings = { ...(salonData.settings || {}) };
+    settings.subscription = sub;
+    await adminFetch(`${BACKEND}/salons/${salonId}/data`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ settings })
+    });
+    _aboCurrentSub = sub;
+    document.getElementById('aboSaveStatus').textContent = `✅ ${curMonth} als bezahlt markiert`;
+    document.getElementById('aboSaveStatus').style.color = 'var(--success)';
+    setTimeout(() => loadAbonnements(), 600);
+  } catch(e) {
+    document.getElementById('aboSaveStatus').textContent = '❌ ' + e.message;
+    document.getElementById('aboSaveStatus').style.color = 'var(--danger)';
+  }
+}
+
+async function quickMarkPaid(salonId) {
+  const curMonth = getCurrentMonthStr();
+  try {
+    const getRes = await adminFetch(`${BACKEND}/salons/${salonId}/data`);
+    const salonData = await getRes.json();
+    const settings = salonData.settings || {};
+    const sub = settings.subscription || {};
+    if (!sub.payments) sub.payments = [];
+    const existing = sub.payments.find(p => p.month === curMonth);
+    if (existing) { existing.paid = true; existing.paidAt = new Date().toISOString(); }
+    else sub.payments.push({ month: curMonth, paid: true, paidAt: new Date().toISOString(), amount: sub.monthlyPrice || 0 });
+    settings.subscription = sub;
+    await adminFetch(`${BACKEND}/salons/${salonId}/data`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ settings: settings })
+    });
+    loadAbonnements();
+  } catch(e) { alert('Fehler: ' + e.message); }
+}
+
+function openAboIBANEdit() {
+  const b = getAboBank();
+  document.getElementById('aboIBANInput').value = b.iban;
+  document.getElementById('aboBICInput').value = b.bic;
+  document.getElementById('aboOwnerInput').value = b.owner;
+  openModal('aboIBANModal');
+}
+
+function saveAboIBAN() {
+  const data = {
+    iban: document.getElementById('aboIBANInput').value.trim(),
+    bic: document.getElementById('aboBICInput').value.trim(),
+    owner: document.getElementById('aboOwnerInput').value.trim()
+  };
+  saveAbiraBank(data);
+  document.getElementById('aboIBANDisplay').textContent = data.iban + ' · BIC: ' + data.bic;
+  closeModal('aboIBANModal');
 }
 </script>
 
