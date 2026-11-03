@@ -512,6 +512,10 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
               Live-Accounts
               <span id="accCount" style="font-size:11px;font-weight:500;color:var(--text-muted)"></span>
             </div>
+            <div style="display:flex;align-items:center;gap:6px;padding:4px 12px;background:rgba(245,158,11,.1);border-radius:8px;border:1px solid rgba(245,158,11,.25)">
+              <span style="font-size:12px;color:var(--text-muted)">🤖 Total KI-Kosten:</span>
+              <span id="admin-ai-total" style="font-size:13px;font-weight:700;color:#f59e0b">…</span>
+            </div>
           </div>
           <div id="accountsList" style="overflow-x:auto"></div>
         </div>
@@ -539,24 +543,51 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
 
       <!-- ===== SUPPORT INBOX PAGE ===== -->
       <div class="page" id="page-support">
-        <div style="max-width:700px">
-          <div class="card">
-            <div class="card-header" style="justify-content:space-between">
-              <div class="card-title">Support-Nachrichten</div>
-              <button class="btn btn-ghost btn-sm" onclick="clearSupportMsgs()" style="font-size:11.5px">Verlauf löschen</button>
+        <div style="max-width:760px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h2 style="font-size:18px;font-weight:700;margin:0">Team-Tickets</h2>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost btn-sm" onclick="loadSupportTickets()">↻ Aktualisieren</button>
+              <button class="btn btn-primary btn-sm" onclick="openTicketModal()">+ Ticket erstellen</button>
             </div>
-            <div id="supportInboxEmpty" style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px;display:none">
-              <div style="font-size:32px;margin-bottom:8px">💬</div>
-              Keine Support-Nachrichten vorhanden
+          </div>
+          <div id="supportTicketsContainer">
+            <div style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px">Lade Tickets…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket Modal -->
+      <div id="ticketModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:center;justify-content:center">
+        <div style="background:var(--surface);border-radius:16px;padding:28px;width:100%;max-width:480px;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+            <h3 style="margin:0;font-size:16px;font-weight:700">Ticket erstellen</h3>
+            <button onclick="closeTicketModal()" style="background:none;border:none;color:var(--text-muted);font-size:20px;cursor:pointer">✕</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div>
+              <label style="font-size:12px;color:var(--text-muted);font-weight:600;display:block;margin-bottom:5px">TITEL *</label>
+              <input class="form-input" id="tktTitle" placeholder="z.B. WhatsApp Setup für Salon X" style="width:100%">
             </div>
-            <div id="supportInboxMsgs" style="padding:16px;display:flex;flex-direction:column;gap:10px;max-height:520px;overflow-y:auto"></div>
-            <div style="padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:10px">
-              <input id="supportReplyInput" class="form-input" style="flex:1;font-size:13px" placeholder="Antwort an Client schreiben…" onkeydown="if(event.key==='Enter')sendSupportReply()">
-              <button class="btn btn-primary btn-sm" onclick="sendSupportReply()">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                Senden
-              </button>
+            <div>
+              <label style="font-size:12px;color:var(--text-muted);font-weight:600;display:block;margin-bottom:5px">THEMA / BESCHREIBUNG</label>
+              <textarea class="form-input" id="tktDesc" placeholder="Details…" rows="3" style="width:100%;resize:none"></textarea>
             </div>
+            <div style="display:flex;gap:12px">
+              <div style="flex:1">
+                <label style="font-size:12px;color:var(--text-muted);font-weight:600;display:block;margin-bottom:5px">ZUGEWIESEN AN</label>
+                <input class="form-input" id="tktAssigned" placeholder="Name des Teammitglieds" style="width:100%">
+              </div>
+              <div style="flex:1">
+                <label style="font-size:12px;color:var(--text-muted);font-weight:600;display:block;margin-bottom:5px">PRIORITÄT</label>
+                <select class="form-input" id="tktPriority" style="width:100%">
+                  <option value="normal">Normal</option>
+                  <option value="high">Hoch</option>
+                  <option value="low">Niedrig</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="createInternalTicket()" style="width:100%;margin-top:4px">Ticket erstellen</button>
           </div>
         </div>
       </div>
@@ -603,7 +634,7 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
             <div style="padding:20px;display:flex;flex-direction:column;gap:10px">
               <button class="btn btn-danger btn-sm" onclick="clearTestData()">Test-Daten löschen</button>
               <div style="font-size:11.5px;color:var(--text-muted)">Löscht alle Demo-Anfragen und Chats (nur für Entwicklung)</div>
-              <button class="btn btn-ghost btn-sm" onclick="window.location.href='landing.html'">← Zurück zur Landing Page</button>
+              <button class="btn btn-ghost btn-sm" onclick="window.location.href='/landing'">← Zurück zur Landing Page</button>
             </div>
           </div>
         </div>
@@ -617,6 +648,8 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
 // ===== CONSTANTS =====
 const ADMIN_EMAIL = 'noureddinealaoui999@gmail.com';
 const BACKEND = 'https://glowdesk-backend-production.up.railway.app';
+const ADMIN_HEADERS = { 'Content-Type': 'application/json', 'x-admin-token': 'Nadal@2017' };
+const adminFetch = (url, opts={}) => fetch(url, { ...opts, headers: { ...(opts.headers||{}), 'x-admin-token': 'Nadal@2017' } });
 let _leadsFromAPI = []; // cache from Supabase
 let _salonsFromAPI = []; // all salons from Supabase
 const STATUS_LABELS = { new:'🆕 Neu', contacted:'📞 Kontaktiert', demo:'🎥 Demo-Termin', active:'✅ Aktiv', cancelled:'❌ Abgesagt' };
@@ -655,13 +688,14 @@ async function loadLeadsFromAPI() {
     _apiLeadsLoaded = true;
     renderOverview();
     renderClients();
+    renderChatList();
     updateBadges();
   } catch(e) { /* offline */ }
 }
 
 async function loadSalonsFromAPI() {
   try {
-    const res = await fetch(`${BACKEND}/salons/all`);
+    const res = await adminFetch(`${BACKEND}/salons/all`);
     if (!res.ok) return;
     _salonsFromAPI = await res.json();
     // Merge into localStorage so they appear in Live-Accounts
@@ -768,7 +802,7 @@ function navigateTo(page) {
   document.getElementById('topbarSub').textContent = now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   if (page === 'overview') renderOverview();
   if (page === 'clients') { renderClients(); renderAccounts(); }
-  if (page === 'chat') renderChatList();
+  if (page === 'chat') loadAllConversations();
   if (page === 'support') renderSupportInbox();
 }
 
@@ -1179,7 +1213,7 @@ function renderAccounts() {
   const planLabels = {demo:'Demo 🎯',starter:'Starter',pro:'Pro',enterprise:'Enterprise'};
   const planColors = {demo:'var(--primary)',starter:'var(--info)',pro:'var(--primary)',enterprise:'var(--warning)'};
   el.innerHTML = `<table style="width:100%"><thead><tr>
-    <th>Name</th><th>Salon</th><th>E-Mail</th><th>Typ</th><th>Plan</th><th>Erstellt</th><th>Aktion</th>
+    <th>Name</th><th>Salon</th><th>E-Mail</th><th>Typ</th><th>Plan</th><th>Erstellt</th><th title="Unsere Anthropic-Kosten für diesen Salon">🤖 KI-Kosten</th><th>Aktion</th>
   </tr></thead><tbody>${accs.map((a,i)=>{
     const isDemo = a.accountType==='demo'||a.plan==='demo';
     const typeLabel = isDemo ? '🎯 Demo' : '✅ Live';
@@ -1189,6 +1223,7 @@ function renderAccounts() {
       const daysLeft = 14 - Math.floor((Date.now()-new Date(a.createdAt).getTime())/(1000*86400));
       trialInfo = `<br><span style="font-size:10px;color:${daysLeft>0?'var(--warning)':'var(--danger)'}">${daysLeft>0?daysLeft+' Tage übrig':'Abgelaufen'}</span>`;
     }
+    const costCellId = `ki-cost-${a.supabaseId||a.id}`;
     return `<tr>
       <td><div style="display:flex;align-items:center;gap:8px"><div class="client-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]};width:28px;height:28px;font-size:11px">${a.name[0]}</div><strong>${escH(a.name)}</strong></div></td>
       <td style="color:var(--text-muted)">${escH(a.salon)}</td>
@@ -1196,12 +1231,48 @@ function renderAccounts() {
       <td><span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:${typeColor}22;color:${typeColor}">${typeLabel}</span>${trialInfo}</td>
       <td><span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:${planColors[a.plan]||'var(--primary)'}22;color:${planColors[a.plan]||'var(--primary)'}">${planLabels[a.plan]||a.plan}</span></td>
       <td style="font-size:12px;color:var(--text-muted)">${new Date(a.createdAt).toLocaleDateString('de-DE')}</td>
-      <td style="display:flex;gap:6px">
+      <td id="${costCellId}" style="font-size:12px;color:var(--text-muted)">…</td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap">
         ${isDemo?`<button class="btn btn-success btn-sm" onclick="upgradeToLive('${a.id}')" title="Zu Live upgraden">→ Live</button>`:''}
+        ${a.supabaseId ? `<button class="btn btn-sm" style="background:#25D36622;color:#25D366;border:1px solid #25D36644" onclick="openWaConfig('${a.supabaseId}','${escH(a.salon||a.name)}')">📱 WA</button>` : ''}
         <button class="btn btn-danger btn-sm" onclick="deleteAccount('${a.id}')">Löschen</button>
       </td>
     </tr>`;
   }).join('')}</tbody></table>`;
+
+  // Fetch AI costs for all accounts with supabaseId in parallel
+  const planPrices = { free: 0, trial: 0, starter: 29, pro: 49, enterprise: 99 };
+  accs.filter(a => a.supabaseId).forEach(async a => {
+    const cellId = `ki-cost-${a.supabaseId}`;
+    const cell = document.getElementById(cellId);
+    if (!cell) return;
+    try {
+      const r = await adminFetch(`${BACKEND}/salons/${a.supabaseId}/data`);
+      if (!r.ok) { cell.textContent = '—'; return; }
+      const data = await r.json();
+      const usage = data.settings?.aiUsage || {};
+      const totalCost = Object.values(usage).reduce((s, v) => s + (v.cost || 0), 0);
+      const totalMsgs = Object.values(usage).reduce((s, v) => s + (v.messages || 0), 0);
+      const sub = planPrices[a.plan] || 0;
+      const profit = sub - totalCost;
+      const color = totalCost === 0 ? 'var(--text-muted)' : profit > 0 ? '#10b981' : '#ef4444';
+      cell.innerHTML = totalCost === 0
+        ? '<span style="color:var(--text-muted)">$0.00</span>'
+        : `<div style="font-weight:600;color:${color}">$${totalCost.toFixed(2)}</div>
+           <div style="font-size:10px;color:var(--text-muted)">${totalMsgs} msgs</div>
+           ${sub > 0 ? `<div style="font-size:10px;color:${color}">${profit>=0?'+'+(profit).toFixed(0)+'€ Gewinn':''+(profit).toFixed(0)+'€ Verlust'}</div>` : ''}`;
+    } catch { cell.textContent = '—'; }
+  });
+  // Show total across all salons
+  const totalCell = document.getElementById('admin-ai-total');
+  if (totalCell) {
+    Promise.all(accs.filter(a=>a.supabaseId).map(a =>
+      adminFetch(`${BACKEND}/salons/${a.supabaseId}/data`).then(r=>r.ok?r.json():null).catch(()=>null)
+    )).then(results => {
+      const total = results.reduce((s,d)=> s + Object.values(d?.settings?.aiUsage||{}).reduce((a,v)=>a+(v.cost||0),0), 0);
+      totalCell.textContent = `$${total.toFixed(2)}`;
+    });
+  }
 }
 
 function deleteAccount(id) {
@@ -1234,74 +1305,131 @@ function upgradeToLive(id) {
 // ===== CHAT =====
 let _activeChatPhone = null;
 
+let _allConversations = [];
+let _activeConvSalonId = null;
+
+let _allSalonChats = [];
+let _activeSalonChatId = null;
+
+async function loadAllConversations() {
+  const el = document.getElementById('chatListItems');
+  if (el) el.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px">Lade…</div>';
+  try {
+    const res = await adminFetch(BACKEND + '/salons/support/all');
+    const allTickets = await res.json();
+    // Only real salon conversations (not anonymous contact form)
+    const salonTickets = allTickets.filter(t => t.salonId && t.salonId !== 'anonymous-support');
+    // Group by salonId
+    const grouped = {};
+    for (const t of salonTickets) {
+      if (!grouped[t.salonId]) grouped[t.salonId] = { salonId: t.salonId, salonName: t.salonName, tickets: [] };
+      grouped[t.salonId].tickets.push(t);
+    }
+    _allSalonChats = Object.values(grouped).map(g => {
+      const tickets = g.tickets.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+      const messages = _buildConvMessages(tickets);
+      const last = messages[messages.length - 1];
+      return { salonId: g.salonId, salonName: g.salonName, messages, tickets, lastMsg: last?.text || '', lastFrom: last?.from || 'salon', lastAt: last?.at || tickets[0]?.createdAt };
+    });
+    _allSalonChats.sort((a, b) => new Date(b.lastAt) - new Date(a.lastAt));
+    renderChatList();
+  } catch(e) {
+    if (el) el.innerHTML = '<div style="padding:20px;color:var(--danger);font-size:13px">Fehler beim Laden</div>';
+  }
+}
+
+function _buildConvMessages(tickets) {
+  const msgs = [];
+  for (const t of tickets) {
+    msgs.push({ from: 'salon', text: t.message, at: t.createdAt, ticketId: t.id });
+    for (const r of (t.replies || [])) {
+      msgs.push({ from: r.fromAdmin ? 'admin' : 'salon', text: r.text, at: r.at, ticketId: t.id });
+    }
+  }
+  return msgs.sort((a, b) => new Date(a.at) - new Date(b.at));
+}
+
 function renderChatList() {
-  const reqs = getRequests();
-  const meta = getMeta();
-  const chats = getChats();
   const el = document.getElementById('chatListItems');
   if (!el) return;
-
-  const unread = getUnreadCount();
-  const ucEl = document.getElementById('chatUnreadCount');
-  if (ucEl) ucEl.textContent = unread ? `${unread} ungelesen` : '';
-
-  el.innerHTML = reqs.map((r,i) => {
-    const msgs = chats[r.phone] || [];
-    const last = msgs[msgs.length-1];
-    const lastRead = meta[r.phone]?.lastRead || '';
-    const hasUnread = last && last.from==='client' && last.ts > lastRead;
-    const timeStr = last ? _timeAgo(new Date(last.ts)) : _timeAgo(new Date(r.ts));
-    const lastText = last ? last.text : `Demo gebucht: ${r.slot}`;
-    return `<div class="chat-item${_activeChatPhone===r.phone?' active':''}" onclick="openChat('${r.phone}')">
-      <div class="chat-item-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]}">${r.name[0]}</div>
+  if (!_allSalonChats.length) {
+    el.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-muted);font-size:13px"><div style="font-size:28px;margin-bottom:8px">💬</div>Noch keine Nachrichten von Salons</div>';
+    return;
+  }
+  el.innerHTML = _allSalonChats.map((c, i) => {
+    const active = _activeSalonChatId === c.salonId;
+    const timeStr = _timeAgo(new Date(c.lastAt));
+    const name = c.salonName || c.salonId;
+    const hasUnread = c.lastFrom === 'salon';
+    return `<div class="chat-item${active ? ' active' : ''}" onclick="openSalonChat('${escH(c.salonId)}')">
+      <div class="chat-item-avatar" style="background:${AVATAR_GRADS[i % AVATAR_GRADS.length]}">${name[0]?.toUpperCase()}</div>
       <div class="chat-item-body">
-        <div class="chat-item-top"><span class="chat-item-name">${escH(r.name)}</span><span class="chat-item-time">${timeStr}</span></div>
-        <div class="chat-item-msg">${hasUnread?'<strong style="color:var(--text)">':''}${escH(lastText.slice(0,55))}${lastText.length>55?'…':''}${hasUnread?'</strong>':''}</div>
+        <div class="chat-item-top">
+          <span class="chat-item-name">${escH(name)}</span>
+          <span class="chat-item-time">${timeStr}</span>
+        </div>
+        <div class="chat-item-msg">${hasUnread ? '<strong style="color:var(--text)">' : ''}${escH((c.lastMsg||'').slice(0,60))}${(c.lastMsg||'').length>60?'…':''}${hasUnread ? '</strong>' : ''}</div>
       </div>
-      ${hasUnread?`<div class="unread-badge">!</div>`:''}
+      ${hasUnread ? '<div class="unread-badge">!</div>' : ''}
     </div>`;
   }).join('');
 }
 
-function openChat(phone) {
-  _activeChatPhone = phone;
-  // Mark as read
-  const meta = getMeta();
-  const chats = getChats();
-  const msgs = chats[phone] || [];
-  if (!meta[phone]) meta[phone] = {};
-  if (msgs.length) meta[phone].lastRead = msgs[msgs.length-1].ts;
-  saveMeta(meta);
-
-  const reqs = getRequests();
-  const r = reqs.find(x => x.phone === phone);
-  if (!r) return;
-  const i = reqs.indexOf(r);
-
+async function openSalonChat(salonId) {
+  _activeSalonChatId = salonId;
   renderChatList();
   const cr = document.getElementById('chatRight');
   if (!cr) return;
-
+  const conv = _allSalonChats.find(c => c.salonId === salonId);
+  const msgs = conv?.messages || [];
   cr.innerHTML = `
     <div class="chat-right-header">
-      <div class="chat-item-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]};width:36px;height:36px">${r.name[0]}</div>
+      <div class="chat-item-avatar" style="background:linear-gradient(135deg,#8B5CF6,#EC4899);width:36px;height:36px">${(conv?.salonName||'?')[0].toUpperCase()}</div>
       <div style="flex:1;min-width:0">
-        <div style="font-size:14px;font-weight:700;color:var(--text)">${escH(r.name)}</div>
-        <div style="font-size:11.5px;color:var(--text-muted)">${escH(r.salon)} · <span style="color:var(--info)">${escH(r.phone)}</span></div>
+        <div style="font-size:14px;font-weight:700;color:var(--text)">${escH(conv?.salonName||salonId)}</div>
+        <div style="font-size:11.5px;color:var(--text-muted)">Support-Chat</div>
       </div>
-      <span class="status-badge ${STATUS_CLASS[meta[phone]?.status||'new']}">${STATUS_LABELS[meta[phone]?.status||'new']}</span>
-      <button class="btn btn-ghost btn-sm" onclick="openClientModal('${phone}')">Details</button>
     </div>
-    <div class="chat-messages" id="msgArea">${renderMessages(phone)}</div>
+    <div class="chat-messages" id="msgArea">
+      ${msgs.map(m => `
+        <div style="display:flex;justify-content:${m.from==='salon'?'flex-start':'flex-end'};margin-bottom:8px">
+          <div style="max-width:72%;padding:9px 13px;border-radius:${m.from==='salon'?'4px 14px 14px 14px':'14px 4px 14px 14px'};background:${m.from==='salon'?'var(--surface-2)':'rgba(139,92,246,.2)'};font-size:13px;color:var(--text);line-height:1.5">
+            <div style="font-size:10px;color:var(--primary);font-weight:600;margin-bottom:3px">${m.from==='salon'?(escH(conv?.salonName||'Salon')):'Abira Support'}</div>
+            ${escH(m.text)}
+            <div style="font-size:10px;color:var(--text-muted);margin-top:4px;text-align:right">${new Date(m.at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</div>
+          </div>
+        </div>`).join('')}
+    </div>
     <div class="chat-input-area">
-      <textarea class="chat-input" id="chatInput" placeholder="Antwort an ${escH(r.name)}…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
-      <button class="send-btn" onclick="sendMsg()">
+      <textarea class="chat-input" id="chatInput" placeholder="Antwort an ${escH(conv?.salonName||'')}…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAdminReply('${escH(salonId)}')}"></textarea>
+      <button class="send-btn" onclick="sendAdminReply('${escH(salonId)}')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
     </div>`;
-
   document.getElementById('msgArea')?.scrollTo(0, 99999);
 }
+
+async function sendAdminReply(salonId) {
+  const input = document.getElementById('chatInput');
+  const text = input?.value.trim();
+  if (!text) return;
+  input.value = '';
+  const conv = _allSalonChats.find(c => c.salonId === salonId);
+  if (!conv) return;
+  const latestTicket = conv.tickets[conv.tickets.length - 1];
+  if (!latestTicket) return;
+  try {
+    await adminFetch(BACKEND + '/salons/' + salonId + '/support/' + latestTicket.id + '/reply', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ reply: text, fromAdmin: true })
+    });
+    await loadAllConversations();
+    openSalonChat(salonId);
+  } catch(e) {}
+}
+
+function openChat(phone) {}
+function openChatFor(phone) { navigateTo('chat'); }
 
 function openChatFor(phone) {
   navigateTo('chat');
@@ -1359,58 +1487,106 @@ function adminLogout() {
 }
 
 // ===== SUPPORT INBOX =====
-function renderSupportInbox() {
-  const msgs = JSON.parse(localStorage.getItem('gd_support_msgs') || '[]');
-  const container = document.getElementById('supportInboxMsgs');
-  const emptyEl   = document.getElementById('supportInboxEmpty');
-  if (!container) return;
+function renderSupportInbox() { loadSupportTickets(); }
 
-  // Update badge
-  const badge = document.getElementById('sideSupportBadge');
-  if (badge) badge.style.display = 'none';
-
-  if (!msgs.length) {
-    container.style.display = 'none';
-    if (emptyEl) emptyEl.style.display = 'block';
-    return;
+async function loadSupportTickets() {
+  const el = document.getElementById('supportTicketsContainer');
+  if (!el) return;
+  el.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-muted);font-size:13px">Lade Tickets…</div>';
+  try {
+    const res = await adminFetch(BACKEND + '/salons/internal/tickets');
+    const tickets = await res.json();
+    if (!tickets.length) {
+      el.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:13px"><div style="font-size:32px;margin-bottom:8px">✅</div>Keine Tickets vorhanden</div>';
+      return;
+    }
+    const prioColor = { high: 'var(--danger)', normal: 'var(--primary)', low: 'var(--text-muted)' };
+    const prioLabel = { high: '🔴 Hoch', normal: '🟡 Normal', low: '⚪ Niedrig' };
+    el.innerHTML = tickets.map(t => {
+      const statusColor = t.status === 'open' ? 'var(--warning)' : 'var(--success)';
+      const statusLabel = t.status === 'open' ? 'Offen' : 'Erledigt';
+      const time = new Date(t.createdAt).toLocaleString('de-DE');
+      const prio = prioLabel[t.priority] || prioLabel.normal;
+      return `
+        <div class="card" style="margin-bottom:14px;border-left:3px solid ${prioColor[t.priority]||'var(--primary)'}">
+          <div class="card-header" style="padding:14px 18px 10px">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+                <span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:${statusColor}22;color:${statusColor}">${statusLabel}</span>
+                <span style="font-size:11.5px;color:var(--text-muted)">${prio}</span>
+                ${t.assignedTo ? `<span style="font-size:11.5px;background:rgba(139,92,246,.15);color:var(--primary);padding:2px 8px;border-radius:99px;font-weight:600">👤 ${escH(t.assignedTo)}</span>` : ''}
+              </div>
+              <div style="font-size:14px;font-weight:700;color:var(--text)">${escH(t.title)}</div>
+            </div>
+            <span style="font-size:11px;color:var(--text-muted);white-space:nowrap;margin-left:12px">${time}</span>
+          </div>
+          <div style="padding:0 18px 14px">
+            ${t.description ? `<div style="font-size:13px;color:var(--text-muted);line-height:1.6;padding:10px 14px;background:var(--surface-2);border-radius:8px;margin-bottom:10px">${escH(t.description)}</div>` : ''}
+            ${t.status === 'open' ? `<button class="btn btn-sm" style="background:rgba(34,197,94,.1);color:#22c55e;border:1px solid rgba(34,197,94,.3);font-size:12px" onclick="closeInternalTicket('${t.id}')">✓ Als erledigt markieren</button>` : `<button class="btn btn-ghost btn-sm" style="font-size:12px" onclick="reopenInternalTicket('${t.id}')">↻ Wieder öffnen</button>`}
+          </div>
+        </div>`;
+    }).join('');
+  } catch(e) {
+    el.innerHTML = '<div style="padding:32px;text-align:center;color:var(--danger);font-size:13px">Fehler: ' + e.message + '</div>';
   }
-  container.style.display = 'flex';
-  if (emptyEl) emptyEl.style.display = 'none';
-
-  container.innerHTML = msgs.map(m => {
-    const isClient = m.type === 'out'; // 'out' = sent by client
-    const time = m.time ? new Date(m.time).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '';
-    return `
-      <div style="display:flex;flex-direction:column;align-items:${isClient ? 'flex-end' : 'flex-start'};gap:2px">
-        <div style="font-size:10.5px;color:var(--text-muted);margin-bottom:1px">${isClient ? 'Client' : 'Abira Support'}${time ? ' · ' + time : ''}</div>
-        <div style="max-width:75%;padding:9px 13px;border-radius:12px;${isClient
-          ? 'background:linear-gradient(135deg,var(--primary),#7C3AED);color:#fff;border-bottom-right-radius:4px'
-          : 'background:var(--surface-2);color:var(--text);border-bottom-left-radius:4px'};font-size:13px;line-height:1.5">
-          ${escH(m.text)}
-        </div>
-      </div>`;
-  }).join('');
-  container.scrollTop = container.scrollHeight;
 }
 
-function sendSupportReply() {
-  const input = document.getElementById('supportReplyInput');
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = '';
-  const stored = JSON.parse(localStorage.getItem('gd_support_msgs') || '[]');
-  stored.push({ text, type: 'in', time: Date.now() }); // 'in' = from support side
-  localStorage.setItem('gd_support_msgs', JSON.stringify(stored));
-  localStorage.setItem('gd_support_unread', '1'); // notify client
-  renderSupportInbox();
+function openTicketModal() {
+  const m = document.getElementById('ticketModal');
+  if (m) { m.style.display = 'flex'; document.getElementById('tktTitle')?.focus(); }
+}
+function closeTicketModal() {
+  const m = document.getElementById('ticketModal');
+  if (m) m.style.display = 'none';
+}
+
+async function createInternalTicket() {
+  const title = document.getElementById('tktTitle')?.value.trim();
+  const description = document.getElementById('tktDesc')?.value.trim();
+  const assignedTo = document.getElementById('tktAssigned')?.value.trim();
+  const priority = document.getElementById('tktPriority')?.value;
+  if (!title) { showToast('Bitte Titel eingeben', 'error'); return; }
+  try {
+    await adminFetch(BACKEND + '/salons/internal/tickets', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ title, description, assignedTo, priority })
+    });
+    closeTicketModal();
+    document.getElementById('tktTitle').value = '';
+    document.getElementById('tktDesc').value = '';
+    document.getElementById('tktAssigned').value = '';
+    document.getElementById('tktPriority').value = 'normal';
+    showToast('Ticket erstellt ✓', 'success');
+    loadSupportTickets();
+  } catch(e) { showToast('Fehler: ' + e.message, 'error'); }
+}
+
+async function closeInternalTicket(id) {
+  await adminFetch(BACKEND + '/salons/internal/tickets/' + id, {
+    method: 'PATCH', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ status: 'done' })
+  });
+  loadSupportTickets();
+}
+
+async function reopenInternalTicket(id) {
+  await adminFetch(BACKEND + '/salons/internal/tickets/' + id, {
+    method: 'PATCH', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ status: 'open' })
+  });
+  loadSupportTickets();
+}
+
+async function sendTicketReply(salonId, ticketId) {
+  const input = document.getElementById('reply_' + ticketId);
+  const reply = input?.value.trim();
+  if (!reply) return;
+  await adminFetch(BACKEND + '/salons/' + salonId + '/support/' + ticketId + '/reply', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ reply, fromAdmin: true })
+  });
   showToast('Antwort gesendet', 'success');
-}
-
-function clearSupportMsgs() {
-  if (!confirm('Support-Verlauf wirklich löschen?')) return;
-  localStorage.removeItem('gd_support_msgs');
-  localStorage.removeItem('gd_support_unread');
-  renderSupportInbox();
+  loadSupportTickets();
 }
 
 // ===== BADGES =====
@@ -1485,7 +1661,12 @@ window.addEventListener('DOMContentLoaded', () => {
     }, 500);
   }
   // Refresh every 30s (simulates real-time)
-  setInterval(() => { updateBadges(); }, 30000);
+  setInterval(() => {
+    updateBadges();
+    loadLeadsFromAPI();
+    if (document.getElementById('page-support')?.classList.contains('active')) loadSupportTickets();
+    if (document.getElementById('page-chat')?.classList.contains('active')) loadAllConversations();
+  }, 30000);
 });
 
 // Close modals on backdrop click
@@ -1494,6 +1675,115 @@ window.addEventListener('DOMContentLoaded', () => {
     if (e.target.id === id) closeModal(id);
   });
 });
+
+// ── WhatsApp Config ────────────────────────────────────────
+const BACKEND_ADMIN = (typeof BACKEND !== 'undefined' ? BACKEND : 'https://glowdesk-backend-production.up.railway.app');
+
+function openWaConfig(salonId, salonName) {
+  document.getElementById('waCfgSalonId').value = salonId;
+  document.getElementById('waCfgTitle').textContent = '📱 WhatsApp · ' + salonName;
+  document.getElementById('waCfgStatus').textContent = '';
+  document.getElementById('waCfgActive').checked = false;
+  document.getElementById('waCfgSaveBtn').disabled = false;
+  ['waCfgPhoneId','waCfgToken','waCfgWabaId','waCfgPhoneNum'].forEach(id => { document.getElementById(id).value = ''; });
+  // Load current values via adminFetch
+  adminFetch(BACKEND + '/salons/' + salonId + '/data')
+    .then(r => r.json())
+    .then(d => {
+      if (d.meta_phone_number) document.getElementById('waCfgPhoneNum').value = d.meta_phone_number;
+      if (d.wa_active) document.getElementById('waCfgActive').checked = true;
+    }).catch(() => {});
+  document.getElementById('waConfigModal').classList.add('show');
+}
+
+async function testWaConfig() {
+  const salonId = document.getElementById('waCfgSalonId').value;
+  const phoneId = document.getElementById('waCfgPhoneId').value.trim();
+  const token   = document.getElementById('waCfgToken').value.trim();
+  const statusEl = document.getElementById('waCfgStatus');
+  if (!phoneId || !token) { statusEl.textContent = '⚠️ Phone Number ID und Token eintragen'; statusEl.style.color = 'var(--warning)'; return; }
+  statusEl.textContent = 'Teste Verbindung…'; statusEl.style.color = 'var(--text-muted)';
+  try {
+    const res = await adminFetch(BACKEND + '/salons/' + salonId + '/whatsapp/test', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ wa_phone_id: phoneId, meta_access_token: token })
+    });
+    const d = await res.json();
+    if (d.ok) {
+      statusEl.textContent = '✅ Verbunden: ' + (d.name||'') + ' · ' + (d.phone||'');
+      statusEl.style.color = 'var(--success)';
+      // Auto-fill phone number display field
+      if (d.phone) document.getElementById('waCfgPhoneNum').value = d.phone;
+      document.getElementById('waCfgSaveBtn').disabled = false;
+    } else throw new Error(d.error || 'Test fehlgeschlagen');
+  } catch(e) {
+    statusEl.textContent = '❌ ' + e.message;
+    statusEl.style.color = 'var(--danger)';
+  }
+}
+
+async function saveWaConfig() {
+  const salonId = document.getElementById('waCfgSalonId').value;
+  const body = {
+    wa_phone_id:       document.getElementById('waCfgPhoneId').value.trim(),
+    meta_access_token: document.getElementById('waCfgToken').value.trim(),
+    meta_waba_id:      document.getElementById('waCfgWabaId').value.trim(),
+    meta_phone_number: document.getElementById('waCfgPhoneNum').value.trim(),
+    wa_active:         document.getElementById('waCfgActive').checked
+  };
+  const statusEl = document.getElementById('waCfgStatus');
+  statusEl.textContent = 'Wird gespeichert…'; statusEl.style.color = 'var(--text-muted)';
+  try {
+    const res = await adminFetch(BACKEND + '/salons/' + salonId + '/whatsapp', {
+      method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)
+    });
+    const d = await res.json();
+    if (d.ok) { statusEl.textContent = '✅ Gespeichert! Salon ist jetzt aktiv.'; statusEl.style.color = 'var(--success)'; }
+    else { statusEl.textContent = '❌ ' + (d.error || 'Fehler'); statusEl.style.color = 'var(--danger)'; }
+  } catch(e) { statusEl.textContent = '❌ ' + e.message; statusEl.style.color = 'var(--danger)'; }
+}
 </script>
+
+<!-- WhatsApp Config Modal -->
+<div class="modal-overlay" id="waConfigModal" onclick="if(event.target.id==='waConfigModal')closeModal('waConfigModal')">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title" id="waCfgTitle">WhatsApp einrichten</div>
+      <button class="modal-close" onclick="closeModal('waConfigModal')">✕</button>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+      <input type="hidden" id="waCfgSalonId">
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">Phone Number ID</label>
+        <input class="form-input" id="waCfgPhoneId" placeholder="z.B. 1206122429231617">
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">System User Token</label>
+        <input class="form-input" id="waCfgToken" placeholder="EAAdYZB3...">
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">WABA ID</label>
+        <input class="form-input" id="waCfgWabaId" placeholder="z.B. 1353925873510874">
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px">Telefonnummer (anzeige)</label>
+        <input class="form-input" id="waCfgPhoneNum" placeholder="+49 1521 6639159">
+      </div>
+      <label style="display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px;background:rgba(37,211,102,0.07);border:1px solid rgba(37,211,102,0.2);border-radius:10px">
+        <input type="checkbox" id="waCfgActive" style="width:18px;height:18px;accent-color:#25D366;cursor:pointer">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--text)">WhatsApp aktivieren</div>
+          <div style="font-size:11.5px;color:var(--text-muted)">Salon sieht "Verbunden ✅" in seinem Dashboard</div>
+        </div>
+      </label>
+      <div id="waCfgStatus" style="font-size:12.5px;min-height:18px;padding:6px 0"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" style="flex:1" onclick="closeModal('waConfigModal')">Abbrechen</button>
+        <button class="btn btn-ghost" style="flex:1" onclick="testWaConfig()">🔌 Testen</button>
+        <button class="btn btn-primary" id="waCfgSaveBtn" style="flex:1" onclick="saveWaConfig()">Speichern ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>

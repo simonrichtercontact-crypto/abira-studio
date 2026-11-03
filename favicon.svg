@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#DB2777"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#FDF2F8"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <!-- Main sparkle star -->
+  <path d="M32 10 L34.8 24.2 L48 28 L34.8 31.8 L32 46 L29.2 31.8 L16 28 L29.2 24.2 Z" fill="url(#star)"/>
+  <!-- Small accent dot -->
+  <circle cx="46" cy="46" r="4" fill="#F9A8D4" opacity="0.9"/>
+  <!-- Tiny dot -->
+  <circle cx="18" cy="44" r="2.5" fill="#C4B5FD" opacity="0.7"/>
+</svg>
