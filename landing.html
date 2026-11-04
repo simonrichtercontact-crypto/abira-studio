@@ -474,9 +474,7 @@ footer{background:var(--s1);border-top:1px solid var(--bl);padding:60px 5% 32px}
 }
 
 /* ── CANVAS BACKGROUND ───────────────────────────────────── */
-#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
-body{position:relative}
-nav,section,footer,.logos-strip,.cta-section,.cookie-banner,.exit-overlay,.toast-wrap,.modal-overlay,.sticky-cta{position:relative;z-index:1}
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:1}
 
 /* ── ENHANCED HERO ───────────────────────────────────────── */
 .hero{background:transparent}
@@ -514,10 +512,11 @@ nav,section,footer,.logos-strip,.cta-section,.cookie-banner,.exit-overlay,.toast
 .wa-send-btn{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#EC4899);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
 /* phone floating badges */
-.ph-badge{position:absolute;background:rgba(14,14,28,.95);border:1px solid rgba(139,92,246,.3);border-radius:12px;padding:8px 12px;font-size:11px;white-space:nowrap;backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(0,0,0,.4)}
-.ph-badge-1{top:60px;right:-100px;animation:float1 4.5s ease-in-out infinite}
-.ph-badge-2{bottom:100px;left:-110px;animation:float2 5s ease-in-out infinite}
-.ph-badge-3{top:230px;right:-95px;animation:float1 6s ease-in-out infinite .8s}
+.phone-wrap{position:relative}
+.ph-badge{position:absolute;background:rgba(14,14,28,.95);border:1px solid rgba(139,92,246,.3);border-radius:12px;padding:8px 12px;font-size:11px;white-space:nowrap;backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(0,0,0,.4);z-index:10}
+.ph-badge-1{top:50px;right:-115px;animation:float1 4.5s ease-in-out infinite}
+.ph-badge-2{bottom:90px;left:-120px;animation:float2 5s ease-in-out infinite}
+.ph-badge-3{top:220px;right:-110px;animation:float1 6s ease-in-out infinite .8s}
 
 /* ── MARQUEE STRIP ───────────────────────────────────────── */
 .marquee-section{padding:0;background:rgba(139,92,246,.05);border-top:1px solid rgba(139,92,246,.1);border-bottom:1px solid rgba(139,92,246,.1);overflow:hidden}
