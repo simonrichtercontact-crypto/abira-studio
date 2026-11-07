@@ -1059,33 +1059,28 @@
         <div id="recurringFields" style="display:none;display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <div class="form-group" style="margin:0">
             <label class="form-label">Alle … Wochen</label>
-            <div style="display:flex;gap:6px;align-items:center">
-              <select class="form-input" id="recurWeeksSelect" style="flex:1" onchange="if(this.value){document.getElementById('recurWeeks').value=this.value}">
-                <option value="">Eigene Zahl ✏️</option>
-                <option value="1">1 – jede Woche</option>
-                <option value="2">2 Wochen</option>
-                <option value="3">3 Wochen</option>
-                <option value="4" selected>4 Wochen</option>
-                <option value="5">5 Wochen</option>
-                <option value="6">6 Wochen</option>
-              </select>
-              <input type="number" class="form-input" id="recurWeeks" min="1" max="52" value="4" style="width:64px;flex-shrink:0;text-align:center">
-            </div>
+            <select class="form-input" id="recurWeeks">
+              <option value="1">1 – jede Woche</option>
+              <option value="2">alle 2 Wochen</option>
+              <option value="3">alle 3 Wochen</option>
+              <option value="4" selected>alle 4 Wochen</option>
+              <option value="5">alle 5 Wochen</option>
+              <option value="6">alle 6 Wochen</option>
+              <option value="8">alle 8 Wochen</option>
+            </select>
           </div>
           <div class="form-group" style="margin:0">
             <label class="form-label">Anzahl Sitzungen</label>
-            <div style="display:flex;gap:6px;align-items:center">
-              <select class="form-input" id="recurCountSelect" style="flex:1" onchange="if(this.value){document.getElementById('recurCount').value=this.value}">
-                <option value="">Eigene Zahl ✏️</option>
-                <option value="2">2 Sitzungen</option>
-                <option value="3">3 Sitzungen</option>
-                <option value="4">4 Sitzungen</option>
-                <option value="5">5 Sitzungen</option>
-                <option value="6" selected>6 Sitzungen</option>
-                <option value="8">8 Sitzungen</option>
-                <option value="10">10 Sitzungen</option>
-              </select>
-              <input type="number" class="form-input" id="recurCount" min="1" max="52" value="6" style="width:64px;flex-shrink:0;text-align:center">
+            <select class="form-input" id="recurCount">
+              <option value="2">2 Sitzungen</option>
+              <option value="3">3 Sitzungen</option>
+              <option value="4">4 Sitzungen</option>
+              <option value="5">5 Sitzungen</option>
+              <option value="6" selected>6 Sitzungen</option>
+              <option value="8">8 Sitzungen</option>
+              <option value="10">10 Sitzungen</option>
+              <option value="12">12 Sitzungen</option>
+            </select>
             </div>
           </div>
         </div>
