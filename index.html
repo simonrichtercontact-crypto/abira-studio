@@ -6815,6 +6815,18 @@ let _convSearch = '';
 var _liveConvData = [];
 var _liveActivePhone = null;
 var _liveConvPollTimer = null;
+
+// Local status store: phone → 'resolved' | 'escalated' | null
+function _liveConvStatus(phone) {
+  try { return JSON.parse(localStorage.getItem('gd_conv_status') || '{}')[phone] || null; } catch(e) { return null; }
+}
+function _setLiveConvStatus(phone, status) {
+  try {
+    const map = JSON.parse(localStorage.getItem('gd_conv_status') || '{}');
+    if (status) map[phone] = status; else delete map[phone];
+    localStorage.setItem('gd_conv_status', JSON.stringify(map));
+  } catch(e) {}
+}
 var _stornoAlerts = []; // phones that tried to cancel late
 
 function renderConversations() {
@@ -6870,7 +6882,7 @@ function _startConvPoll(salonId) {
           _openLiveConv(_liveActivePhone);
         }
       }).catch(function(){});
-  }, 8000); // poll every 8 seconds
+  }, 4000); // poll every 4 seconds
 }
 
 function _renderLiveConvList() {
@@ -6881,10 +6893,14 @@ function _renderLiveConvList() {
     return;
   }
   var filtered = _liveConvData;
-  // Apply filter tab — "offen" = last message from client (lastRole==='user'), "ki" = has AI activity
-  if (_convFilter === 'open')   filtered = filtered.filter(function(c){ return c.lastRole === 'user'; });
-  if (_convFilter === 'ki')     filtered = filtered.filter(function(c){ return c.lastRole === 'assistant'; });
-  if (_convSearch) filtered = filtered.filter(function(c){ return (c.phone||'').includes(_convSearch) || (c.lastMsg||'').toLowerCase().includes(_convSearch); });
+  // Apply filter tab
+  // "offen" = last message from client, "ki" = last from assistant
+  // "escalated"/"resolved" = locally stored status (admin-set)
+  if (_convFilter === 'open')      filtered = filtered.filter(function(c){ return _liveConvStatus(c.phone) !== 'resolved' && _liveConvStatus(c.phone) !== 'escalated' && c.lastRole === 'user'; });
+  if (_convFilter === 'ki')        filtered = filtered.filter(function(c){ return _liveConvStatus(c.phone) !== 'resolved' && c.lastRole === 'assistant'; });
+  if (_convFilter === 'escalated') filtered = filtered.filter(function(c){ return _liveConvStatus(c.phone) === 'escalated'; });
+  if (_convFilter === 'resolved')  filtered = filtered.filter(function(c){ return _liveConvStatus(c.phone) === 'resolved'; });
+  if (_convSearch) filtered = filtered.filter(function(c){ return (c.phone||'').includes(_convSearch) || (c.lastMsg||'').toLowerCase().includes(_convSearch.toLowerCase()); });
   list.innerHTML = filtered.map(function(c) {
     const phone = c.phone || '';
     const lastMsg = (c.lastMsg || '').slice(0, 60);
@@ -6895,12 +6911,18 @@ function _renderLiveConvList() {
     const stornoBadge = stornoAlert
       ? '<span style="display:inline-block;background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.3);border-radius:99px;font-size:9.5px;font-weight:700;padding:1px 7px;margin-top:4px;white-space:nowrap">⚠️ Storno &lt;' + (stornoAlert.hoursLeft != null ? stornoAlert.hoursLeft + 'h' : '24h') + '</span>'
       : '';
+    const st = _liveConvStatus(phone);
+    const statusBadge = st === 'resolved'
+      ? '<span style="display:inline-block;background:rgba(16,185,129,.15);color:#10B981;border-radius:99px;font-size:9.5px;font-weight:700;padding:1px 7px;margin-top:3px">✓ Gelöst</span>'
+      : st === 'escalated'
+      ? '<span style="display:inline-block;background:rgba(239,68,68,.15);color:#EF4444;border-radius:99px;font-size:9.5px;font-weight:700;padding:1px 7px;margin-top:3px">🚨 Eskaliert</span>'
+      : '';
     return '<div class="chat-conv-item ' + (isActive?'active-conv':'') + '" onclick="_openLiveConv(\'' + escHtml(phone) + '\')" style="cursor:pointer">' +
       '<div class="ci-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2);font-size:12px">' + initials + '</div>' +
       '<div class="ci-body">' +
         '<div class="ci-top"><div class="ci-name">' + escHtml(phone) + '</div><div class="ci-time">' + timeStr + '</div></div>' +
         '<div class="ci-msg">' + escHtml(lastMsg) + '</div>' +
-        stornoBadge +
+        statusBadge + stornoBadge +
       '</div></div>';
   }).join('');
 }
@@ -6927,6 +6949,9 @@ function _openLiveConv(phone) {
         '<div style="font-size:11.5px;color:var(--text-muted)">' + lastRoleIcon + ' Letzter Kontakt: ' + (conv ? new Date(conv.lastTime).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '–') + '</div>' +
       '</div>' +
       '<button class="btn btn-ghost btn-sm" onclick="openApptModal()" title="Termin buchen">📅</button>' +
+      (_liveConvStatus(phone) === 'resolved'
+        ? '<button class="btn btn-ghost btn-sm" style="color:var(--text-muted)" onclick="_setLiveConvStatus(\''+escHtml(phone)+'\',null);_openLiveConv(\''+escHtml(phone)+'\');_renderLiveConvList()">↩ Öffnen</button>'
+        : '<button class="btn btn-ghost btn-sm" style="color:var(--success)" onclick="_setLiveConvStatus(\''+escHtml(phone)+'\',\'resolved\');_openLiveConv(\''+escHtml(phone)+'\');_renderLiveConvList();showToast(\'Als gelöst markiert ✓\',\'success\')">✓ Gelöst</button>') +
       '<button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="_blockPhone(\'' + escHtml(phone) + '\')" title="Blockieren">🚫</button>';
   }
 
@@ -6936,12 +6961,12 @@ function _openLiveConv(phone) {
     .then(function(messages) {
       if (!msgs) return;
       var html = (Array.isArray(messages) ? messages : []).map(function(m) {
-        const isAi = m.role === 'assistant';
+        const isUser = m.role === 'user'; // customer message → LEFT (grey)
         const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) : '';
-        return '<div style="display:flex;justify-content:' + (isAi?'flex-start':'flex-end') + ';margin-bottom:10px">' +
-          '<div style="max-width:72%;background:' + (isAi?'var(--surface-2)':'var(--primary)') + ';color:' + (isAi?'var(--text)':'#fff') + ';border-radius:12px;padding:8px 12px;font-size:13px;white-space:pre-wrap;word-break:break-word;line-height:1.45">' +
+        return '<div style="display:flex;justify-content:' + (isUser?'flex-start':'flex-end') + ';margin-bottom:10px">' +
+          '<div style="max-width:72%;background:' + (isUser?'var(--surface-2)':'var(--primary)') + ';color:' + (isUser?'var(--text)':'#fff') + ';border-radius:12px;' + (isUser?'border-bottom-left-radius:4px':'border-bottom-right-radius:4px') + ';padding:8px 12px;font-size:13px;white-space:pre-wrap;word-break:break-word;line-height:1.45">' +
           escHtml(m.content) +
-          '<div style="font-size:10px;opacity:.6;margin-top:4px;text-align:right">' + timeStr + (isAi ? ' · KI' : '') + '</div>' +
+          '<div style="font-size:10px;opacity:.6;margin-top:4px;text-align:right">' + timeStr + (!isUser ? ' · KI' : '') + '</div>' +
           '</div></div>';
       }).join('');
       msgs.innerHTML = html || '<div style="padding:32px;text-align:center;color:var(--text-muted)">Noch keine Nachrichten</div>';
