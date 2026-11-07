@@ -603,13 +603,13 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
     <h3>Warten Sie kurz!</h3>
     <p>Bevor Sie gehen — testen Sie Abira <strong>14 Tage kostenlos</strong> und erleben Sie, wie die KI Ihre Terminanfragen automatisch beantwortet.</p>
     <div class="exit-offer">✨ Kein Kreditkarte · Keine Bindung · Sofort starten</div>
-    <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center" onclick="closeExit();openModal('signupModal')">Jetzt kostenlos testen</button>
+    <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center" onclick="closeExit();document.querySelector('#kontakt').scrollIntoView({behavior:'smooth'})">Jetzt anfragen</button>
   </div>
 </div>
 
 <!-- STICKY CTA MOBILE -->
 <div class="sticky-cta" id="stickyCta">
-  <button onclick="openModal('signupModal')">🚀 Kostenlos 14 Tage testen</button>
+  <button onclick="document.getElementById('stickyCta').style.display='none';document.querySelector('#kontakt').scrollIntoView({behavior:'smooth'})">🚀 Jetzt kostenlos anfragen</button>
 </div>
 
 <!-- LOGIN MODAL -->
@@ -788,7 +788,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
     <div class="nav-links">
       <a href="#features">Funktionen</a>
       <a href="#how">So funktioniert's</a>
-      <a href="#demo">Demo</a>
+      <a href="#kontakt">Kontakt</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-ctas" style="margin-left:auto">
@@ -807,11 +807,11 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
 <div class="nav-mobile" id="navMobile">
   <a href="#features" onclick="closeMobileNav()">🤖 Funktionen</a>
   <a href="#how" onclick="closeMobileNav()">⚡ So funktioniert's</a>
-  <a href="#demo" onclick="closeMobileNav()">📅 Demo buchen</a>
+  <a href="#kontakt" onclick="closeMobileNav()">📩 Kontakt</a>
   <a href="#faq" onclick="closeMobileNav()">❓ FAQ</a>
   <div class="nav-mobile-ctas">
     <button style="background:rgba(139,92,246,.15);color:var(--t);border:1.5px solid rgba(139,92,246,.3)" onclick="closeMobileNav();openModal('loginModal')">Anmelden</button>
-    <button style="background:linear-gradient(135deg,#EC4899,#F59E0B);color:#fff" onclick="closeMobileNav();openModal('signupModal')">🚀 Kostenlos Demo buchen</button>
+    <button style="background:linear-gradient(135deg,#EC4899,#F59E0B);color:#fff" onclick="closeMobileNav();document.querySelector('#kontakt').scrollIntoView({behavior:'smooth'})">🚀 Jetzt anfragen</button>
   </div>
 </div>
 
@@ -825,10 +825,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
       <h1>Ihr Studio.<br>Rund um die Uhr<br><span class="grad" id="heroTypewriter">automatisch.</span><span class="typewriter-cursor" id="twCursor"></span></h1>
       <p class="hero-sub">Abira antwortet auf WhatsApp, bucht Laser-Sitzungen, verwaltet Behandlungsserien und erinnert Kunden automatisch — mehrsprachig, DSGVO-konform, während Sie schlafen.</p>
       <div class="hero-ctas">
-        <button class="btn btn-demo btn-xl" onclick="openModal('signupModal')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Kostenlose Demo buchen
-        </button>
+        <a href="#kontakt" class="btn btn-demo btn-xl" style="text-decoration:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Jetzt anfragen — kostenlos
+        </a>
         <button class="btn btn-outline btn-xl" onclick="openModal('loginModal')">Einloggen →</button>
       </div>
       <div class="hero-stats">
@@ -1502,82 +1502,83 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
   </div>
 </section>
 
-<!-- DEMO BOOKING SECTION -->
-<section id="demo" class="demo-section">
+<!-- CONTACT SECTION -->
+<section id="kontakt" class="demo-section">
   <div class="section-inner">
     <div class="demo-layout">
       <div class="demo-left">
         <div class="section-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Persönliche Demo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Kontakt
         </div>
-        <h2>Sehen Sie Abira<br><span class="grad">live in Aktion</span></h2>
-        <p style="font-size:16px;color:var(--tm);line-height:1.7;margin-bottom:32px">In 30 Minuten zeigen wir Ihnen, wie Abira Ihr Studio automatisiert — mit Ihren echten Services und Preisen.</p>
+        <h2>Jetzt <span class="grad">anfragen</span></h2>
+        <p style="font-size:16px;color:var(--tm);line-height:1.7;margin-bottom:36px">Schreiben Sie uns — wir melden uns innerhalb von <strong style="color:var(--t)">24 Stunden</strong> persönlich per WhatsApp bei Ihnen.</p>
         <div class="demo-steps">
           <div class="demo-step">
             <div class="demo-step-num">1</div>
             <div class="demo-step-content">
-              <h4>Live-Vorführung Ihres Studios</h4>
-              <p>Wir richten Abira live mit Ihren Dienstleistungen und Preisen ein — damit Sie sofort sehen, wie es für Ihre Kunden aussieht.</p>
+              <h4>Anfrage absenden</h4>
+              <p>Name, Studio und Nummer reichen — wir melden uns schnellstmöglich persönlich bei Ihnen.</p>
             </div>
           </div>
           <div class="demo-step">
             <div class="demo-step-num">2</div>
             <div class="demo-step-content">
-              <h4>Alle Fragen beantwortet</h4>
-              <p>WhatsApp-Integration, Kalender-Logik, Mehrsprachigkeit — wir beantworten alle technischen und praktischen Fragen persönlich.</p>
+              <h4>Persönliches Gespräch</h4>
+              <p>Wir zeigen Ihnen Abira live mit Ihren Services und beantworten alle Fragen — kostenlos, unverbindlich.</p>
             </div>
           </div>
           <div class="demo-step">
             <div class="demo-step-num">3</div>
             <div class="demo-step-content">
-              <h4>Danach entscheiden Sie</h4>
-              <p>Kein Druck, keine Verpflichtung. Sie entscheiden nach der Demo, ob Abira für Sie passt.</p>
+              <h4>Setup in 10 Minuten</h4>
+              <p>Wenn Sie überzeugt sind: Account anlegen, WhatsApp verbinden, fertig. Ihr Studio läuft automatisch.</p>
             </div>
           </div>
         </div>
-        <div style="display:flex;gap:24px;flex-wrap:wrap">
-          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--tm)">
-            <div style="width:36px;height:36px;border-radius:10px;background:rgba(16,185,129,.1);display:flex;align-items:center;justify-content:center;font-size:16px">⏱️</div>
-            30 Minuten
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tm)">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(16,185,129,.1);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📧</div>
+            <a href="mailto:support@abira.studio" style="color:var(--p);font-weight:600">support@abira.studio</a>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--tm)">
-            <div style="width:36px;height:36px;border-radius:10px;background:rgba(139,92,246,.1);display:flex;align-items:center;justify-content:center;font-size:16px">💻</div>
-            Via Videocall
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--tm)">
-            <div style="width:36px;height:36px;border-radius:10px;background:rgba(236,72,153,.1);display:flex;align-items:center;justify-content:center;font-size:16px">🎁</div>
-            100% kostenlos
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tm)">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(37,211,102,.1);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">💬</div>
+            Oder direkt per Live-Chat (rechts unten)
           </div>
         </div>
       </div>
       <div class="demo-right">
-        <div class="demo-form-card">
-          <h3>Demo-Termin buchen</h3>
-          <p class="sub">Nächste freie Termine — sofort verfügbar:</p>
-          <div class="demo-slots" id="mainDemoSlots"></div>
-          <input type="hidden" id="mainSelectedSlot" value="">
-          <div style="margin-top:16px">
-            <div class="form-group">
-              <label class="form-label">Ihr Name *</label>
-              <input class="form-input" id="mainName" placeholder="Maria Müller">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Studio Name *</label>
-              <input class="form-input" id="mainSalon" placeholder="Glow Studio Berlin">
-            </div>
-            <div class="form-group" style="margin-bottom:4px">
-              <label class="form-label">WhatsApp / Telefon *</label>
-              <input class="form-input" id="mainPhone" placeholder="+49 151 …" type="tel">
-            </div>
+        <div class="demo-form-card" id="contactFormInner">
+          <h3>Anfrage senden</h3>
+          <p class="sub">Kostenlos &amp; unverbindlich — Antwort in 24h</p>
+          <div class="form-group">
+            <label class="form-label">Ihr Name *</label>
+            <input class="form-input" id="ctName" placeholder="Maria Müller" autocomplete="name">
           </div>
-          <button class="btn btn-demo" style="width:100%;padding:14px;font-size:15px;border-radius:10px;margin-top:16px" onclick="doMainBookDemo()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Jetzt Demo-Termin bestätigen
+          <div class="form-group">
+            <label class="form-label">Studio / Salon Name</label>
+            <input class="form-input" id="ctSalon" placeholder="Glow Studio Berlin">
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp / Telefon *</label>
+            <input class="form-input" id="ctPhone" placeholder="+49 151 …" type="tel" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-Mail</label>
+            <input class="form-input" id="ctEmail" type="email" placeholder="salon@beispiel.de" autocomplete="email">
+          </div>
+          <div class="form-group" style="margin-bottom:4px">
+            <label class="form-label">Ihre Nachricht</label>
+            <textarea class="form-input" id="ctMsg" placeholder="Was interessiert Sie? Welche Services bieten Sie an?" rows="3" style="resize:vertical;line-height:1.5"></textarea>
+          </div>
+          <button class="btn btn-demo" id="ctBtn" style="width:100%;padding:14px;font-size:15px;border-radius:10px;margin-top:16px" onclick="doContact()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Anfrage senden
           </button>
           <div class="demo-trust" style="justify-content:center">
-            <div class="demo-trust-item"><span>✓</span> Kostenlos & unverbindlich</div>
-            <div class="demo-trust-item"><span>✓</span> Kein Vertrag</div>
+            <div class="demo-trust-item"><span>✓</span> Keine Verpflichtung</div>
+            <div class="demo-trust-item"><span>✓</span> Antwort in 24h</div>
+            <div class="demo-trust-item"><span>✓</span> DSGVO-konform</div>
           </div>
         </div>
       </div>
@@ -1704,6 +1705,34 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
     </div>
   </div>
 </footer>
+
+<!-- LIVE CHAT WIDGET -->
+<div id="chatBubble" onclick="toggleChat()" style="position:fixed;bottom:24px;right:24px;z-index:300;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#EC4899);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 32px rgba(139,92,246,.5);transition:transform .2s;user-select:none" onmouseenter="this.style.transform='scale(1.1)'" onmouseleave="this.style.transform='scale(1)'">
+  <span id="chatIcon" style="font-size:24px">💬</span>
+  <div id="chatUnreadBadge" hidden style="position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:#EF4444;border:2px solid #07070F;font-size:9px;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none">1</div>
+</div>
+<div id="chatPanel" style="display:none;position:fixed;bottom:92px;right:24px;z-index:300;width:320px;background:#0E0E1C;border:1px solid rgba(139,92,246,.3);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;flex-direction:column;animation:chatIn .2s ease">
+  <div style="background:linear-gradient(135deg,#1a0d35,#12091f);padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#EC4899);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">✨</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#f0f0ff">Abira Support</div>
+        <div style="font-size:10px;color:#10B981;display:flex;align-items:center;gap:4px"><span style="width:5px;height:5px;border-radius:50%;background:#10B981;display:inline-block"></span> Online</div>
+      </div>
+    </div>
+    <button onclick="toggleChat()" style="background:none;border:none;color:#9090B8;cursor:pointer;font-size:20px;padding:4px;line-height:1">×</button>
+  </div>
+  <div id="chatMsgs" style="height:220px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px">
+    <div style="background:rgba(255,255,255,.07);color:#e5e7eb;border-radius:12px;border-bottom-left-radius:4px;padding:10px 12px;font-size:12.5px;max-width:85%;align-self:flex-start;line-height:1.5">👋 Hallo! Wie kann ich Ihnen helfen?</div>
+  </div>
+  <div style="padding:10px 12px;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:8px;align-items:center">
+    <input id="chatInput" placeholder="Nachricht schreiben…" onkeydown="if(event.key==='Enter')sendChatMsg()" style="flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:9px 13px;color:#f0f0ff;font-size:12.5px;outline:none;font-family:inherit">
+    <button onclick="sendChatMsg()" style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#EC4899);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;color:#fff">➤</button>
+  </div>
+</div>
+<style>
+@keyframes chatIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+</style>
 
 <script>
 // NAV scroll + close mobile menu on scroll
@@ -1982,7 +2011,7 @@ async function doLogin(){
       : 'Willkommen zurück, '+acc.name+'! 🌸';
     resetBtn();
     showToast(greeting,'success');
-    setTimeout(()=>{ window.location.href='/app'; },700);
+    setTimeout(()=>{ window.location.href='/dashboard'; },700);
     return;
   }
 
@@ -2265,6 +2294,121 @@ function playVideo(thumbEl, videoId) {
   wrap.classList.add('active');
   thumbEl.querySelector('.video-play-btn').style.display = 'none';
 }
+
+// ── CONTACT FORM ──────────────────────────────────────────────
+async function doContact() {
+  const name    = (document.getElementById('ctName')?.value  || '').trim();
+  const salon   = (document.getElementById('ctSalon')?.value || '').trim();
+  const phone   = (document.getElementById('ctPhone')?.value || '').trim();
+  const email   = (document.getElementById('ctEmail')?.value || '').trim();
+  const message = (document.getElementById('ctMsg')?.value   || '').trim();
+  if (!name)  { showToast('Bitte Namen eingeben',          'error'); return; }
+  if (!phone) { showToast('Bitte WhatsApp-Nummer eingeben','error'); return; }
+  const btn = document.getElementById('ctBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Wird gesendet…'; }
+  try {
+    await fetch('https://glowdesk-backend-production.up.railway.app/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, salon, phone, email, message, source: 'contact_form' })
+    });
+  } catch(e) { /* offline — show success anyway */ }
+  const wrap = document.getElementById('contactFormInner');
+  if (wrap) wrap.innerHTML = `
+    <div style="text-align:center;padding:40px 16px">
+      <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#10B981,#06B6D4);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px;color:#fff">✓</div>
+      <h3 style="font-size:20px;font-weight:800;color:var(--t);margin-bottom:10px">Anfrage erhalten!</h3>
+      <p style="font-size:14px;color:var(--tm);line-height:1.8;margin-bottom:18px">
+        Danke, <strong style="color:var(--t)">${name}</strong>! 🙏<br>
+        Wir melden uns innerhalb von <strong style="color:var(--t)">24 Stunden</strong><br>
+        per WhatsApp unter <strong style="color:var(--t)">${phone}</strong>.
+      </p>
+      <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:14px;font-size:13px;color:var(--tm);text-align:left">
+        <div style="font-weight:700;color:var(--t);margin-bottom:8px">Was passiert als nächstes?</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div>📞 Wir kontaktieren Sie persönlich via WhatsApp</div>
+          <div>🎯 Wir zeigen Ihnen Abira live mit Ihren Services</div>
+          <div>🚀 Setup dauert unter 10 Minuten</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── LIVE CHAT WIDGET ──────────────────────────────────────────
+let _chatSession = localStorage.getItem('abira_chat_session') || null;
+let _chatLastTs  = 0;
+let _chatPoll    = null;
+
+function toggleChat() {
+  const panel = document.getElementById('chatPanel');
+  const isOpen = panel.style.display === 'flex';
+  panel.style.display = isOpen ? 'none' : 'flex';
+  document.getElementById('chatUnreadBadge').hidden = true;
+  if (!isOpen) startChatPoll();
+  else stopChatPoll();
+}
+
+async function sendChatMsg() {
+  const input = document.getElementById('chatInput');
+  const msg = (input.value || '').trim();
+  if (!msg) return;
+  if (!_chatSession) {
+    _chatSession = Date.now().toString(36) + Math.random().toString(36).slice(2);
+    localStorage.setItem('abira_chat_session', _chatSession);
+  }
+  input.value = '';
+  _addChatBubble('visitor', msg);
+  try {
+    await fetch('https://glowdesk-backend-production.up.railway.app/leads/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId: _chatSession, name: 'Website-Besucher', message: msg })
+    });
+  } catch(e) {}
+}
+
+function _addChatBubble(role, text) {
+  const msgs = document.getElementById('chatMsgs');
+  if (!msgs) return;
+  const isVisitor = role === 'visitor';
+  const el = document.createElement('div');
+  el.style.cssText = [
+    `background:${isVisitor ? 'linear-gradient(135deg,#7c3aed,#a855f7)' : 'rgba(255,255,255,.07)'}`,
+    `color:${isVisitor ? '#fff' : '#e5e7eb'}`,
+    'border-radius:12px',
+    isVisitor ? 'border-bottom-right-radius:4px;align-self:flex-end' : 'border-bottom-left-radius:4px;align-self:flex-start',
+    'padding:9px 12px','font-size:12.5px','max-width:85%','line-height:1.5','word-break:break-word'
+  ].join(';');
+  el.textContent = text;
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+async function _pollChat() {
+  if (!_chatSession) return;
+  try {
+    const res  = await fetch(`https://glowdesk-backend-production.up.railway.app/leads/chat/${_chatSession}?after=${_chatLastTs}`);
+    const data = await res.json();
+    (data.messages || []).forEach(m => {
+      if (m.role === 'admin' && m.ts > _chatLastTs) {
+        _chatLastTs = m.ts;
+        _addChatBubble('admin', m.text);
+        const panel = document.getElementById('chatPanel');
+        if (!panel || panel.style.display !== 'flex') {
+          const badge = document.getElementById('chatUnreadBadge');
+          if (badge) badge.hidden = false;
+        }
+      }
+    });
+    if (!_chatLastTs) _chatLastTs = Date.now();
+  } catch(e) {}
+}
+
+function startChatPoll() { if (!_chatPoll) _chatPoll = setInterval(_pollChat, 5000); }
+function stopChatPoll()  { clearInterval(_chatPoll); _chatPoll = null; }
+
+// ── NAV: also point "Demo buchen" to #kontakt ─────────────────
+document.querySelectorAll('a[href="#demo"]').forEach(a => { a.href = '#kontakt'; });
 </script>
 </body>
 </html>

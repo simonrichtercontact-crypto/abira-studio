@@ -694,6 +694,163 @@
     /* Pulse for live badge */
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
     .nav-badge[style*="25D366"] { animation: pulse 2s infinite; }
+
+    /* ═══════════════════════════════════════════════════════
+       DESIGN UPGRADE — Abira v2
+    ═══════════════════════════════════════════════════════ */
+
+    /* Sidebar — premium feel */
+    .sidebar-logo {
+      background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(236,72,153,0.05));
+      border-bottom: 1px solid rgba(139,92,246,0.15);
+      padding: 18px 20px;
+    }
+    .logo-icon { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 16px rgba(139,92,246,0.4); }
+    .logo-text { font-size: 17px; letter-spacing: -0.3px; }
+    .logo-badge {
+      background: linear-gradient(135deg, #8B5CF6, #EC4899);
+      font-size: 8px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+      box-shadow: 0 2px 8px rgba(139,92,246,0.4);
+    }
+    .nav-section-label {
+      font-size: 9.5px; letter-spacing: 1.2px;
+      padding: 10px 10px 3px;
+      opacity: 0.6;
+    }
+    .nav-item {
+      border-radius: 9px;
+      font-size: 13px;
+      padding: 8px 11px;
+      position: relative;
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(236,72,153,0.08));
+      border-color: rgba(139,92,246,0.25);
+      box-shadow: 0 2px 10px rgba(139,92,246,0.1), inset 0 0 0 1px rgba(139,92,246,0.15);
+    }
+    .nav-item.active::before {
+      content: '';
+      position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 3px; height: 60%; background: linear-gradient(180deg, #8B5CF6, #EC4899);
+      border-radius: 0 3px 3px 0;
+    }
+    .nav-item:hover { background: rgba(139,92,246,0.07); }
+    .salon-selector { border-radius: 10px; border: 1px solid var(--border-light); }
+    .salon-avatar { border-radius: 9px; width: 32px; height: 32px; }
+
+    /* Topbar — glassmorphism */
+    .topbar {
+      background: rgba(18,18,31,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.3);
+    }
+    body.light-mode .topbar {
+      background: rgba(255,255,255,0.88);
+      box-shadow: 0 1px 12px rgba(0,0,0,0.07);
+    }
+    .search-box { border-radius: 10px; background: rgba(139,92,246,0.06); border-color: rgba(139,92,246,0.12); }
+    .search-box:focus-within { background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.35); box-shadow: 0 0 0 3px rgba(139,92,246,0.08); }
+    .topbar-btn { border-radius: 9px; }
+    .user-avatar { box-shadow: 0 0 0 2px rgba(139,92,246,0.3), 0 0 12px rgba(139,92,246,0.2); }
+
+    /* Status bar — refined */
+    .status-bar {
+      background: linear-gradient(135deg, rgba(16,185,129,0.07), rgba(6,182,212,0.04));
+      border: 1px solid rgba(16,185,129,0.18);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(16,185,129,0.06), inset 0 1px 0 rgba(16,185,129,0.1);
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      box-shadow: 0 0 8px rgba(16,185,129,0.8);
+    }
+
+    /* KPI cards — premium */
+    .kpi-card {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      background: linear-gradient(145deg, var(--surface) 0%, rgba(26,26,46,0.6) 100%);
+    }
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .kpi-card.violet:hover { border-color: rgba(139,92,246,0.3); box-shadow: 0 12px 32px rgba(139,92,246,0.15); }
+    .kpi-card.pink:hover   { border-color: rgba(236,72,153,0.3);  box-shadow: 0 12px 32px rgba(236,72,153,0.12); }
+    .kpi-card.green:hover  { border-color: rgba(16,185,129,0.3);  box-shadow: 0 12px 32px rgba(16,185,129,0.12); }
+    .kpi-card.amber:hover  { border-color: rgba(245,158,11,0.3);  box-shadow: 0 12px 32px rgba(245,158,11,0.10); }
+    .kpi-card::before { opacity: 0.35; width: 100px; height: 100px; top: -30px; right: -20px; }
+    .kpi-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      border-radius: 0 0 16px 16px;
+    }
+    .kpi-card.violet::after { background: linear-gradient(90deg, transparent, rgba(139,92,246,0.4), transparent); }
+    .kpi-card.pink::after   { background: linear-gradient(90deg, transparent, rgba(236,72,153,0.3), transparent); }
+    .kpi-card.green::after  { background: linear-gradient(90deg, transparent, rgba(16,185,129,0.3), transparent); }
+    .kpi-card.amber::after  { background: linear-gradient(90deg, transparent, rgba(245,158,11,0.25), transparent); }
+    .kpi-value { font-size: 32px; font-weight: 800; letter-spacing: -1.5px; }
+    .kpi-icon { width: 36px; height: 36px; border-radius: 9px; }
+    .mini-chart { margin-top: 12px; opacity: 0.5; }
+    .kpi-card:hover .mini-chart { opacity: 0.75; }
+
+    /* Cards — elevated */
+    .card {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover { border-color: rgba(139,92,246,0.15); box-shadow: 0 4px 20px rgba(0,0,0,0.18); }
+    .card-header {
+      padding: 14px 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.025), transparent);
+    }
+    .card-title { font-size: 13.5px; font-weight: 650; }
+    .card-title-icon { color: var(--primary); opacity: 0.9; }
+
+    /* Overview greeting */
+    #overviewGreeting {
+      margin-bottom: 20px;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(236,72,153,0.06));
+      border: 1px solid rgba(139,92,246,0.18);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: inset 0 1px 0 rgba(139,92,246,0.15);
+    }
+    #overviewGreeting .greet-left h2 { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 3px; }
+    #overviewGreeting .greet-left p  { font-size: 12.5px; color: var(--text-muted); }
+    #overviewGreeting .greet-right { font-size: 11px; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
+
+    /* Appointment items — polished */
+    .appt-item { border-radius: 10px; }
+    .appt-time { font-size: 13.5px; font-weight: 800; letter-spacing: -0.5px; }
+    .appt-divider { width: 3px; border-radius: 99px; }
+
+    /* Buttons — refined */
+    .btn { border-radius: 9px; letter-spacing: -0.1px; }
+    .btn-primary { box-shadow: 0 4px 16px rgba(139,92,246,0.3), inset 0 1px 0 rgba(255,255,255,0.15); }
+    .btn-primary:hover { box-shadow: 0 6px 22px rgba(139,92,246,0.45), inset 0 1px 0 rgba(255,255,255,0.15); }
+    .btn-ghost { border-color: rgba(255,255,255,0.08); }
+
+    /* Modal — refined */
+    .modal { border-radius: 20px; border: 1px solid rgba(139,92,246,0.15); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .modal-header { background: linear-gradient(135deg, rgba(139,92,246,0.06), transparent); }
+
+    /* Page header h1 */
+    .page-header-left h1 { font-size: 21px; font-weight: 750; letter-spacing: -0.5px; }
+
+    /* form inputs */
+    .form-input:focus { box-shadow: 0 0 0 3px rgba(139,92,246,0.12); }
+
+    /* Fade-in for page content */
+    .page.active { animation: pageIn 0.2s ease; }
+    @keyframes pageIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
   </style>
 </head>
 <body>
@@ -939,6 +1096,7 @@
         <button class="btn btn-danger-ghost btn-sm" onclick="deleteApptFromModal()">Löschen</button>
         <button class="btn btn-sm" id="apptConfirmBtn" style="background:rgba(16,185,129,.12);color:#10B981;border:1px solid rgba(16,185,129,.3);display:none" onclick="quickStatusAppt('confirmed')">✓ Bestätigen</button>
         <button class="btn btn-sm" id="apptDoneBtn" style="background:rgba(16,185,129,.18);color:#10B981;border:1px solid rgba(16,185,129,.4);display:none;font-weight:700" onclick="quickStatusAppt('done')">✓ Erledigt</button>
+        <button class="btn btn-sm" id="apptNoShowBtn" style="background:rgba(245,158,11,.08);color:#F59E0B;border:1px solid rgba(245,158,11,.3);display:none" onclick="quickStatusAppt('no_show')" title="Kunde erschienen nicht">✗ No-Show</button>
         <button class="btn btn-sm" id="apptCancelBtn" style="background:rgba(239,68,68,.08);color:#EF4444;border:1px solid rgba(239,68,68,.2);display:none" onclick="quickStatusAppt('cancelled')">✗ Stornieren</button>
       </div>
       <button class="btn btn-ghost" onclick="closeModal('apptModal')">Abbrechen</button>
@@ -1247,6 +1405,16 @@
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
         Verträge
       </a>
+      <a class="nav-item" href="javascript:void(0)" data-page="broadcast" onclick="navigateTo('broadcast');if(window.innerWidth<768)toggleSidebar()">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Broadcast
+        <span class="nav-badge" style="background:var(--accent)" id="broadcastBadge" hidden>Neu</span>
+      </a>
+      <a class="nav-item" href="javascript:void(0)" data-page="anfragen" onclick="navigateTo('anfragen');if(window.innerWidth<768)toggleSidebar()">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Anfragen
+        <span class="nav-badge" style="background:#EC4899" id="anfragenBadge" hidden>Neu</span>
+      </a>
       <a class="nav-item" href="javascript:void(0)" data-page="einstellungen" onclick="navigateTo('einstellungen');if(window.innerWidth<768)toggleSidebar()">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
         Einstellungen
@@ -1306,6 +1474,13 @@
 
       <!-- ===== PAGE: OVERVIEW ===== -->
       <div class="page active" id="page-overview">
+        <div id="overviewGreeting" style="display:none">
+          <div class="greet-left">
+            <h2 id="greetTitle">Guten Morgen 👋</h2>
+            <p id="greetSub">Hier ist Ihr heutiger Überblick</p>
+          </div>
+          <div class="greet-right" id="greetDate"></div>
+        </div>
         <div class="status-bar">
           <div class="status-dot"></div>
           <span class="status-text">KI-Assistent aktiv — antwortet in &lt;30 Sekunden, 24/7</span>
@@ -1722,6 +1897,18 @@
                     <span style="font-size:12px;color:var(--text-muted);white-space:nowrap">Std. danach<br><span style="font-size:10px">(0 = deaktiviert)</span></span>
                   </div>
                 </div>
+                <div class="form-group" style="margin:0">
+                  <label class="form-label" style="font-size:12px">Google Review Link</label>
+                  <input class="form-input" id="googleReviewLink" placeholder="https://g.page/r/xxx/review" style="font-size:12.5px">
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Wird automatisch in der Bewertungsanfrage mitgeschickt.</div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                  <div><div style="font-size:13px;font-weight:600;color:var(--text)">Rebook-Nachfass</div><div style="font-size:11.5px;color:var(--text-muted)">Wiederbuchung anbieten</div></div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+                    <input type="number" id="autoRebookDays" class="form-input" min="0" max="365" value="0" style="width:64px;padding:6px 8px;font-size:13px;text-align:center">
+                    <span style="font-size:12px;color:var(--text-muted);white-space:nowrap">Tage nach<br><span style="font-size:10px">(0 = aus)</span></span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1814,7 +2001,7 @@
             <div style="padding:16px 20px" id="peakHoursChart"></div>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
           <div class="card">
             <div class="card-header"><div class="card-title"><svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Top Kunden (Umsatz)</div></div>
             <div style="padding:16px 20px" id="topClientsChart"></div>
@@ -1822,6 +2009,18 @@
           <div class="card">
             <div class="card-header"><div class="card-title"><svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Monatsvergleich</div></div>
             <div style="padding:16px 20px" id="monthCompareChart"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" style="color:var(--danger)">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Inaktive Kunden — 60+ Tage kein Besuch
+            </div>
+            <button class="btn btn-ghost btn-sm" style="font-size:11.5px" onclick="navigateTo('broadcast')">→ Broadcast senden</button>
+          </div>
+          <div style="padding:0 20px 16px" id="reportAtRisk">
+            <div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:20px 0">Lade Daten…</div>
           </div>
         </div>
       </div>
@@ -2373,6 +2572,106 @@
         </div>
       </div>
 
+      <!-- ===== BROADCAST ===== -->
+      <div class="page" id="page-broadcast">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>Broadcast</h1>
+            <p>WhatsApp-Nachricht an alle oder ausgewählte Kunden senden.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:20px;align-items:start">
+          <!-- Compose -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-header"><div class="card-title">
+                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                Nachricht verfassen
+              </div></div>
+              <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div class="form-group" style="margin:0">
+                  <label class="form-label">Zielgruppe</label>
+                  <select class="form-input" id="broadcastSegment" onchange="updateBroadcastCount()">
+                    <option value="all">Alle Kunden</option>
+                    <option value="active">Aktive Kunden (letzte 60 Tage)</option>
+                    <option value="at_risk">Inaktive Kunden (60+ Tage)</option>
+                  </select>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:6px" id="broadcastCountText">Lade Kunden…</div>
+                </div>
+                <div class="form-group" style="margin:0">
+                  <label class="form-label">Nachricht</label>
+                  <textarea class="form-input" id="broadcastMessage" rows="6" style="resize:vertical" placeholder="Hallo! 👋 Wir haben ein tolles Angebot für Sie…
+
+💜 20% Rabatt auf alle Laser-Behandlungen diese Woche!
+
+Schreiben Sie uns um einen Termin zu buchen. 📅
+
+Ihr Team von [Salon Name]"></textarea>
+                  <div style="display:flex;justify-content:flex-end;margin-top:4px">
+                    <span style="font-size:11px;color:var(--text-muted)" id="broadcastCharCount">0 Zeichen</span>
+                  </div>
+                </div>
+                <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--warning)">
+                  ⚠️ Broadcast sendet die Nachricht an echte WhatsApp-Nummern. Bitte nur für wichtige Ankündigungen verwenden — keine tägliche Werbung (WhatsApp-Richtlinien).
+                </div>
+                <button class="btn btn-primary" id="broadcastSendBtn" onclick="sendBroadcast()" style="gap:8px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  Jetzt senden
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats + Tips -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-header"><div class="card-title">
+                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                Kunden-Übersicht
+              </div></div>
+              <div style="padding:16px 20px;display:flex;flex-direction:column;gap:10px" id="broadcastStatsPanel">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface-2);border-radius:8px">
+                  <span style="font-size:13px;color:var(--text-muted)">Alle Kunden</span>
+                  <span style="font-size:16px;font-weight:700;color:var(--text)" id="bcStatAll">—</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(16,185,129,0.08);border-radius:8px">
+                  <span style="font-size:13px;color:var(--success)">Aktiv (60 Tage)</span>
+                  <span style="font-size:16px;font-weight:700;color:var(--success)" id="bcStatActive">—</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(239,68,68,0.08);border-radius:8px">
+                  <span style="font-size:13px;color:var(--danger)">Inaktiv (60+ Tage)</span>
+                  <span style="font-size:16px;font-weight:700;color:var(--danger)" id="bcStatAtRisk">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">
+                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Tipps für bessere Öffnungsraten
+              </div></div>
+              <div style="padding:14px 20px;font-size:12.5px;color:var(--text-muted);display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--primary);font-size:14px">✓</span><span>Personalisierten Namen vermeiden — weniger Spam-Filter</span></div>
+                <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--primary);font-size:14px">✓</span><span>Maximal 1-2 Broadcasts pro Monat</span></div>
+                <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--primary);font-size:14px">✓</span><span>Konkretes Angebot oder Neuigkeit — kein allgemeines Marketing</span></div>
+                <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--primary);font-size:14px">✓</span><span>Beste Zeit: Di–Do zwischen 10–12 Uhr</span></div>
+              </div>
+            </div>
+
+            <!-- Broadcast History -->
+            <div class="card">
+              <div class="card-header"><div class="card-title">
+                <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Letzte Broadcasts
+              </div></div>
+              <div style="padding:14px 20px" id="broadcastHistory">
+                <div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:16px 0">Noch keine Broadcasts gesendet.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ===== NACHRICHTEN (Inbox from Abira Admin) ===== -->
       <div class="page" id="page-nachrichten">
         <div class="page-header">
@@ -2466,10 +2765,18 @@ function navigateTo(page) {
     if (page !== 'conversations' && typeof _liveConvPollTimer !== 'undefined' && _liveConvPollTimer) {
       clearInterval(_liveConvPollTimer); _liveConvPollTimer = null;
     }
-    if (page === 'whatsapp' && typeof renderWaTemplates === 'function') { renderWaTemplates(); renderWaStatus(); _renderKiPauseBtn(); }
+    if (page === 'whatsapp' && typeof renderWaTemplates === 'function') {
+      renderWaTemplates(); _renderKiPauseBtn();
+      if (_isLiveSalon() && typeof _loadCloudData === 'function') {
+        _loadCloudData().then(function(){ renderWaStatus(); });
+      } else {
+        renderWaStatus();
+      }
+    }
     if (page === 'ai' && typeof renderAiSettingsFields === 'function') renderAiSettingsFields();
     if (page === 'staff' && typeof renderStaffPage === 'function') renderStaffPage();
     if (page === 'vertraege') loadContracts();
+    if (page === 'broadcast') { loadBroadcastStats(); renderBroadcastHistory(); }
   } catch(e) {}
   window._currentPage = page;
 }
@@ -2621,11 +2928,31 @@ window.addEventListener('DOMContentLoaded', function() {
   // Login guard — redirect to landing if not logged in
   const _urlParams = new URLSearchParams(window.location.search);
   const _isPreview = _urlParams.get('adminPreview') === '1';
+  window._adminPreviewMode = _isPreview;
   if (!_isPreview && !localStorage.getItem('gd_user')) {
     window.location.replace('/landing');
     return;
   }
   _startApptAutoRefresh();
+
+  // ── Overview greeting ─────────────────────────────────
+  (function() {
+    const greet = document.getElementById('overviewGreeting');
+    const title = document.getElementById('greetTitle');
+    const sub   = document.getElementById('greetSub');
+    const dateEl= document.getElementById('greetDate');
+    if (!greet) return;
+    const h = new Date().getHours();
+    const salonName = localStorage.getItem('wa_salon') || '';
+    const greeting = h < 12 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
+    const emoji = h < 12 ? '☀️' : h < 18 ? '👋' : '🌙';
+    title.textContent = `${greeting}${salonName ? ', ' + salonName : ''} ${emoji}`;
+    sub.textContent = 'Hier ist Ihr heutiger Überblick — Ihr KI-Assistent ist aktiv.';
+    const now = new Date();
+    dateEl.textContent = now.toLocaleDateString('de-DE', { weekday:'long', day:'numeric', month:'long' });
+    greet.style.display = 'flex';
+  })();
+
   // Admin guard
   const _previewPhone = _urlParams.get('phone') || '';
   const _previewName  = _urlParams.get('client') || '';
@@ -2671,6 +2998,7 @@ window.addEventListener('DOMContentLoaded', function() {
   } else {
     _cloudDataLoaded = true; // demo — no cloud load needed
     renderOverviewAppointments();
+    if (!window._adminPreviewMode) setTimeout(_checkMissingInfo, 1200);
   }
   // Restore WhatsApp config
   const saved = localStorage.getItem('wa_phone');
@@ -3289,6 +3617,68 @@ async function _loadCloudData() {
       s.categories = localCats;
       _syncToCloud({ settings: s });
     }
+  }
+  // Check for missing AI-critical info and push notifications
+  if (_cloudDataLoaded && !window._adminPreviewMode) {
+    setTimeout(_checkMissingInfo, 1200);
+  }
+}
+
+function _checkMissingInfo() {
+  if (window._adminPreviewMode) return;
+  // Only run once per day to avoid spamming the bell
+  const lastCheck = parseInt(localStorage.getItem('gd_missing_check') || '0');
+  const ONE_DAY = 24 * 60 * 60 * 1000;
+  if (Date.now() - lastCheck < ONE_DAY) return;
+  localStorage.setItem('gd_missing_check', Date.now().toString());
+
+  const settings  = getSettings();
+  const cats      = getCategories();
+  const workHours = settings.workHours || {};
+  const hasOpenDay = Object.values(workHours).some(d => d && d.open);
+  const totalSvcs  = cats.reduce((n, c) => n + (c.services || []).length, 0);
+  const svcsWithPrice = cats.flatMap(c => c.services || []).filter(s => (s.priceMin || s.priceMax || 0) > 0).length;
+  const waPhone   = localStorage.getItem('wa_phone');
+  const waVerified = localStorage.getItem('wa_verified');
+
+  // 1. No working hours → AI defaults but salon should set them explicitly
+  if (!hasOpenDay) {
+    _pushNotif('🕐', 'Öffnungszeiten fehlen', 'Der KI-Assistent benötigt deine Öffnungszeiten für korrekte Terminbuchungen.', 'settings');
+  }
+
+  // 2. No services at all
+  if (totalSvcs === 0) {
+    _pushNotif('💅', 'Keine Dienstleistungen angelegt', 'Füge Dienstleistungen hinzu, damit der KI-Assistent Kunden beraten kann.', 'preisliste');
+  } else if (svcsWithPrice < totalSvcs) {
+    // Some services have no price
+    const missing = totalSvcs - svcsWithPrice;
+    _pushNotif('💰', `${missing} Dienstleistung${missing>1?'en':''} ohne Preis`, 'Der KI-Assistent kann keine Preise nennen, wenn sie nicht eingetragen sind.', 'preisliste');
+  }
+
+  // 3. WhatsApp not connected → AI can't be used
+  if (!waPhone || !waVerified) {
+    _pushNotif('📱', 'WhatsApp nicht verbunden', 'Verbinde deine WhatsApp-Nummer, damit der KI-Assistent aktiv ist.', 'whatsapp');
+  }
+
+  // 4. No address → AI can't tell customers where the salon is
+  if (!settings.address && !localStorage.getItem('wa_address')) {
+    _pushNotif('📍', 'Salonadresse fehlt', 'Trage deine Adresse ein, damit Kunden den Weg finden können.', 'settings');
+  }
+
+  // 5. No out-of-hours message
+  if (!settings.outOfHoursMsg && hasOpenDay) {
+    _pushNotif('🌙', 'Außerhalb-Nachricht fehlt', 'Richte eine automatische Antwort für Nachrichten außerhalb der Öffnungszeiten ein.', 'ai');
+  }
+
+  // 6. Google review link missing (only if reviews are enabled)
+  const reviewH = typeof settings.reviewH === 'number' ? settings.reviewH : 24;
+  if (reviewH > 0 && !settings.googleReviewLink) {
+    _pushNotif('⭐', 'Google Review Link fehlt', 'Füge deinen Google Review Link hinzu, damit Kunden nach dem Besuch direkt bewerten können.', 'ai');
+  }
+
+  // 7. No escalation phone → risky if keywords are set
+  if ((settings.escalationKws || []).length > 0 && !settings.escalationPhone) {
+    _pushNotif('📞', 'Eskalierungsnummer fehlt', 'Du hast Eskalierungs-Stichwörter konfiguriert aber keine Weiterleitungsnummer angegeben.', 'ai');
   }
 }
 
@@ -4878,6 +5268,8 @@ function renderAiSettingsFields() {
   set('autoReminder2h', s.reminder2h ?? 2);
   set('autoLaserFollowDays', s.laserFollowDays ?? 21);
   set('autoReviewH', s.reviewH ?? 24);
+  set('googleReviewLink', s.googleReviewLink || '');
+  set('autoRebookDays', s.rebookDays ?? 0);
   if (s.tone) {
     document.querySelectorAll('.tone-opt').forEach(el => el.classList.toggle('active', el.dataset.t === s.tone));
   }
@@ -4954,13 +5346,17 @@ async function saveAiSettings() {
     const reminder2h = parseInt(document.getElementById('autoReminder2h')?.value) || 2;
     const laserFollowDays = parseInt(document.getElementById('autoLaserFollowDays')?.value) || 21;
     const reviewH = parseInt(document.getElementById('autoReviewH')?.value) || 24;
-    const settings = { tone, name, greetDe, greetAr, greetTr, greetEn, outOfHours, escalationPhone, escalationKws, reminder1h, reminder2h, laserFollowDays, reviewH };
+    const googleReviewLink = document.getElementById('googleReviewLink')?.value.trim() || '';
+    const rebookDays = parseInt(document.getElementById('autoRebookDays')?.value) || 0;
+    const settings = { tone, name, greetDe, greetAr, greetTr, greetEn, outOfHours, escalationPhone, escalationKws, reminder1h, reminder2h, laserFollowDays, reviewH, googleReviewLink, rebookDays };
     localStorage.setItem('gd_ai_settings', JSON.stringify(settings));
     // Sync timing + out-of-hours settings to cloud
     const s = getSettings();
     s.reminder1h = reminder1h; s.reminder2h = reminder2h;
     s.laserFollowDays = laserFollowDays; s.reviewH = reviewH;
     s.outOfHoursMsg = outOfHours;
+    s.googleReviewLink = googleReviewLink;
+    s.rebookDays = rebookDays;
     _saveSettingsObj(s); _syncToCloud({ settings: s });
   }
 
@@ -5425,7 +5821,9 @@ function openApptView(id) {
   const cancBtn = document.getElementById('apptCancelBtn');
   if (confBtn) confBtn.style.display = appt.status === 'pending' ? '' : 'none';
   if (doneBtn) doneBtn.style.display = (appt.status === 'confirmed' || appt.status === 'pending') ? '' : 'none';
-  if (cancBtn) cancBtn.style.display = (appt.status !== 'cancelled' && appt.status !== 'done') ? '' : 'none';
+  const noShowBtn = document.getElementById('apptNoShowBtn');
+  if (noShowBtn) noShowBtn.style.display = (appt.status === 'confirmed' || appt.status === 'pending') ? '' : 'none';
+  if (cancBtn) cancBtn.style.display = (appt.status !== 'cancelled' && appt.status !== 'done' && appt.status !== 'no_show') ? '' : 'none';
   loadSlotsForAppt();
   openModal('apptModal');
 }
@@ -5603,13 +6001,22 @@ function quickStatusAppt(newStatus) {
 
   appts[idx].status = newStatus;
   if (newStatus === 'done') appts[idx].doneAt = new Date().toISOString();
+  if (newStatus === 'no_show') appts[idx].noShowAt = new Date().toISOString();
   saveAppointments(appts);
   _syncClientStats(appts[idx].clientName);
+  // Sync to backend if available
+  const _apptId = appts[idx].id;
+  const _salonId = _gdSalonId();
+  if (_salonId && _apptId) {
+    authFetch(BACKEND + '/salons/' + _salonId + '/appointments/' + _apptId + '/status', {
+      method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ status: newStatus })
+    }).catch(() => {});
+  }
   closeModal('apptModal');
   renderCalendar();
   renderOverviewAppointments();
-  const toastMsg = newStatus === 'done' ? 'Behandlung als erledigt markiert ✓' : 'Termin bestätigt ✓';
-  showToast(toastMsg, 'success');
+  const toastMsg = { done: 'Behandlung als erledigt markiert ✓', no_show: 'No-Show markiert', confirmed: 'Termin bestätigt ✓' }[newStatus] || 'Status aktualisiert';
+  showToast(toastMsg, newStatus === 'no_show' ? 'warning' : 'success');
 }
 
 function showCancelDialog(appt, onConfirm) {
@@ -6027,6 +6434,32 @@ function renderReports() {
     const total = allC.length || 1;
     const langs = [['🇩🇪 Deutsch','de','var(--primary)'],['🇸🇦 Arabisch','ar','var(--accent)'],['🇹🇷 Türkisch','tr','var(--success)'],['🇬🇧 Englisch','en','var(--info)']];
     langEl.innerHTML = langs.map(([n,k,c])=>{const p=Math.round((lc[k]/total)*100);return p?`<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><div style="font-size:14px">${n.split(' ')[0]}</div><div style="flex:1"><div style="font-size:12px;color:var(--text);margin-bottom:3px">${n.split(' ').slice(1).join(' ')}</div><div style="height:4px;background:var(--surface-3);border-radius:99px;overflow:hidden"><div style="height:100%;background:${c};width:${p}%;border-radius:99px"></div></div></div><div style="font-size:12px;color:var(--text-muted)">${p}%</div></div>`:''}).join('') || `<div style="font-size:12px;color:var(--text-muted)">Noch keine Kunden.</div>`;
+  }
+
+  // At-risk clients (60+ days since last visit)
+  const atRiskEl = document.getElementById('reportAtRisk');
+  if (atRiskEl) {
+    const allC = getClients();
+    const cutoff = new Date(Date.now() - 60 * 86400000).toISOString().split('T')[0];
+    const atRisk = allC.filter(c => c.lastVisit && c.lastVisit !== '—' && c.lastVisit < cutoff)
+      .sort((a,b) => (a.lastVisit||'').localeCompare(b.lastVisit||''));
+    if (!atRisk.length) {
+      atRiskEl.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:20px 0">Alle Kunden waren in den letzten 60 Tagen aktiv 🎉</div>`;
+    } else {
+      atRiskEl.innerHTML = atRisk.slice(0, 10).map(c => {
+        const days = Math.floor((new Date() - new Date(c.lastVisit)) / 86400000);
+        return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-light)">
+          <div style="width:34px;height:34px;border-radius:50%;background:rgba(239,68,68,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:700;color:#EF4444">${escHtml(c.name||'?').charAt(0)}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:600;color:var(--text)">${escHtml(c.name||'')}</div>
+            <div style="font-size:11.5px;color:var(--text-muted)">Letzter Besuch: ${c.lastVisit} · ${c.spent||0}€ gesamt</div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:#EF4444;white-space:nowrap;flex-shrink:0">${days}d inaktiv</div>
+          <button onclick="navigateTo('broadcast')" class="btn btn-ghost btn-sm" style="font-size:11px;flex-shrink:0">Nachricht</button>
+        </div>`;
+      }).join('');
+      if (atRisk.length > 10) atRiskEl.innerHTML += `<div style="font-size:11.5px;color:var(--text-muted);padding:10px 0 0;text-align:center">+ ${atRisk.length-10} weitere inaktive Kunden</div>`;
+    }
   }
 }
 
@@ -6762,18 +7195,26 @@ function renderWaStatus() {
   if (active && phone) {
     if (badge) { badge.textContent = 'Verbunden ✓'; badge.style.background = 'rgba(37,211,102,0.15)'; badge.style.color = '#25D366'; }
     sec.innerHTML = `
-      <div style="background:rgba(37,211,102,0.07);border:1px solid rgba(37,211,102,0.25);border-radius:12px;padding:20px;text-align:center;margin-bottom:16px">
+      <div style="background:rgba(37,211,102,0.07);border:1px solid rgba(37,211,102,0.25);border-radius:12px;padding:20px;text-align:center">
         <div style="font-size:28px;margin-bottom:6px">✅</div>
         <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px">WhatsApp aktiv</div>
         <div style="font-size:13px;color:#25D366;font-weight:600;margin-bottom:6px">${escHtml(phone)}</div>
         <div style="font-size:11.5px;color:var(--text-muted)">KI-Assistent antwortet automatisch auf alle Kundenanfragen.</div>
-      </div>
-      <button onclick="_waShowSetupForm()" class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;font-size:12px">
-        Nummer ändern / neu verbinden
-      </button>`;
+      </div>`;
   } else {
     if (badge) { badge.textContent = 'Nicht verbunden'; badge.style.background = 'rgba(245,158,11,0.15)'; badge.style.color = '#F59E0B'; }
-    _waShowSetupForm();
+    sec.innerHTML = `
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center">
+        <div style="font-size:32px;margin-bottom:10px">📱</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">WhatsApp wird eingerichtet</div>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.6;margin-bottom:16px">
+          Unser Team richtet Ihren WhatsApp-KI-Assistenten für Sie ein.<br>
+          Sobald alles aktiv ist, erscheint hier Ihr Verbindungsstatus.
+        </div>
+        <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:8px;padding:12px;font-size:12px;color:var(--text-muted)">
+          Bei Fragen wenden Sie sich an Ihr Abira-Team.
+        </div>
+      </div>`;
   }
 }
 
@@ -7455,6 +7896,141 @@ function openSupportTicket() {
   openModal('supportTicketModal');
 }
 
+// ══════════════════════════════════════════════════════
+// BROADCAST
+// ══════════════════════════════════════════════════════
+let _bcClients = [];
+
+async function loadBroadcastStats() {
+  const salonId = _gdSalonId();
+  if (!salonId) return;
+  try {
+    const res = await authFetch(BACKEND + '/salons/' + salonId + '/data');
+    const d = await res.json();
+    _bcClients = d.clients || [];
+    document.getElementById('bcStatAll').textContent = _bcClients.length;
+    const cutoff = new Date(Date.now() - 60 * 86400000).toISOString().split('T')[0];
+    const active = _bcClients.filter(c => c.lastVisit && c.lastVisit >= cutoff).length;
+    const atRisk = _bcClients.filter(c => !c.lastVisit || c.lastVisit < cutoff).length;
+    document.getElementById('bcStatActive').textContent = active;
+    document.getElementById('bcStatAtRisk').textContent = atRisk;
+    updateBroadcastCount();
+  } catch(e) { console.error('[broadcast] load failed', e); }
+}
+
+function updateBroadcastCount() {
+  const segment = document.getElementById('broadcastSegment')?.value || 'all';
+  const cutoff = new Date(Date.now() - 60 * 86400000).toISOString().split('T')[0];
+  let count;
+  if (segment === 'active')  count = _bcClients.filter(c => c.lastVisit && c.lastVisit >= cutoff).length;
+  else if (segment === 'at_risk') count = _bcClients.filter(c => !c.lastVisit || c.lastVisit < cutoff).length;
+  else count = _bcClients.length;
+  const el = document.getElementById('broadcastCountText');
+  if (el) el.textContent = `${count} Empfänger ausgewählt`;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const ta = document.getElementById('broadcastMessage');
+  if (ta) ta.addEventListener('input', function() {
+    const el = document.getElementById('broadcastCharCount');
+    if (el) el.textContent = ta.value.length + ' Zeichen';
+  });
+});
+
+async function sendBroadcast() {
+  const message = document.getElementById('broadcastMessage')?.value.trim();
+  const segment = document.getElementById('broadcastSegment')?.value || 'all';
+  const salonId = _gdSalonId();
+  if (!message) { showToast('Bitte eine Nachricht eingeben.', 'error'); return; }
+  if (!salonId) { showToast('Kein Salon gefunden.', 'error'); return; }
+
+  const cutoff = new Date(Date.now() - 60 * 86400000).toISOString().split('T')[0];
+  let count;
+  if (segment === 'active')  count = _bcClients.filter(c => c.lastVisit && c.lastVisit >= cutoff).length;
+  else if (segment === 'at_risk') count = _bcClients.filter(c => !c.lastVisit || c.lastVisit < cutoff).length;
+  else count = _bcClients.length;
+
+  if (!count) { showToast('Keine Empfänger in dieser Gruppe.', 'error'); return; }
+  if (!confirm(`Nachricht an ${count} Kunden senden?\n\n"${message.substring(0, 80)}${message.length > 80 ? '…' : ''}"`)) return;
+
+  const btn = document.getElementById('broadcastSendBtn');
+  if (btn) { btn.disabled = true; btn.textContent = `Sende an ${count} Kunden…`; }
+
+  try {
+    const res = await authFetch(BACKEND + '/salons/' + salonId + '/broadcast', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, segment })
+    });
+    const d = await res.json();
+    if (d.ok) {
+      showToast(`✓ ${d.sent} gesendet${d.failed ? `, ${d.failed} fehlgeschlagen` : ''}`, 'success');
+      // Save to history
+      const history = JSON.parse(localStorage.getItem('bc_history') || '[]');
+      history.unshift({ date: new Date().toLocaleString('de-DE'), message: message.substring(0,80), sent: d.sent, segment });
+      if (history.length > 10) history.pop();
+      localStorage.setItem('bc_history', JSON.stringify(history));
+      renderBroadcastHistory();
+      document.getElementById('broadcastMessage').value = '';
+    } else {
+      showToast('Fehler: ' + (d.error || 'Unbekannt'), 'error');
+    }
+  } catch(e) {
+    showToast('Verbindungsfehler', 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Jetzt senden'; }
+  }
+}
+
+function renderBroadcastHistory() {
+  const el = document.getElementById('broadcastHistory');
+  if (!el) return;
+  const history = JSON.parse(localStorage.getItem('bc_history') || '[]');
+  if (!history.length) {
+    el.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:16px 0">Noch keine Broadcasts gesendet.</div>';
+    return;
+  }
+  el.innerHTML = history.map(h => `
+    <div style="padding:10px 0;border-bottom:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div>
+        <div style="font-size:12.5px;font-weight:500;color:var(--text)">${escHtml(h.message)}${h.message.length >= 80 ? '…' : ''}</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:3px">${h.date} · ${h.segment === 'all' ? 'Alle' : h.segment === 'active' ? 'Aktive' : 'Inaktive'}</div>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:var(--success);white-space:nowrap">${h.sent} ✓</div>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════════════════════
+// NO-SHOW / APPOINTMENT STATUS UPDATE
+// ══════════════════════════════════════════════════════
+async function markApptStatus(apptId, status) {
+  const salonId = _gdSalonId();
+  if (!salonId) return;
+  const labels = { done: 'erledigt', no_show: 'No-Show', cancelled: 'storniert', confirmed: 'bestätigt' };
+  if (!confirm(`Termin als "${labels[status] || status}" markieren?`)) return;
+  try {
+    const res = await authFetch(BACKEND + '/salons/' + salonId + '/appointments/' + apptId + '/status', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status })
+    });
+    const d = await res.json();
+    if (d.ok) {
+      showToast(`Termin als "${labels[status]}" markiert ✓`, 'success');
+      // Update local data
+      const appts = getAppointments();
+      const a = appts.find(x => x.id === apptId);
+      if (a) { a.status = status; _saveAppointmentsObj(appts); }
+      renderAppointments();
+    } else {
+      showToast('Fehler: ' + (d.error || ''), 'error');
+    }
+  } catch(e) {
+    showToast('Verbindungsfehler', 'error');
+  }
+}
+
 async function sendSupportTicket() {
   const msg = document.getElementById('supportTicketMsg').value.trim();
   if (!msg) return;
@@ -7606,6 +8182,216 @@ async function sendSupportTicket() {
 
   </div>
 </div>
+
+<!-- ===== PAGE: ANFRAGEN ===== -->
+<script>
+// injected inline — page-anfragen is built dynamically
+(function(){
+  const BACKEND = 'https://glowdesk-backend-production.up.railway.app';
+  let _anfragenData = [];
+  let _activeChatSession = null;
+  let _chatPollInterval = null;
+  let _chatLastTs = 0;
+
+  // Build the page once and inject it
+  const pageDiv = document.createElement('div');
+  pageDiv.className = 'page';
+  pageDiv.id = 'page-anfragen';
+  pageDiv.innerHTML = `
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Anfragen</h1>
+        <p>Kontaktanfragen von der Website &amp; Live-Chat</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="loadAnfragen()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+        Aktualisieren
+      </button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+      <div class="card" style="padding:20px">
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Neue Anfragen</div>
+        <div id="anfrCount" style="font-size:28px;font-weight:800;color:var(--primary)">—</div>
+      </div>
+      <div class="card" style="padding:20px">
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Live Chats aktiv</div>
+        <div id="anfrChats" style="font-size:28px;font-weight:800;color:#EC4899">—</div>
+      </div>
+    </div>
+    <!-- Tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button id="tabAnfragenBtn" class="btn btn-primary btn-sm" onclick="showAnfragenTab('list')">📋 Anfragen</button>
+      <button id="tabChatBtn" class="btn btn-ghost btn-sm" onclick="showAnfragenTab('chat')">💬 Live Chats</button>
+    </div>
+    <!-- LIST TAB -->
+    <div id="anfrListTab">
+      <div class="card">
+        <div id="anfrList" style="display:flex;flex-direction:column;gap:0">
+          <div style="padding:40px;text-align:center;color:var(--text-muted);font-size:14px">Lade Anfragen…</div>
+        </div>
+      </div>
+    </div>
+    <!-- CHAT TAB -->
+    <div id="anfrChatTab" style="display:none">
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:16px;height:520px">
+        <div class="card" style="overflow-y:auto;padding:0">
+          <div id="chatSessionList" style="display:flex;flex-direction:column">
+            <div style="padding:16px;font-size:13px;color:var(--text-muted)">Keine aktiven Chats</div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;padding:0;overflow:hidden">
+          <div id="chatPanelHeader" style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px">
+            <div id="chatPanelName" style="font-size:14px;font-weight:700;color:var(--text)">Chat wählen</div>
+          </div>
+          <div id="chatPanelMsgs" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px">
+            <div style="color:var(--text-muted);font-size:13px;text-align:center;margin-top:40px">Wählen Sie einen Chat aus der Liste</div>
+          </div>
+          <div id="chatPanelInput" style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;display:none">
+            <input id="adminChatInput" class="form-input" placeholder="Antwort schreiben…" style="flex:1;font-size:13px" onkeydown="if(event.key==='Enter')sendAdminReply()">
+            <button class="btn btn-primary btn-sm" onclick="sendAdminReply()">Senden</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  // Insert before the onboarding div
+  const mainContent = document.querySelector('.main-content');
+  if (mainContent) mainContent.appendChild(pageDiv);
+
+  window.showAnfragenTab = function(tab) {
+    document.getElementById('anfrListTab').style.display = tab==='list' ? 'block' : 'none';
+    document.getElementById('anfrChatTab').style.display = tab==='chat' ? 'block' : 'none';
+    document.getElementById('tabAnfragenBtn').className = tab==='list' ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm';
+    document.getElementById('tabChatBtn').className = tab==='chat' ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm';
+    if (tab==='chat') loadChatSessions();
+  };
+
+  window.loadAnfragen = async function() {
+    const token = localStorage.getItem('gd_session_token');
+    if (!token) return;
+    try {
+      const res = await fetch(BACKEND+'/leads', { headers: { Authorization: 'Bearer '+token } });
+      if (!res.ok) return;
+      _anfragenData = await res.json();
+      const newCount = _anfragenData.filter(l=>l.status==='new'||l.status==='chat_active').length;
+      const chatCount = _anfragenData.filter(l=>l.source==='live_chat').length;
+      document.getElementById('anfrCount').textContent = newCount;
+      document.getElementById('anfrChats').textContent = chatCount;
+      if (newCount > 0) {
+        const badge = document.getElementById('anfragenBadge');
+        if (badge) { badge.hidden = false; badge.textContent = newCount; }
+      }
+      renderAnfrList();
+    } catch(e) {}
+  };
+
+  function renderAnfrList() {
+    const el = document.getElementById('anfrList');
+    if (!el) return;
+    if (!_anfragenData.length) { el.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:14px">Noch keine Anfragen</div>'; return; }
+    el.innerHTML = _anfragenData.map(l => {
+      const statusColor = l.status==='new'?'#EC4899':l.status==='approved'?'#10B981':l.status==='chat_active'?'#8B5CF6':'#9090B8';
+      const statusLabel = l.status==='new'?'Neu':l.status==='approved'?'Freigegeben':l.status==='chat_active'?'Chat aktiv':l.status;
+      const date = l.created_at ? new Date(l.created_at).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
+      return `<div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;transition:background .15s" onmouseenter="this.style.background='var(--surface-2)'" onmouseleave="this.style.background=''">
+        <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(236,72,153,.15));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${l.source==='live_chat'?'💬':'📩'}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600;color:var(--text)">${l.name||'—'}</div>
+          <div style="font-size:12px;color:var(--text-muted)">${l.salon_name||''} ${l.phone?'· '+l.phone:''}</div>
+          ${l.message?`<div style="font-size:12px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:400px">"${l.message}"</div>`:''}
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+          <span style="font-size:11px;font-weight:600;color:${statusColor};background:${statusColor}22;padding:3px 8px;border-radius:99px">${statusLabel}</span>
+          <span style="font-size:11px;color:var(--text-muted)">${date}</span>
+        </div>
+        ${l.status!=='approved'?`<button class="btn btn-ghost btn-sm" onclick="approveAnfrage('${l.id}','${l.name||''}','${l.phone||''}')" style="font-size:12px;white-space:nowrap">✅ Account erstellen</button>`:''}
+      </div>`;
+    }).join('');
+  }
+
+  window.approveAnfrage = async function(leadId, name, phone) {
+    if (!confirm(`Account für "${name}" erstellen?`)) return;
+    const token = localStorage.getItem('gd_session_token');
+    try {
+      const res = await fetch(BACKEND+'/leads/'+leadId+'/approve', {
+        method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+        body: JSON.stringify({ password: Math.random().toString(36).slice(-8) })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        showToast('Account erstellt! Zugangsdaten per WhatsApp an '+phone+' gesendet.','success');
+        loadAnfragen();
+      } else { showToast(data.error||'Fehler','error'); }
+    } catch(e) { showToast('Netzwerkfehler','error'); }
+  };
+
+  window.loadChatSessions = async function() {
+    const token = localStorage.getItem('gd_session_token');
+    try {
+      const res = await fetch(BACKEND+'/leads/chats', { headers: { Authorization: 'Bearer '+token } });
+      const sessions = await res.json();
+      const el = document.getElementById('chatSessionList');
+      if (!sessions.length) { el.innerHTML = '<div style="padding:16px;font-size:13px;color:var(--text-muted)">Keine aktiven Chats</div>'; return; }
+      el.innerHTML = sessions.map(s => `
+        <div onclick="openAdminChat('${s.sessionId}','${(s.name||'Besucher').replace(/'/g,"\\'")}',this)" style="padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s" onmouseenter="this.style.background='var(--surface-2)'" onmouseleave="this.style.background=''">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
+            <span style="font-size:13px;font-weight:600;color:var(--text)">${s.name||'Besucher'}</span>
+            ${s.unread>0?`<span style="background:#EC4899;color:#fff;font-size:10px;padding:2px 7px;border-radius:99px">${s.unread}</span>`:''}
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.lastMessage||''}</div>
+        </div>`).join('');
+    } catch(e) {}
+  };
+
+  window.openAdminChat = async function(sessionId, name, el) {
+    _activeChatSession = sessionId;
+    _chatLastTs = 0;
+    document.getElementById('chatPanelName').textContent = name;
+    document.getElementById('chatPanelInput').style.display = 'flex';
+    clearInterval(_chatPollInterval);
+    await renderAdminChatMsgs(sessionId);
+    _chatPollInterval = setInterval(() => renderAdminChatMsgs(_activeChatSession), 5000);
+  };
+
+  async function renderAdminChatMsgs(sessionId) {
+    const token = localStorage.getItem('gd_session_token');
+    try {
+      const res = await fetch(BACKEND+'/leads/chats/'+sessionId, { headers: { Authorization: 'Bearer '+token } });
+      const data = await res.json();
+      const el = document.getElementById('chatPanelMsgs');
+      if (!el || !data.messages) return;
+      el.innerHTML = data.messages.map(m => {
+        const isAdmin = m.role==='admin';
+        return `<div style="max-width:80%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.5;${isAdmin?'align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-bottom-right-radius:4px':'align-self:flex-start;background:var(--surface-2);color:var(--text);border-bottom-left-radius:4px'}">${m.text}</div>`;
+      }).join('');
+      el.scrollTop = el.scrollHeight;
+    } catch(e) {}
+  }
+
+  window.sendAdminReply = async function() {
+    if (!_activeChatSession) return;
+    const input = document.getElementById('adminChatInput');
+    const msg = (input.value||'').trim();
+    if (!msg) return;
+    input.value = '';
+    const token = localStorage.getItem('gd_session_token');
+    try {
+      await fetch(BACKEND+'/leads/chats/'+_activeChatSession+'/reply', {
+        method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+        body: JSON.stringify({ message: msg })
+      });
+      await renderAdminChatMsgs(_activeChatSession);
+    } catch(e) { showToast('Fehler beim Senden','error'); }
+  };
+
+  // Hook into navigateTo
+  const _origNavigateTo = window.navigateTo;
+  window.navigateTo = function(page) {
+    _origNavigateTo(page);
+    if (page==='anfragen') loadAnfragen();
+  };
+})();
+</script>
 
 <script>
 // ── Onboarding Wizard ─────────────────────────────────────
