@@ -162,6 +162,7 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
 .toast-wrap{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
 .toast{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:500;background:var(--surface-2);border:1px solid var(--border-light);box-shadow:0 8px 24px rgba(0,0,0,.3);animation:slideIn .25s ease;min-width:260px}
 @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 .toast.success{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.08)}.toast.success .toast-dot{background:var(--success)}
 .toast.error{border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.08)}.toast.error .toast-dot{background:var(--danger)}
 .toast-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
@@ -1336,79 +1337,201 @@ function copyCredentials() {
   });
 }
 
-function renderAccounts() {
+let _accStatsMap = {}; // shared for detail panel access
+let _accsList    = []; // shared accounts list
+
+async function renderAccounts() {
   const accs = getAccounts();
+  _accsList = accs;
   const el = document.getElementById('accountsList');
   const cnt = document.getElementById('accCount');
   if (cnt) cnt.textContent = `· ${accs.length} Accounts`;
   if (!el) return;
   if (!accs.length) {
-    el.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-muted);font-size:13px">Noch keine Live-Accounts erstellt.<br><span style="font-size:12px">Klicken Sie auf "Account erstellen" in der Klienten-Tabelle.</span></div>`;
+    el.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-muted);font-size:13px">Noch keine Live-Accounts erstellt.</div>`;
     return;
   }
-  const planLabels = {demo:'Demo 🎯',starter:'Starter',pro:'Pro',enterprise:'Enterprise'};
-  const planColors = {demo:'var(--primary)',starter:'var(--info)',pro:'var(--primary)',enterprise:'var(--warning)'};
-  el.innerHTML = `<table style="width:100%"><thead><tr>
-    <th>Name</th><th>Salon</th><th>E-Mail</th><th>Typ</th><th>Plan</th><th>Erstellt</th><th title="Unsere Anthropic-Kosten für diesen Salon">🤖 KI-Kosten</th><th>Aktion</th>
-  </tr></thead><tbody>${accs.map((a,i)=>{
+
+  // Fetch enriched stats (single request)
+  _accStatsMap = {};
+  try {
+    const r = await adminFetch(`${BACKEND}/salons/admin-stats`);
+    if (r.ok) { const st = await r.json(); st.forEach(s => { _accStatsMap[s.id] = s; }); }
+  } catch(e) {}
+
+  const planLabels = {demo:'Demo',trial:'Trial',free:'Free',starter:'Starter',pro:'Pro',enterprise:'Enterprise'};
+  const planColors = {demo:'#8b5cf6',trial:'#f59e0b',free:'#6b7280',starter:'#06b6d4',pro:'#8b5cf6',enterprise:'#f59e0b'};
+
+  const rows = accs.map((a, i) => {
+    const sid    = a.supabaseId || '';
+    const st     = _accStatsMap[sid] || {};
     const isDemo = a.accountType==='demo'||a.plan==='demo';
-    const typeLabel = isDemo ? '🎯 Demo' : '✅ Live';
-    const typeColor = isDemo ? 'var(--primary)' : 'var(--success)';
-    let trialInfo = '';
-    if (isDemo && a.createdAt) {
-      const daysLeft = 14 - Math.floor((Date.now()-new Date(a.createdAt).getTime())/(1000*86400));
-      trialInfo = `<br><span style="font-size:10px;color:${daysLeft>0?'var(--warning)':'var(--danger)'}">${daysLeft>0?daysLeft+' Tage übrig':'Abgelaufen'}</span>`;
-    }
-    const costCellId = `ki-cost-${a.supabaseId||a.id}`;
-    return `<tr>
-      <td><div style="display:flex;align-items:center;gap:8px"><div class="client-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]};width:28px;height:28px;font-size:11px">${a.name[0]}</div><strong>${escH(a.name)}</strong></div></td>
-      <td style="color:var(--text-muted)">${escH(a.salon)}</td>
-      <td style="color:var(--info);font-size:12.5px">${escH(a.email)}</td>
-      <td><span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:${typeColor}22;color:${typeColor}">${typeLabel}</span>${trialInfo}</td>
-      <td><span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:${planColors[a.plan]||'var(--primary)'}22;color:${planColors[a.plan]||'var(--primary)'}">${planLabels[a.plan]||a.plan}</span></td>
-      <td style="font-size:12px;color:var(--text-muted)">${new Date(a.createdAt).toLocaleDateString('de-DE')}</td>
-      <td id="${costCellId}" style="font-size:12px;color:var(--text-muted)">…</td>
-      <td style="display:flex;gap:6px;flex-wrap:wrap">
-        ${isDemo?`<button class="btn btn-success btn-sm" onclick="upgradeToLive('${a.id}')" title="Zu Live upgraden">→ Live</button>`:''}
-        ${a.supabaseId ? `<button class="btn btn-sm" style="background:#25D36622;color:#25D366;border:1px solid #25D36644" onclick="openWaConfig('${a.supabaseId}','${escH(a.salon||a.name)}')">📱 WA</button>` : ''}
-        <button class="btn btn-danger btn-sm" onclick="deleteAccount('${a.id}')">Löschen</button>
+    const planPrices = { free:0, trial:0, starter:29, pro:49, enterprise:99 };
+    const sub    = planPrices[a.plan] || 0;
+    const aiCost = st.ai_cost ?? null;
+    const profit = aiCost != null ? sub - aiCost : null;
+    const profitColor = profit == null ? '' : profit >= 0 ? '#10b981' : '#ef4444';
+
+    return `<tr id="acc-row-${sid||a.id}" style="cursor:pointer;transition:background .15s"
+        onclick="toggleSalonDetail('${sid}','${a.id}',this)"
+        onmouseenter="this.style.background='rgba(139,92,246,.07)'"
+        onmouseleave="if(!this.classList.contains('expanded'))this.style.background=''">
+      <td onclick="event.stopPropagation()">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="client-avatar" style="background:${AVATAR_GRADS[i%AVATAR_GRADS.length]};width:34px;height:34px;font-size:13px;flex-shrink:0">${(a.name||'?')[0]}</div>
+          <div>
+            <div style="font-weight:700;font-size:13.5px;color:var(--text)">${escH(a.name)}</div>
+            <div style="font-size:11px;color:var(--text-muted)">${escH(a.email)}</div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div style="font-weight:600;font-size:13px">${escH(a.salon||a.name)}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${escH(a.phone||st.wa_phone||'')}</div>
+      </td>
+      <td>
+        <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:${(planColors[a.plan]||'#8b5cf6')}22;color:${planColors[a.plan]||'#8b5cf6'}">${planLabels[a.plan]||a.plan}</span>
+        ${isDemo?`<span style="margin-top:4px;display:block;font-size:10px;color:#f59e0b">🎯 Demo</span>`:`<span style="margin-top:4px;display:block;font-size:10px;color:#10b981">✅ Live</span>`}
+      </td>
+      <td style="text-align:center;font-size:20px;font-weight:800;color:var(--text)">${st.client_count??'—'}<div style="font-size:10px;font-weight:400;color:var(--text-muted)">Kunden</div></td>
+      <td style="text-align:center;font-size:20px;font-weight:800;color:var(--text)">${st.msg_count??'—'}<div style="font-size:10px;font-weight:400;color:var(--text-muted)">Nachr.</div></td>
+      <td style="text-align:center;font-size:20px;font-weight:800;color:var(--text)">${st.appointment_count??'—'}<div style="font-size:10px;font-weight:400;color:var(--text-muted)">Termine</div></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:5px;font-size:12px">
+          ${st.wa_verified?'<span style="color:#10b981">🟢 Aktiv</span>':'<span style="color:#ef4444">🔴 Offline</span>'}
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${st.last_activity?_ago(st.last_activity):'—'}</div>
+      </td>
+      <td style="font-size:12px">
+        ${aiCost==null?'<span style="color:var(--text-muted)">…</span>'
+          :`<div style="font-weight:700;color:${profitColor||'var(--text-muted)'}">$${aiCost.toFixed(3)}</div>
+            <div style="font-size:10px;color:var(--text-muted)">${st.ai_msgs||0} AI-Msgs</div>
+            ${sub>0&&profit!=null?`<div style="font-size:10px;color:${profitColor}">${profit>=0?'+'+profit.toFixed(0)+'€ Gewinn':profit.toFixed(0)+'€ Verlust'}</div>`:''}`}
+      </td>
+      <td style="font-size:11px;color:var(--text-muted)">${a.createdAt?new Date(a.createdAt).toLocaleDateString('de-DE'):'—'}</td>
+      <td onclick="event.stopPropagation()">
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          ${isDemo?`<button class="btn btn-success btn-sm" onclick="upgradeToLive('${a.id}')">→ Live</button>`:''}
+          ${sid?`<button class="btn btn-sm" style="background:#25D36622;color:#25D366;border:1px solid #25D36644" onclick="openWaConfig('${sid}','${escH(a.salon||a.name)}')">📱 WA</button>`:''}
+          <button class="btn btn-danger btn-sm" onclick="deleteAccount('${a.id}')">🗑</button>
+        </div>
       </td>
     </tr>`;
-  }).join('')}</tbody></table>`;
+  }).join('');
 
-  // Fetch AI costs for all accounts with supabaseId in parallel
-  const planPrices = { free: 0, trial: 0, starter: 29, pro: 49, enterprise: 99 };
-  accs.filter(a => a.supabaseId).forEach(async a => {
-    const cellId = `ki-cost-${a.supabaseId}`;
-    const cell = document.getElementById(cellId);
-    if (!cell) return;
-    try {
-      const r = await adminFetch(`${BACKEND}/salons/${a.supabaseId}/data`);
-      if (!r.ok) { cell.textContent = '—'; return; }
-      const data = await r.json();
-      const usage = data.settings?.aiUsage || {};
-      const totalCost = Object.values(usage).reduce((s, v) => s + (v.cost || 0), 0);
-      const totalMsgs = Object.values(usage).reduce((s, v) => s + (v.messages || 0), 0);
-      const sub = planPrices[a.plan] || 0;
-      const profit = sub - totalCost;
-      const color = totalCost === 0 ? 'var(--text-muted)' : profit > 0 ? '#10b981' : '#ef4444';
-      cell.innerHTML = totalCost === 0
-        ? '<span style="color:var(--text-muted)">$0.00</span>'
-        : `<div style="font-weight:600;color:${color}">$${totalCost.toFixed(2)}</div>
-           <div style="font-size:10px;color:var(--text-muted)">${totalMsgs} msgs</div>
-           ${sub > 0 ? `<div style="font-size:10px;color:${color}">${profit>=0?'+'+(profit).toFixed(0)+'€ Gewinn':''+(profit).toFixed(0)+'€ Verlust'}</div>` : ''}`;
-    } catch { cell.textContent = '—'; }
-  });
-  // Show total across all salons
+  el.innerHTML = `<div style="overflow-x:auto"><table style="width:100%;min-width:980px;border-collapse:collapse"><thead><tr>
+    <th>Name / E-Mail</th><th>Salon</th><th>Plan</th>
+    <th style="text-align:center">👥 Kunden</th>
+    <th style="text-align:center">💬 Nachr.</th>
+    <th style="text-align:center">📅 Termine</th>
+    <th>📱 WhatsApp</th>
+    <th>🤖 KI-Kosten</th>
+    <th>Erstellt</th><th>Aktionen</th>
+  </tr></thead><tbody>${rows}</tbody></table></div>`;
+
   const totalCell = document.getElementById('admin-ai-total');
   if (totalCell) {
-    Promise.all(accs.filter(a=>a.supabaseId).map(a =>
-      adminFetch(`${BACKEND}/salons/${a.supabaseId}/data`).then(r=>r.ok?r.json():null).catch(()=>null)
-    )).then(results => {
-      const total = results.reduce((s,d)=> s + Object.values(d?.settings?.aiUsage||{}).reduce((a,v)=>a+(v.cost||0),0), 0);
-      totalCell.textContent = `$${total.toFixed(2)}`;
-    });
+    const total = Object.values(_accStatsMap).reduce((s,d)=>s+(d.ai_cost||0), 0);
+    totalCell.textContent = `$${total.toFixed(2)}`;
   }
+}
+
+async function toggleSalonDetail(supabaseId, accId, row) {
+  const existing = document.getElementById(`detail-${accId}`);
+  if (existing) {
+    existing.remove();
+    row.classList.remove('expanded');
+    row.style.background = '';
+    return;
+  }
+  row.classList.add('expanded');
+  row.style.background = 'rgba(139,92,246,.1)';
+
+  const colCount = row.cells.length;
+  const detailRow = document.createElement('tr');
+  detailRow.id = `detail-${accId}`;
+  detailRow.innerHTML = `<td colspan="${colCount}" style="padding:0;border-top:none">
+    <div id="detail-inner-${accId}" style="background:rgba(139,92,246,.05);border:1px solid rgba(139,92,246,.2);border-top:none;padding:20px 24px;animation:fadeIn .2s ease">
+      <div style="text-align:center;color:var(--text-muted);font-size:13px;padding:12px 0">Lade Daten…</div>
+    </div>
+  </td>`;
+  row.after(detailRow);
+
+  // Fetch detail data
+  const st  = _accStatsMap[supabaseId] || {};
+  const acc = _accsList.find(a => a.supabaseId === supabaseId || a.id === accId) || {};
+  let aiUsage = {};
+  if (supabaseId) {
+    try {
+      const r = await adminFetch(`${BACKEND}/salons/${supabaseId}/data`);
+      if (r.ok) { const d = await r.json(); aiUsage = d.settings?.aiUsage || {}; }
+    } catch(e) {}
+  }
+
+  // Build monthly chart from aiUsage (keys like "2026-11")
+  const months = Object.keys(aiUsage).sort().slice(-6);
+  const maxCost = Math.max(...months.map(k => aiUsage[k]?.cost || 0), 0.001);
+  const monthNames = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  const chartHtml = months.length === 0
+    ? `<div style="color:var(--text-muted);font-size:12px;padding:16px 0">Noch keine KI-Nutzung erfasst</div>`
+    : `<div style="display:flex;align-items:flex-end;gap:8px;height:80px;margin-top:8px">
+        ${months.map(k => {
+          const cost = aiUsage[k]?.cost || 0;
+          const msgs = aiUsage[k]?.messages || 0;
+          const pct  = Math.round((cost / maxCost) * 100);
+          const [y,m] = k.split('-');
+          const label = monthNames[parseInt(m)-1] + ' ' + y.slice(2);
+          return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px" title="${msgs} msgs · $${cost.toFixed(3)}">
+            <div style="font-size:9px;color:var(--text-muted)">$${cost.toFixed(2)}</div>
+            <div style="width:100%;background:rgba(139,92,246,.8);border-radius:4px 4px 0 0;height:${Math.max(pct,4)}%;transition:height .3s"></div>
+            <div style="font-size:9px;color:var(--text-muted);text-align:center">${label}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+
+  const planPrices = { free:0, trial:0, starter:29, pro:49, enterprise:99 };
+  const sub    = planPrices[acc.plan] || 0;
+  const aiCost = st.ai_cost || 0;
+  const profit = sub - aiCost;
+
+  const inner = document.getElementById(`detail-inner-${accId}`);
+  if (!inner) return;
+  inner.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px">
+      ${[
+        ['👥','Kunden',st.client_count??'—','Unique WhatsApp-Nummern'],
+        ['💬','Nachrichten',st.msg_count??'—','Gesamt (KI + Kunde)'],
+        ['📅','Termine',st.appointment_count??'—','Gebuchte Termine'],
+        ['🤖','KI-Msgs',st.ai_msgs??'—','Verarbeitete AI-Anfragen'],
+        ['💸','KI-Kosten','$'+(aiCost.toFixed(3)),'Anthropic API Spend'],
+        ['💰',sub>0?'Gewinn/Verlust':'Abo-Preis',sub>0?(profit>=0?'+'+profit.toFixed(0)+'€':profit.toFixed(0)+'€'):'—',sub>0?(profit>=0?'Profitabel ✅':'Im Minus ⚠️'):`Kein Abo (${acc.plan})`],
+      ].map(([ic,label,val,sub])=>`
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px">
+          <div style="font-size:18px;margin-bottom:4px">${ic}</div>
+          <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px">${label}</div>
+          <div style="font-size:20px;font-weight:800;color:var(--text);margin:2px 0">${val}</div>
+          <div style="font-size:10px;color:var(--text-muted)">${sub}</div>
+        </div>`).join('')}
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px">
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px">📊 KI-Spend pro Monat</div>
+        ${chartHtml}
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px">
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:12px">ℹ️ Salon-Infos</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">E-Mail</span><span style="color:var(--text)">${escH(acc.email||'—')}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">WhatsApp</span><span style="color:var(--text)">${escH(acc.phone||st.wa_phone||'—')}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">WA-Status</span><span>${st.wa_verified?'<span style="color:#10b981">🟢 Verifiziert</span>':'<span style="color:#ef4444">🔴 Nicht verbunden</span>'}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Plan</span><span style="font-weight:700;color:var(--text)">${acc.plan||'—'}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Erstellt</span><span style="color:var(--text)">${acc.createdAt?new Date(acc.createdAt).toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'}):'—'}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Letzte Aktivität</span><span style="color:var(--text)">${st.last_activity?_ago(st.last_activity):'—'}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Supabase-ID</span><span style="font-size:10px;color:var(--text-muted);font-family:monospace">${supabaseId||'lokal'}</span></div>
+        </div>
+      </div>
+    </div>`;
 }
 
 function deleteAccount(id) {
@@ -1746,6 +1869,18 @@ function updateBadges() {
 
 // ===== UTILS =====
 function escH(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function _ago(ts) {
+  if (!ts) return '—';
+  const diff = Date.now() - new Date(ts).getTime();
+  const m = Math.floor(diff / 60000);
+  if (m < 1) return 'Gerade eben';
+  if (m < 60) return `vor ${m} Min.`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `vor ${h} Std.`;
+  const d = Math.floor(h / 24);
+  if (d < 30) return `vor ${d} Tagen`;
+  return new Date(ts).toLocaleDateString('de-DE');
+}
 function showToast(msg, type='success') {
   const w = document.getElementById('toastWrap');
   const t = document.createElement('div');

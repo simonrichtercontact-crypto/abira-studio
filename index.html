@@ -5673,8 +5673,10 @@ function getAvailableSlots(dateStr, serviceId, isNewClient) {
   const dayKey = DAYS_EN[(dow + 6) % 7];
   const wh = s.workHours?.[dayKey];
   const isClosed = !wh || !wh.open;
-  const openMin  = isClosed ? 8*60  : wh.from.split(':').map(Number).reduce((h,m,i)=>i===0?h*60+m:h+m,0);
-  const closeMin = isClosed ? 20*60 : wh.to.split(':').map(Number).reduce((h,m,i)=>i===0?h*60+m:h+m,0);
+  if (isClosed) return { slots: [], reason: 'Dieser Tag ist laut Öffnungszeiten geschlossen.' };
+  const _toMin = str => { const [h,m] = (str||'').split(':').map(Number); return (h||0)*60+(m||0); };
+  const openMin  = _toMin(wh.from);
+  const closeMin = _toMin(wh.to);
 
   // rooms that support this service
   const rooms = (s.rooms||[]).filter(r => r.services.includes(serviceId));
