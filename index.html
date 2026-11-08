@@ -4353,30 +4353,38 @@ function _dataUrlToBlob(dataUrl) {
 
 function openContractFile(id) {
   const c = (window._contracts || []).find(x => x.id === id);
-  if (!c?.url) return;
+  if (!c?.url) { showToast('Datei-URL nicht verfügbar', 'error'); return; }
   if (c.url.startsWith('data:')) {
     const blob = _dataUrlToBlob(c.url);
     const blobUrl = URL.createObjectURL(blob);
-    window.open(blobUrl, '_blank');
+    const win = window.open(blobUrl, '_blank');
+    if (!win) { showToast('Popup blockiert — bitte erlauben Sie Popups für diese Seite', 'error'); }
     setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
   } else {
-    window.open(c.url, '_blank');
+    const win = window.open(c.url, '_blank');
+    if (!win) { showToast('Popup blockiert — bitte erlauben Sie Popups für diese Seite', 'error'); }
   }
 }
 
-function downloadContractFile(id, name) {
+async function downloadContractFile(id, name) {
   const c = (window._contracts || []).find(x => x.id === id);
-  if (!c?.url) return;
-  const a = document.createElement('a');
-  if (c.url.startsWith('data:')) {
-    const blob = _dataUrlToBlob(c.url);
-    a.href = URL.createObjectURL(blob);
-    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-  } else {
-    a.href = c.url;
+  if (!c?.url) { showToast('Datei-URL nicht verfügbar', 'error'); return; }
+  try {
+    // Fetch the file as blob to force download (works for cross-origin signed URLs)
+    const resp = await fetch(c.url);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const blob = await resp.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = name || c.name || 'dokument';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+  } catch(e) {
+    showToast('Download fehlgeschlagen: ' + e.message, 'error');
   }
-  a.download = name || 'dokument';
-  a.click();
 }
 
 async function uploadContract(input) {
