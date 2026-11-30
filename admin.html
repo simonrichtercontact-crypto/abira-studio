@@ -7,32 +7,32 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --primary:#8B5CF6;--primary-dark:#7C3AED;
-  --accent:#EC4899;--success:#10B981;--warning:#F59E0B;--danger:#EF4444;--info:#06B6D4;
-  --bg:#0A0A14;--surface:#12121F;--surface-2:#1A1A2E;--surface-3:#1E1E35;
-  --text:#F0F0FF;--text-muted:#8888AA;
-  --border:rgba(139,92,246,0.15);--border-light:rgba(255,255,255,0.06);
+  --primary:#9D7FEA;--primary-dark:#7B5ED6;
+  --accent:#C8738C;--success:#2EBD8A;--warning:#E8A020;--danger:#E05C5C;--info:#2BAFD4;
+  --bg:#0F0D18;--surface:#161424;--surface-2:#1E1B2E;--surface-3:#262238;
+  --text:#E5E3F2;--text-muted:#8A87A6;
+  --border:rgba(157,127,234,0.13);--border-light:rgba(255,255,255,0.055);
   --sidebar-width:240px;--radius:12px;--radius-lg:16px;--t:0.2s ease;
 }
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
-::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(139,92,246,.3);border-radius:99px}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(157,127,234,.28);border-radius:99px}
 .layout{display:flex;min-height:100vh}
 
 /* SIDEBAR */
 .sidebar{width:var(--sidebar-width);background:var(--surface);border-right:1px solid var(--border-light);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;overflow-y:auto}
 .sidebar-logo{padding:20px 20px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border-light)}
-.logo-text{font-size:17px;font-weight:700;background:linear-gradient(135deg,#A78BFA,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-text{font-size:17px;font-weight:700;background:linear-gradient(135deg,#B09AF0,#C8738C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .logo-badge{font-size:9px;font-weight:700;background:linear-gradient(135deg,#EF4444,#F97316);color:white;padding:2px 7px;border-radius:99px;margin-left:auto}
 .sidebar-nav{flex:1;padding:12px 10px}
 .nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;transition:all var(--t);color:var(--text-muted);font-size:13.5px;font-weight:500;margin-bottom:2px;border:1px solid transparent}
 .nav-item:hover{background:var(--surface-2);color:var(--text)}
-.nav-item.active{background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(236,72,153,.1));color:var(--text);border-color:rgba(139,92,246,.3)}
+.nav-item.active{background:linear-gradient(135deg,rgba(157,127,234,.18),rgba(200,115,140,.09));color:var(--text);border-color:rgba(157,127,234,.28)}
 .nav-item.active svg{color:var(--primary)}
 .nav-icon{width:18px;height:18px;flex-shrink:0}
 .nav-badge{margin-left:auto;background:var(--accent);color:white;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
 .sidebar-footer{padding:12px;border-top:1px solid var(--border-light)}
-.admin-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-2);border-radius:10px;border:1px solid rgba(139,92,246,.2)}
+.admin-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-2);border-radius:10px;border:1px solid rgba(157,127,234,.2)}
 .admin-avatar{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0}
 .admin-info .admin-name{font-size:12px;font-weight:600;color:var(--text)}
 .admin-info .admin-role{font-size:10px;color:var(--primary)}
@@ -58,7 +58,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .kpi-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .kpi-label{font-size:12px;color:var(--text-muted);font-weight:500}
 .kpi-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center}
-.kpi-icon.violet{background:rgba(139,92,246,.15);color:var(--primary)}.kpi-icon.pink{background:rgba(236,72,153,.15);color:var(--accent)}.kpi-icon.green{background:rgba(16,185,129,.15);color:var(--success)}.kpi-icon.amber{background:rgba(245,158,11,.15);color:var(--warning)}
+.kpi-icon.violet{background:rgba(157,127,234,.15);color:var(--primary)}.kpi-icon.pink{background:rgba(200,115,140,.15);color:var(--accent)}.kpi-icon.green{background:rgba(16,185,129,.15);color:var(--success)}.kpi-icon.amber{background:rgba(245,158,11,.15);color:var(--warning)}
 .kpi-value{font-size:28px;font-weight:700;line-height:1;margin-bottom:6px;letter-spacing:-.5px}
 .kpi-change{font-size:12px;display:flex;align-items:center;gap:4px}
 .kpi-change.up{color:var(--success)}.kpi-change.neutral{color:var(--text-muted)}
@@ -73,7 +73,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 
 /* STATUS BADGE */
 .status-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.st-new{background:rgba(139,92,246,.15);color:var(--primary)}
+.st-new{background:rgba(157,127,234,.15);color:var(--primary)}
 .st-contacted{background:rgba(6,182,212,.15);color:var(--info)}
 .st-demo{background:rgba(245,158,11,.15);color:var(--warning)}
 .st-active{background:rgba(16,185,129,.15);color:var(--success)}
@@ -85,7 +85,7 @@ table{width:100%;border-collapse:collapse}
 th{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;padding:10px 16px;text-align:left;border-bottom:1px solid var(--border-light);white-space:nowrap}
 td{padding:12px 16px;font-size:13px;border-bottom:1px solid var(--border-light);vertical-align:middle}
 tr:last-child td{border-bottom:none}
-tr:hover td{background:rgba(139,92,246,.03)}
+tr:hover td{background:rgba(157,127,234,.03)}
 .client-avatar{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;outline:none;transition:all var(--t)}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
@@ -116,7 +116,7 @@ select.status-sel{background:var(--surface-2);border:1px solid var(--border-ligh
 .chat-list-header{padding:14px 16px;border-bottom:1px solid var(--border-light);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
 .chat-item{padding:12px 14px;cursor:pointer;transition:background var(--t);border-bottom:1px solid rgba(255,255,255,.04);display:flex;gap:10px;align-items:flex-start;position:relative}
 .chat-item:hover{background:var(--surface-2)}
-.chat-item.active{background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(236,72,153,.05))}
+.chat-item.active{background:linear-gradient(135deg,rgba(157,127,234,.1),rgba(200,115,140,.05))}
 .chat-item-avatar{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;flex-shrink:0}
 .chat-item-body{flex:1;min-width:0}
 .chat-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
@@ -124,7 +124,7 @@ select.status-sel{background:var(--surface-2);border:1px solid var(--border-ligh
 .chat-item-time{font-size:10.5px;color:var(--text-muted)}
 .chat-item-msg{font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .unread-badge{position:absolute;top:12px;right:12px;background:var(--accent);color:white;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.chat-right{display:flex;flex-direction:column}
+.chat-right{display:flex;flex-direction:column;overflow:hidden;min-height:0}
 .chat-right-header{padding:14px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;gap:12px;flex-shrink:0}
 .chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg-in,.msg-out{display:flex;gap:8px;max-width:72%}
@@ -175,8 +175,8 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
 .activity-time{font-size:11px;color:var(--text-muted);white-space:nowrap}
 
 /* NEW CLIENT ALERT */
-.new-alert{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(236,72,153,.06));border:1px solid rgba(139,92,246,.25);border-radius:12px;padding:14px 16px;margin-bottom:20px;cursor:pointer;transition:all var(--t)}
-.new-alert:hover{border-color:rgba(139,92,246,.5);background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(236,72,153,.1))}
+.new-alert{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,rgba(157,127,234,.1),rgba(200,115,140,.06));border:1px solid rgba(157,127,234,.25);border-radius:12px;padding:14px 16px;margin-bottom:20px;cursor:pointer;transition:all var(--t)}
+.new-alert:hover{border-color:rgba(157,127,234,.5);background:linear-gradient(135deg,rgba(157,127,234,.16),rgba(200,115,140,.1))}
 .new-alert-dot{width:10px;height:10px;background:var(--accent);border-radius:50%;flex-shrink:0;animation:pulse 1.5s infinite}
 .new-alert-text{flex:1;font-size:13px;font-weight:500}
 .new-alert-text strong{color:var(--text)}
@@ -206,7 +206,7 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
       <input type="hidden" id="accLeadId" value="">
       <!-- Account Type -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
-        <label id="typeDemo" onclick="selectAccType('demo')" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:2px solid var(--primary);background:rgba(139,92,246,.08);cursor:pointer;transition:all .2s">
+        <label id="typeDemo" onclick="selectAccType('demo')" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:2px solid var(--primary);background:rgba(157,127,234,.08);cursor:pointer;transition:all .2s">
           <input type="radio" name="accType" value="demo" checked style="accent-color:var(--primary)">
           <div>
             <div style="font-size:13px;font-weight:700;color:var(--primary)">🎯 Demo-Account</div>
@@ -326,7 +326,7 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
   <aside class="sidebar">
     <div class="sidebar-logo">
       <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-        <defs><linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#EC4899"/></linearGradient></defs>
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#B09AF0"/><stop offset="100%" stop-color="#C8738C"/></linearGradient></defs>
         <rect width="36" height="36" rx="10" fill="url(#lg1)" opacity=".12"/>
         <rect width="36" height="36" rx="10" stroke="url(#lg1)" stroke-width="1.5" fill="none"/>
         <path d="M18 7L19.8 13.8L27 16L19.8 18.2L18 25L16.2 18.2L9 16L16.2 13.8L18 7Z" fill="url(#lg1)"/>
@@ -359,9 +359,18 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
         Einstellungen
       </div>
+      <div class="nav-item" data-page="agents" onclick="navigateTo('agents')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="3"/></svg>
+        KI-Agents
+      </div>
       <div class="nav-item" data-page="abonnements" onclick="navigateTo('abonnements')">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         Abonnements
+      </div>
+      <div class="nav-item" data-page="monitor" onclick="navigateTo('monitor')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        System Monitor
+        <span id="monitorAlertBadge" class="nav-badge" style="display:none;background:var(--danger)">!</span>
       </div>
       <div style="font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:16px 10px 4px">Vorschau</div>
       <div class="nav-item" onclick="window.open('index.html?adminPreview=1','_blank')">
@@ -645,6 +654,42 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
         </div>
       </div>
 
+      <!-- AGENTS PAGE -->
+      <div class="page" id="page-agents">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h2 style="font-size:20px;font-weight:700;margin-bottom:4px">KI-Agents</h2>
+            <p style="font-size:13px;color:var(--text-muted)">Übersicht aller aktiven Automatisierungen über alle Salons.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="loadAdminAgents()">↻ Aktualisieren</button>
+        </div>
+
+        <!-- Summary cards -->
+        <div id="agentsSummary" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:24px"></div>
+
+        <!-- Per-salon agent table -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              Salons — Agent-Status
+            </div>
+          </div>
+          <div id="agentsSalonTable" style="overflow-x:auto"></div>
+        </div>
+
+        <!-- Activity log across all salons -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Letzte Agent-Aktivitäten
+            </div>
+          </div>
+          <div id="agentsActivityLog" style="font-size:12.5px"></div>
+        </div>
+      </div>
+
       <!-- ABONNEMENTS PAGE -->
       <div class="page" id="page-abonnements">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
@@ -694,6 +739,53 @@ textarea.form-input{resize:vertical;min-height:80px;font-family:inherit}
         </div>
       </div>
       <!-- /ABONNEMENTS PAGE -->
+
+      <!-- MONITOR PAGE -->
+      <div class="page" id="page-monitor">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h2 style="font-size:20px;font-weight:700;margin-bottom:4px">System Monitor</h2>
+            <p style="font-size:13px;color:var(--text-muted)">Echtzeit-Status aller Abira-Dienste. Automatische Prüfung alle 5 Minuten.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div id="monitorLastRun" style="font-size:12px;color:var(--text-muted)"></div>
+            <button class="btn btn-ghost btn-sm" onclick="loadMonitor(true)">↻ Jetzt prüfen</button>
+            <button class="btn btn-primary btn-sm" onclick="testTelegram()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+              Telegram testen
+            </button>
+          </div>
+        </div>
+
+        <!-- Status cards grid -->
+        <div id="monitorGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:24px">
+          <div style="padding:40px;text-align:center;color:var(--text-muted);grid-column:1/-1">Lade System-Status…</div>
+        </div>
+
+        <!-- Alert history -->
+        <div style="background:var(--surface);border:1px solid var(--border-light);border-radius:12px;overflow:hidden">
+          <div style="padding:14px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:14px;font-weight:600">Telegram Konfiguration</span>
+            <span id="telegramStatus" style="font-size:12px;color:var(--text-muted)">Prüfe…</span>
+          </div>
+          <div style="padding:16px 20px">
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">Benachrichtigungen werden über einen Telegram-Bot gesendet. Env-Variablen in Railway setzen:</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div style="background:var(--surface-2);border:1px solid var(--border-light);border-radius:8px;padding:12px 14px">
+                <div style="font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Schritt 1 — Bot erstellen</div>
+                <div style="font-size:12px;line-height:1.6">Schreibe an <strong>@BotFather</strong> auf Telegram<br>→ /newbot → Name wählen<br>→ Token kopieren</div>
+                <code style="font-size:11px;background:var(--surface-3);border-radius:4px;padding:4px 8px;display:block;margin-top:8px;color:var(--primary)">TELEGRAM_BOT_TOKEN=123:ABCdef...</code>
+              </div>
+              <div style="background:var(--surface-2);border:1px solid var(--border-light);border-radius:8px;padding:12px 14px">
+                <div style="font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Schritt 2 — Chat ID holen</div>
+                <div style="font-size:12px;line-height:1.6">Bot starten → Schreibe /start<br>→ Öffne: api.telegram.org/bot&lt;TOKEN&gt;/getUpdates<br>→ <code>message.chat.id</code> kopieren</div>
+                <code style="font-size:11px;background:var(--surface-3);border-radius:4px;padding:4px 8px;display:block;margin-top:8px;color:var(--primary)">TELEGRAM_CHAT_ID=123456789</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /MONITOR PAGE -->
 
     </div><!-- /content -->
   </main>
@@ -793,7 +885,7 @@ const STATUS_CLASS  = { new:'st-new', contacted:'st-contacted', demo:'st-demo', 
 const PLAN_LABELS   = { '':'—', starter:'Starter', pro:'Pro', enterprise:'Enterprise' };
 const AVATAR_GRADS  = ['linear-gradient(135deg,#667eea,#764ba2)','linear-gradient(135deg,#f093fb,#f5576c)','linear-gradient(135deg,#4facfe,#00f2fe)','linear-gradient(135deg,#43e97b,#38f9d7)','linear-gradient(135deg,#fa709a,#fee140)','linear-gradient(135deg,#a18cd1,#fbc2eb)','linear-gradient(135deg,#ffecd2,#fcb69f)','linear-gradient(135deg,#2d3561,#c05c7e)'];
 
-const PAGE_TITLES = { overview:'Übersicht', clients:'Klienten', chat:'Nachrichten', support:'Support-Inbox', settings:'Einstellungen', abonnements:'Abonnements' };
+const PAGE_TITLES = { overview:'Übersicht', clients:'Klienten', chat:'Nachrichten', support:'Support-Inbox', settings:'Einstellungen', abonnements:'Abonnements', agents:'KI-Agents', monitor:'System Monitor' };
 
 // ===== DATA =====
 let _apiLeadsLoaded = false; // true once API responded (even empty)
@@ -938,9 +1030,11 @@ function navigateTo(page) {
   document.getElementById('topbarSub').textContent = now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   if (page === 'overview') renderOverview();
   if (page === 'clients') { renderClients(); renderAccounts(); }
-  if (page === 'chat') loadAllConversations();
+  if (page === 'chat') { loadAllConversations(); _startChatPoll(); } else { _stopChatPoll(); }
   if (page === 'support') renderSupportInbox();
   if (page === 'abonnements') loadAbonnements();
+  if (page === 'agents') loadAdminAgents();
+  if (page === 'monitor') loadMonitor();
 }
 
 // ===== OVERVIEW =====
@@ -1171,7 +1265,7 @@ function selectAccType(type) {
   const titleEl = document.getElementById('accModalTitle');
   if (type === 'demo') {
     demoEl.style.border = '2px solid var(--primary)';
-    demoEl.style.background = 'rgba(139,92,246,.08)';
+    demoEl.style.background = 'rgba(157,127,234,.08)';
     liveEl.style.border = '2px solid var(--border-light)';
     liveEl.style.background = 'transparent';
     planGroup.style.display = 'none';
@@ -1374,7 +1468,7 @@ async function renderAccounts() {
 
     return `<tr id="acc-row-${sid||a.id}" style="cursor:pointer;transition:background .15s"
         onclick="toggleSalonDetail('${sid}','${a.id}',this)"
-        onmouseenter="this.style.background='rgba(139,92,246,.07)'"
+        onmouseenter="this.style.background='rgba(157,127,234,.07)'"
         onmouseleave="if(!this.classList.contains('expanded'))this.style.background=''">
       <td onclick="event.stopPropagation()">
         <div style="display:flex;align-items:center;gap:10px">
@@ -1445,13 +1539,13 @@ async function toggleSalonDetail(supabaseId, accId, row) {
     return;
   }
   row.classList.add('expanded');
-  row.style.background = 'rgba(139,92,246,.1)';
+  row.style.background = 'rgba(157,127,234,.1)';
 
   const colCount = row.cells.length;
   const detailRow = document.createElement('tr');
   detailRow.id = `detail-${accId}`;
   detailRow.innerHTML = `<td colspan="${colCount}" style="padding:0;border-top:none">
-    <div id="detail-inner-${accId}" style="background:rgba(139,92,246,.05);border:1px solid rgba(139,92,246,.2);border-top:none;padding:20px 24px;animation:fadeIn .2s ease">
+    <div id="detail-inner-${accId}" style="background:rgba(157,127,234,.05);border:1px solid rgba(157,127,234,.2);border-top:none;padding:20px 24px;animation:fadeIn .2s ease">
       <div style="text-align:center;color:var(--text-muted);font-size:13px;padding:12px 0">Lade Daten…</div>
     </div>
   </td>`;
@@ -1483,7 +1577,7 @@ async function toggleSalonDetail(supabaseId, accId, row) {
           const label = monthNames[parseInt(m)-1] + ' ' + y.slice(2);
           return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px" title="${msgs} msgs · $${cost.toFixed(3)}">
             <div style="font-size:9px;color:var(--text-muted)">$${cost.toFixed(2)}</div>
-            <div style="width:100%;background:rgba(139,92,246,.8);border-radius:4px 4px 0 0;height:${Math.max(pct,4)}%;transition:height .3s"></div>
+            <div style="width:100%;background:rgba(157,127,234,.8);border-radius:4px 4px 0 0;height:${Math.max(pct,4)}%;transition:height .3s"></div>
             <div style="font-size:9px;color:var(--text-muted);text-align:center">${label}</div>
           </div>`;
         }).join('')}
@@ -1568,32 +1662,63 @@ let _allConversations = [];
 let _activeConvSalonId = null;
 
 let _allSalonChats = [];
+let _chatPollTimer = null;
+function _startChatPoll() {
+  _stopChatPoll();
+  _chatPollTimer = setInterval(async function() {
+    if (!document.getElementById('page-chat')?.classList.contains('active')) return;
+    const prevActive = _activeSalonChatId;
+    await loadAllConversations();
+    // Re-open active conversation if it had new messages
+    if (prevActive) openSalonChat(prevActive);
+  }, 5000);
+}
+function _stopChatPoll() {
+  if (_chatPollTimer) { clearInterval(_chatPollTimer); _chatPollTimer = null; }
+}
 let _activeSalonChatId = null;
 
 async function loadAllConversations() {
   const el = document.getElementById('chatListItems');
-  if (el) el.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px">Lade…</div>';
+  if (el && !_allSalonChats.length) el.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px">Lade…</div>';
   try {
-    const res = await adminFetch(BACKEND + '/salons/support/all');
-    const allTickets = await res.json();
-    // Only real salon conversations (not anonymous contact form)
-    const salonTickets = allTickets.filter(t => t.salonId && t.salonId !== 'anonymous-support');
-    // Group by salonId
+    // Fetch both: ticket-based AND direct admin chat messages
+    const [ticketRes, chatRes] = await Promise.all([
+      adminFetch(BACKEND + '/salons/support/all'),
+      adminFetch(BACKEND + '/salons/chat/all')
+    ]);
+    const allTickets = await ticketRes.json();
+    const chatConvs  = chatRes.ok ? await chatRes.json() : [];
+
+    // Build grouped map from tickets
     const grouped = {};
-    for (const t of salonTickets) {
-      if (!grouped[t.salonId]) grouped[t.salonId] = { salonId: t.salonId, salonName: t.salonName, tickets: [] };
-      grouped[t.salonId].tickets.push(t);
+    for (const t of (Array.isArray(allTickets) ? allTickets : [])) {
+      if (!t.salonId || t.salonId === 'anonymous-support') continue;
+      if (!grouped[t.salonId]) grouped[t.salonId] = { salonId: t.salonId, salonName: t.salonName, ticketMsgs: [], chatMsgs: [] };
+      grouped[t.salonId].ticketMsgs.push({ from: 'salon', text: t.message, at: t.createdAt });
+      for (const r of (t.replies || [])) {
+        grouped[t.salonId].ticketMsgs.push({ from: r.fromAdmin ? 'admin' : 'salon', text: r.text, at: r.at });
+      }
     }
+    // Merge direct chat messages (from /chat/all — uses admin_chat)
+    for (const c of (Array.isArray(chatConvs) ? chatConvs : [])) {
+      if (!grouped[c.salonId]) grouped[c.salonId] = { salonId: c.salonId, salonName: c.salonName, ticketMsgs: [], chatMsgs: [] };
+      grouped[c.salonId].chatMsgs = (c.messages || []).map(m => ({ from: m.from === 'admin' ? 'admin' : 'salon', text: m.text, at: m.at }));
+      if (!grouped[c.salonId].salonName) grouped[c.salonId].salonName = c.salonName;
+    }
+
     _allSalonChats = Object.values(grouped).map(g => {
-      const tickets = g.tickets.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-      const messages = _buildConvMessages(tickets);
+      // Merge and deduplicate by timestamp
+      const all = [...g.ticketMsgs, ...g.chatMsgs].sort((a, b) => new Date(a.at) - new Date(b.at));
+      const seen = new Set();
+      const messages = all.filter(m => { const k = m.from + '|' + m.at; if (seen.has(k)) return false; seen.add(k); return true; });
       const last = messages[messages.length - 1];
-      return { salonId: g.salonId, salonName: g.salonName, messages, tickets, lastMsg: last?.text || '', lastFrom: last?.from || 'salon', lastAt: last?.at || tickets[0]?.createdAt };
+      return { salonId: g.salonId, salonName: g.salonName, messages, tickets: [], lastMsg: last?.text || '', lastFrom: last?.from || 'salon', lastAt: last?.at || '' };
     });
     _allSalonChats.sort((a, b) => new Date(b.lastAt) - new Date(a.lastAt));
     renderChatList();
   } catch(e) {
-    if (el) el.innerHTML = '<div style="padding:20px;color:var(--danger);font-size:13px">Fehler beim Laden</div>';
+    if (el && !_allSalonChats.length) el.innerHTML = '<div style="padding:20px;color:var(--danger);font-size:13px">Fehler beim Laden</div>';
   }
 }
 
@@ -1643,7 +1768,7 @@ async function openSalonChat(salonId) {
   const msgs = conv?.messages || [];
   cr.innerHTML = `
     <div class="chat-right-header">
-      <div class="chat-item-avatar" style="background:linear-gradient(135deg,#8B5CF6,#EC4899);width:36px;height:36px">${(conv?.salonName||'?')[0].toUpperCase()}</div>
+      <div class="chat-item-avatar" style="background:linear-gradient(135deg,#9D7FEA,#C8738C);width:36px;height:36px">${(conv?.salonName||'?')[0].toUpperCase()}</div>
       <div style="flex:1;min-width:0">
         <div style="font-size:14px;font-weight:700;color:var(--text)">${escH(conv?.salonName||salonId)}</div>
         <div style="font-size:11.5px;color:var(--text-muted)">Support-Chat</div>
@@ -1652,7 +1777,7 @@ async function openSalonChat(salonId) {
     <div class="chat-messages" id="msgArea">
       ${msgs.map(m => `
         <div style="display:flex;justify-content:${m.from==='salon'?'flex-start':'flex-end'};margin-bottom:8px">
-          <div style="max-width:72%;padding:9px 13px;border-radius:${m.from==='salon'?'4px 14px 14px 14px':'14px 4px 14px 14px'};background:${m.from==='salon'?'var(--surface-2)':'rgba(139,92,246,.2)'};font-size:13px;color:var(--text);line-height:1.5">
+          <div style="max-width:72%;padding:9px 13px;border-radius:${m.from==='salon'?'4px 14px 14px 14px':'14px 4px 14px 14px'};background:${m.from==='salon'?'var(--surface-2)':'rgba(157,127,234,.2)'};font-size:13px;color:var(--text);line-height:1.5">
             <div style="font-size:10px;color:var(--primary);font-weight:600;margin-bottom:3px">${m.from==='salon'?(escH(conv?.salonName||'Salon')):'Abira Support'}</div>
             ${escH(m.text)}
             <div style="font-size:10px;color:var(--text-muted);margin-top:4px;text-align:right">${new Date(m.at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</div>
@@ -1673,18 +1798,20 @@ async function sendAdminReply(salonId) {
   const text = input?.value.trim();
   if (!text) return;
   input.value = '';
+  // Optimistic: add message to UI immediately
   const conv = _allSalonChats.find(c => c.salonId === salonId);
-  if (!conv) return;
-  const latestTicket = conv.tickets[conv.tickets.length - 1];
-  if (!latestTicket) return;
-  try {
-    await adminFetch(BACKEND + '/salons/' + salonId + '/support/' + latestTicket.id + '/reply', {
-      method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ reply: text, fromAdmin: true })
-    });
-    await loadAllConversations();
+  if (conv) {
+    conv.messages.push({ from: 'admin', text, at: new Date().toISOString() });
+    conv.lastFrom = 'admin'; conv.lastMsg = text; conv.lastAt = new Date().toISOString();
     openSalonChat(salonId);
-  } catch(e) {}
+  }
+  try {
+    // Use /chat/reply which sends WhatsApp + saves to admin_chat
+    await adminFetch(BACKEND + '/salons/' + salonId + '/chat/reply', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ text })
+    });
+  } catch(e) { showToast('Fehler beim Senden', 'error'); }
 }
 
 function openChat(phone) {}
@@ -1773,7 +1900,7 @@ async function loadSupportTickets() {
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
                 <span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:${statusColor}22;color:${statusColor}">${statusLabel}</span>
                 <span style="font-size:11.5px;color:var(--text-muted)">${prio}</span>
-                ${t.assignedTo ? `<span style="font-size:11.5px;background:rgba(139,92,246,.15);color:var(--primary);padding:2px 8px;border-radius:99px;font-weight:600">👤 ${escH(t.assignedTo)}</span>` : ''}
+                ${t.assignedTo ? `<span style="font-size:11.5px;background:rgba(157,127,234,.15);color:var(--primary);padding:2px 8px;border-radius:99px;font-weight:600">👤 ${escH(t.assignedTo)}</span>` : ''}
               </div>
               <div style="font-size:14px;font-weight:700;color:var(--text)">${escH(t.title)}</div>
             </div>
@@ -2040,6 +2167,106 @@ function openAboModalByIdx(idx) {
   openAboModal(s.id, s.name || '', s.settings_data?.subscription || {});
 }
 
+// ===== KI-AGENTS ADMIN =====
+const AGENT_META = {
+  reminder:    { icon: '⏰', name: 'Erinnerung' },
+  welcome:     { icon: '👋', name: 'Willkommen' },
+  followup:    { icon: '⭐', name: 'Nachfass' },
+  reengagement:{ icon: '💌', name: 'Reaktivierung' }
+};
+
+async function loadAdminAgents() {
+  document.getElementById('agentsSummary').innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:4px">Lade…</div>';
+  document.getElementById('agentsSalonTable').innerHTML = '';
+  document.getElementById('agentsActivityLog').innerHTML = '';
+
+  try {
+    const r = await adminFetch(`${BACKEND}/salons/admin-stats`);
+    if (!r.ok) throw new Error('stats failed');
+    const salons = await r.json();
+
+    // Fetch agent config per salon
+    const agentData = await Promise.all(salons.map(async s => {
+      try {
+        const ar = await adminFetch(`${BACKEND}/salons/${s.id}/agents/admin`);
+        const cfg = ar.ok ? await ar.json() : {};
+        return { salon: s, cfg };
+      } catch { return { salon: s, cfg: {} }; }
+    }));
+
+    // ── Summary cards ────────────────────────────────────────
+    const totals = { reminder:0, welcome:0, followup:0, reengagement:0 };
+    let activeCount = 0;
+    agentData.forEach(({ cfg }) => {
+      const hasAny = Object.values(cfg).some(a => a?.active);
+      if (hasAny) activeCount++;
+      Object.keys(AGENT_META).forEach(k => {
+        if (cfg[k]?.active) totals[k]++;
+      });
+    });
+
+    const totalSent = agentData.reduce((sum, { cfg }) =>
+      sum + Object.values(cfg).reduce((s, a) => s + (a?.stats?.sent || 0), 0), 0);
+
+    document.getElementById('agentsSummary').innerHTML = `
+      <div class="stat-card"><div class="stat-value">${activeCount}</div><div class="stat-label">Salons mit Agents</div></div>
+      <div class="stat-card"><div class="stat-value">${totalSent}</div><div class="stat-label">Nachrichten gesamt</div></div>
+      ${Object.entries(AGENT_META).map(([k, m]) => `
+        <div class="stat-card"><div class="stat-value" style="font-size:20px">${m.icon} ${totals[k]}</div><div class="stat-label">${m.name} aktiv</div></div>
+      `).join('')}`;
+
+    // ── Per-salon table ───────────────────────────────────────
+    const rows = agentData.map(({ salon, cfg }) => {
+      const badges = Object.entries(AGENT_META).map(([k, m]) => {
+        const a = cfg[k];
+        const on = !!a?.active;
+        const sent = a?.stats?.sent || 0;
+        const last = a?.stats?.lastRun ? new Date(a.stats.lastRun).toLocaleTimeString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '—';
+        return `<span title="${m.name}: ${sent} gesendet, zuletzt ${last}" style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;background:${on ? 'rgba(157,127,234,.15)' : 'var(--surface-2)'};color:${on ? 'var(--primary)' : 'var(--text-muted)'};border:1px solid ${on ? 'rgba(157,127,234,.3)' : 'var(--border-light)'}">
+          ${m.icon} ${on ? sent : '—'}
+        </span>`;
+      }).join(' ');
+      const totalSentSalon = Object.values(cfg).reduce((s, a) => s + (a?.stats?.sent || 0), 0);
+      return `<tr>
+        <td style="padding:10px 12px;font-weight:600;font-size:13px">${escH(salon.name || salon.email)}</td>
+        <td style="padding:10px 12px">${badges}</td>
+        <td style="padding:10px 12px;text-align:right;font-size:13px;color:var(--primary);font-weight:700">${totalSentSalon}</td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('agentsSalonTable').innerHTML = `
+      <table style="width:100%;border-collapse:collapse">
+        <thead><tr style="border-bottom:1px solid var(--border-light);font-size:11px;color:var(--text-muted);text-transform:uppercase">
+          <th style="padding:8px 12px;text-align:left;font-weight:600">Salon</th>
+          <th style="padding:8px 12px;text-align:left;font-weight:600">⏰ Erinnerung &nbsp; 👋 Willkommen &nbsp; ⭐ Nachfass &nbsp; 💌 Reaktivierung</th>
+          <th style="padding:8px 12px;text-align:right;font-weight:600">Gesamt</th>
+        </tr></thead>
+        <tbody>${rows || '<tr><td colspan="3" style="padding:20px;text-align:center;color:var(--text-muted)">Noch keine Agents konfiguriert</td></tr>'}</tbody>
+      </table>`;
+
+    // ── Activity log ──────────────────────────────────────────
+    const allLogs = [];
+    agentData.forEach(({ salon, cfg }) => {
+      (cfg._activityLog || []).forEach(e => allLogs.push({ ...e, salonName: salon.name || salon.email }));
+    });
+    allLogs.sort((a, b) => new Date(b.ts) - new Date(a.ts));
+    const top = allLogs.slice(0, 30);
+
+    document.getElementById('agentsActivityLog').innerHTML = top.length
+      ? '<div style="display:flex;flex-direction:column;gap:6px;padding:4px 0">' +
+        top.map(e => `<div style="display:flex;gap:10px;align-items:center;padding:7px 12px;background:var(--surface-2);border-radius:8px">
+          <span>${e.icon}</span>
+          <span style="flex:1;color:var(--text)">${escH(e.msg)}</span>
+          <span style="font-size:11px;color:var(--primary);font-weight:600">${escH(e.salonName)}</span>
+          <span style="font-size:11px;color:var(--text-muted);white-space:nowrap">${new Date(e.ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span>
+        </div>`).join('') + '</div>'
+      : '<div style="padding:24px;text-align:center;color:var(--text-muted)">Noch keine Aktivität</div>';
+
+  } catch(e) {
+    document.getElementById('agentsSummary').innerHTML = `<div style="color:var(--danger);font-size:13px">${e.message}</div>`;
+  }
+}
+
 async function loadAbonnements() {
   _aboSalonsCache = [];
   const bank = getAboBank();
@@ -2304,5 +2531,101 @@ function saveAboIBAN() {
     </div>
   </div>
 </div>
+
+<script>
+// ===== SYSTEM MONITOR =====
+let _monitorRefreshTimer = null;
+
+async function loadMonitor(forceRefresh = false) {
+  const grid = document.getElementById('monitorGrid');
+  const lastRunEl = document.getElementById('monitorLastRun');
+  if (!grid) return;
+
+  if (forceRefresh) grid.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-muted);grid-column:1/-1">Führe Checks durch…</div>';
+
+  try {
+    const url = forceRefresh ? `${BACKEND}/salons/admin/monitor?refresh=1` : `${BACKEND}/salons/admin/monitor`;
+    const res = await adminFetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+
+    renderMonitorGrid(data);
+    updateMonitorBadge(data);
+
+    const ts = data.timestamp ? new Date(data.timestamp).toLocaleTimeString('de-DE') : '—';
+    if (lastRunEl) lastRunEl.textContent = `Letzte Prüfung: ${ts} (${data.duration || 0}ms)`;
+
+    // Update Telegram status
+    const telegramEl = document.getElementById('telegramStatus');
+    if (telegramEl) {
+      const hasTelegram = !!data._telegramConfigured;
+      telegramEl.textContent = hasTelegram ? '✅ Telegram konfiguriert' : '⚠️ Telegram nicht konfiguriert';
+      telegramEl.style.color = hasTelegram ? 'var(--success)' : 'var(--warning)';
+    }
+  } catch (e) {
+    grid.innerHTML = `<div style="padding:40px;text-align:center;color:var(--danger);grid-column:1/-1">Fehler: ${e.message}</div>`;
+  }
+}
+
+function renderMonitorGrid(data) {
+  const grid = document.getElementById('monitorGrid');
+  if (!grid || !data.checks) return;
+
+  grid.innerHTML = Object.entries(data.checks).map(([key, check]) => {
+    const ok = check.ok;
+    const color = ok ? 'var(--success)' : 'var(--danger)';
+    const bg    = ok ? 'rgba(16,185,129,.06)' : 'rgba(239,68,68,.06)';
+    const border = ok ? 'rgba(16,185,129,.2)' : 'rgba(239,68,68,.3)';
+    const dot   = ok ? '#10B981' : '#EF4444';
+    const label = ok ? 'OK' : 'FEHLER';
+
+    return `<div style="background:${bg};border:1px solid ${border};border-radius:12px;padding:16px 18px;transition:transform .15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="font-size:18px">${check.icon || '⚙️'}</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:${color}">
+          <div style="width:7px;height:7px;border-radius:50%;background:${dot}"></div>
+          ${label}
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">${check.name}</div>
+      <div style="font-size:12px;color:${ok ? 'var(--text-muted)' : color}">${check.msg || '—'}</div>
+    </div>`;
+  }).join('');
+}
+
+function updateMonitorBadge(data) {
+  const badge = document.getElementById('monitorAlertBadge');
+  if (!badge || !data.checks) return;
+  const hasIssue = Object.values(data.checks).some(c => !c.ok);
+  badge.style.display = hasIssue ? '' : 'none';
+}
+
+async function testTelegram() {
+  const btn = event.target.closest('button');
+  btn.disabled = true;
+  btn.textContent = 'Sende…';
+  try {
+    const res = await adminFetch(`${BACKEND}/salons/admin/monitor/test-telegram`, { method: 'POST' });
+    const data = await res.json();
+    if (data.ok) showToast('Telegram-Testnachricht gesendet ✓', 'success');
+    else showToast('Fehler: ' + (data.error || 'Telegram nicht konfiguriert'), 'error');
+  } catch (e) {
+    showToast('Fehler: ' + e.message, 'error');
+  }
+  btn.disabled = false;
+  btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg> Telegram testen`;
+}
+
+// Auto-refresh monitor every 5 minutes when page is open
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    const activePage = document.querySelector('.page.active');
+    if (activePage?.id === 'page-monitor') {
+      clearInterval(_monitorRefreshTimer);
+      _monitorRefreshTimer = setInterval(() => loadMonitor(), 5 * 60 * 1000);
+    }
+  }
+});
+</script>
 </body>
 </html>

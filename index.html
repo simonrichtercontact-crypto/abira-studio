@@ -13,27 +13,27 @@
     };
   </script>
   <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
-  <meta name="theme-color" content="#7C3AED">
+  <meta name="theme-color" content="#7B5ED6">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --primary: #8B5CF6; --primary-dark: #7C3AED;
-      --accent: #EC4899; --success: #10B981;
-      --warning: #F59E0B; --danger: #EF4444; --info: #06B6D4;
-      --bg: #0A0A14; --surface: #12121F; --surface-2: #1A1A2E; --surface-3: #1E1E35;
-      --text: #F0F0FF; --text-muted: #8888AA;
-      --border: rgba(139,92,246,0.15); --border-light: rgba(255,255,255,0.06);
+      --primary: #9D7FEA; --primary-dark: #7B5ED6;
+      --accent: #C8738C; --success: #2EBD8A;
+      --warning: #E8A020; --danger: #E05C5C; --info: #2BAFD4;
+      --bg: #0F0D18; --surface: #161424; --surface-2: #1E1B2E; --surface-3: #262238;
+      --text: #E5E3F2; --text-muted: #8A87A6;
+      --border: rgba(157,127,234,0.13); --border-light: rgba(255,255,255,0.055);
       --sidebar-width: 240px; --radius: 12px; --radius-lg: 16px; --t: 0.2s ease;
     }
     /* ── LIGHT MODE ─────────────────────────────────────── */
     body.light-mode {
-      --bg: #F4F4FD; --surface: #FFFFFF; --surface-2: #EDEDF8; --surface-3: #E4E4F2;
-      --text: #1A1A2E; --text-muted: #5A5A8A;
-      --border: rgba(139,92,246,0.2); --border-light: rgba(0,0,0,0.07);
+      --bg: #F5F4FD; --surface: #FFFFFF; --surface-2: #EEEEF8; --surface-3: #E6E4F4;
+      --text: #19172C; --text-muted: #5C5A80;
+      --border: rgba(157,127,234,0.2); --border-light: rgba(0,0,0,0.07);
     }
-    body.light-mode ::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.25); }
+    body.light-mode ::-webkit-scrollbar-thumb { background: rgba(157,127,234,0.25); }
     body.light-mode .kpi-card::before { opacity: 0.15; }
     body.light-mode .sidebar { box-shadow: 2px 0 20px rgba(0,0,0,0.06); }
     body.light-mode .topbar { box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
@@ -45,20 +45,20 @@
     body.light-mode .theme-toggle .icon-moon { display:none; }
     body.light-mode .theme-toggle .icon-sun  { display:block; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
-    ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 99px; }
+    ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: rgba(157,127,234,0.3); border-radius: 99px; }
     .layout { display: flex; min-height: 100vh; }
 
     /* SIDEBAR */
     .sidebar { width: var(--sidebar-width); background: var(--surface); border-right: 1px solid var(--border-light); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 100; transition: transform var(--t); overflow-y: auto; }
     .sidebar-logo { padding: 20px 20px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-light); flex-shrink: 0; }
     .logo-icon { width: 36px; height: 36px; flex-shrink: 0; }
-    .logo-text { font-size: 18px; font-weight: 700; background: linear-gradient(135deg, #A78BFA, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .logo-text { font-size: 18px; font-weight: 700; background: linear-gradient(135deg, #B09AF0, #C8738C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .logo-badge { font-size: 9px; font-weight: 600; background: var(--primary); color: white; padding: 2px 6px; border-radius: 99px; margin-left: auto; }
     .sidebar-nav { flex: 1; padding: 12px 10px; }
     .nav-section-label { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; padding: 8px 10px 4px; }
     .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; cursor: pointer; transition: all var(--t); color: var(--text-muted); font-size: 13.5px; font-weight: 500; margin-bottom: 2px; text-decoration: none; border: 1px solid transparent; }
     .nav-item:hover { background: var(--surface-2); color: var(--text); }
-    .nav-item.active { background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(236,72,153,0.1)); color: var(--text); border-color: rgba(139,92,246,0.3); }
+    .nav-item.active { background: linear-gradient(135deg, rgba(157,127,234,0.18), rgba(200,115,140,0.09)); color: var(--text); border-color: rgba(157,127,234,0.28); }
     .nav-item.active .nav-icon { color: var(--primary); }
     .nav-icon { width: 18px; height: 18px; flex-shrink: 0; }
     .nav-badge { margin-left: auto; background: var(--primary); color: white; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 99px; min-width: 18px; text-align: center; }
@@ -91,7 +91,7 @@
     .user-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; cursor: pointer; flex-shrink: 0; }
 
     /* CONTENT */
-    .content { padding: 24px; flex: 1; }
+    .content { padding: 24px; flex: 1; min-width: 0; overflow-x: hidden; }
     .page { display: none; } .page.active { display: block; }
 
     /* STATUS BAR */
@@ -110,13 +110,13 @@
     .kpi-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
     .kpi-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-    .kpi-icon.violet{background:rgba(139,92,246,0.15);color:var(--primary)} .kpi-icon.pink{background:rgba(236,72,153,0.15);color:var(--accent)} .kpi-icon.green{background:rgba(16,185,129,0.15);color:var(--success)} .kpi-icon.amber{background:rgba(245,158,11,0.15);color:var(--warning)}
+    .kpi-icon.violet{background:rgba(157,127,234,0.15);color:var(--primary)} .kpi-icon.pink{background:rgba(200,115,140,0.15);color:var(--accent)} .kpi-icon.green{background:rgba(16,185,129,0.15);color:var(--success)} .kpi-icon.amber{background:rgba(245,158,11,0.15);color:var(--warning)}
     .kpi-value { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 6px; letter-spacing: -0.5px; }
     .kpi-change { font-size: 12px; display: flex; align-items: center; gap: 4px; }
     .kpi-change.up{color:var(--success)} .kpi-change.down{color:var(--danger)} .kpi-change.neutral{color:var(--text-muted)}
     .mini-chart { display: flex; align-items: flex-end; gap: 3px; height: 28px; margin-top: 10px; }
-    .chart-bar { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--primary), rgba(139,92,246,0.3)); opacity: 0.6; }
-    .chart-bar.pink{background:linear-gradient(180deg,var(--accent),rgba(236,72,153,0.3))} .chart-bar.red{background:linear-gradient(180deg,var(--danger),rgba(239,68,68,0.3))} .chart-bar.green-bar{background:linear-gradient(180deg,var(--success),rgba(16,185,129,0.3))}
+    .chart-bar { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--primary), rgba(157,127,234,0.3)); opacity: 0.6; }
+    .chart-bar.pink{background:linear-gradient(180deg,var(--accent),rgba(200,115,140,0.3))} .chart-bar.red{background:linear-gradient(180deg,var(--danger),rgba(239,68,68,0.3))} .chart-bar.green-bar{background:linear-gradient(180deg,var(--success),rgba(16,185,129,0.3))}
 
     /* MAIN GRID */
     .main-grid { display: grid; grid-template-columns: 1fr 360px; gap: 20px; margin-bottom: 20px; }
@@ -128,14 +128,14 @@
     .card-title-icon { width: 18px; height: 18px; color: var(--primary); flex-shrink: 0; }
     .card-action { font-size: 12px; color: var(--primary); cursor: pointer; font-weight: 500; transition: opacity var(--t); white-space: nowrap; }
     .card-action:hover { opacity: 0.7; }
-    .ai-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; background: linear-gradient(135deg,rgba(139,92,246,0.2),rgba(236,72,153,0.15)); border: 1px solid rgba(139,92,246,0.3); color: #A78BFA; padding: 2px 8px; border-radius: 99px; }
+    .ai-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; background: linear-gradient(135deg,rgba(157,127,234,0.2),rgba(200,115,140,0.15)); border: 1px solid rgba(157,127,234,0.3); color: #B09AF0; padding: 2px 8px; border-radius: 99px; }
 
     /* CONVERSATIONS */
     .conv-scroll { max-height: 440px; overflow-y: auto; }
     .conv-list { padding: 8px; }
     .conv-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 12px; border-radius: 10px; cursor: pointer; transition: background var(--t); position: relative; }
     .conv-item:hover { background: var(--surface-2); }
-    .conv-item.unread { background: rgba(139,92,246,0.06); }
+    .conv-item.unread { background: rgba(157,127,234,0.06); }
     .conv-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: white; flex-shrink: 0; position: relative; }
     .conv-avatar.de{background:linear-gradient(135deg,#667eea,#764ba2)} .conv-avatar.ar{background:linear-gradient(135deg,#f093fb,#f5576c)} .conv-avatar.tr{background:linear-gradient(135deg,#4facfe,#00f2fe)} .conv-avatar.en{background:linear-gradient(135deg,#43e97b,#38f9d7)}
     .lang-flag { position: absolute; bottom: -2px; right: -2px; font-size: 10px; width: 16px; height: 16px; background: var(--surface); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
@@ -146,7 +146,7 @@
     .conv-msg { font-size: 12.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px; }
     .conv-tags { display: flex; gap: 4px; flex-wrap: wrap; }
     .tag { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 99px; }
-    .tag.booking{background:rgba(16,185,129,0.15);color:var(--success)} .tag.price{background:rgba(139,92,246,0.15);color:var(--primary)} .tag.complaint{background:rgba(239,68,68,0.15);color:var(--danger)} .tag.upsell{background:rgba(245,158,11,0.15);color:var(--warning)} .tag.info{background:rgba(6,182,212,0.15);color:var(--info)} .tag.followup{background:rgba(236,72,153,0.15);color:var(--accent)}
+    .tag.booking{background:rgba(16,185,129,0.15);color:var(--success)} .tag.price{background:rgba(157,127,234,0.15);color:var(--primary)} .tag.complaint{background:rgba(239,68,68,0.15);color:var(--danger)} .tag.upsell{background:rgba(245,158,11,0.15);color:var(--warning)} .tag.info{background:rgba(6,182,212,0.15);color:var(--info)} .tag.followup{background:rgba(200,115,140,0.15);color:var(--accent)}
     .unread-dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; position: absolute; top: 16px; right: 12px; }
 
     /* APPOINTMENTS */
@@ -201,8 +201,8 @@
     .page-header-left h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 4px; }
     .page-header-left p { font-size: 13px; color: var(--text-muted); }
     .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all var(--t); border: none; outline: none; }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 14px rgba(139,92,246,0.35); }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(139,92,246,0.45); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 14px rgba(157,127,234,0.35); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(157,127,234,0.45); }
     .btn-ghost { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border-light); }
     .btn-ghost:hover { background: var(--surface-3); color: var(--text); }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
@@ -248,16 +248,16 @@
     .service-duration { font-size: 12.5px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
     .service-actions { display: flex; gap: 6px; justify-content: flex-end; }
     .icon-btn { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all var(--t); border: none; background: var(--surface-3); color: var(--text-muted); }
-    .icon-btn:hover.edit { background: rgba(139,92,246,0.15); color: var(--primary); }
+    .icon-btn:hover.edit { background: rgba(157,127,234,0.15); color: var(--primary); }
     .icon-btn:hover.delete { background: rgba(239,68,68,0.15); color: var(--danger); }
-    .cat-add-service { display: flex; align-items: center; gap: 8px; padding: 12px 20px; color: var(--primary); font-size: 13px; font-weight: 600; cursor: pointer; transition: background var(--t); background: rgba(139,92,246,0.04); }
-    .cat-add-service:hover { background: rgba(139,92,246,0.08); }
+    .cat-add-service { display: flex; align-items: center; gap: 8px; padding: 12px 20px; color: var(--primary); font-size: 13px; font-weight: 600; cursor: pointer; transition: background var(--t); background: rgba(157,127,234,0.04); }
+    .cat-add-service:hover { background: rgba(157,127,234,0.08); }
     .empty-services { padding: 32px 20px; text-align: center; color: var(--text-muted); font-size: 13px; }
     .empty-services svg { width: 36px; height: 36px; margin: 0 auto 10px; opacity: 0.3; display: block; }
 
     /* ADD CATEGORY PLACEHOLDER */
     .add-cat-card { background: var(--surface); border: 2px dashed var(--border-light); border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; transition: all var(--t); }
-    .add-cat-card:hover { border-color: var(--primary); background: rgba(139,92,246,0.04); }
+    .add-cat-card:hover { border-color: var(--primary); background: rgba(157,127,234,0.04); }
     .add-cat-card svg { width: 32px; height: 32px; color: var(--text-muted); }
     .add-cat-card span { font-size: 14px; font-weight: 600; color: var(--text-muted); }
     .add-cat-card:hover svg, .add-cat-card:hover span { color: var(--primary); }
@@ -286,13 +286,13 @@
     .form-input-prefix .form-input { padding-left: 24px; }
     .duration-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .duration-btn { padding: 5px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--border-light); background: var(--surface-2); color: var(--text-muted); transition: all var(--t); }
-    .duration-btn:hover, .duration-btn.active { background: rgba(139,92,246,0.15); border-color: var(--primary); color: var(--primary); }
+    .duration-btn:hover, .duration-btn.active { background: rgba(157,127,234,0.15); border-color: var(--primary); color: var(--primary); }
 
     /* EMOJI PICKER */
     .emoji-grid { display: flex; flex-wrap: wrap; gap: 6px; }
     .emoji-opt { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; background: var(--surface-2); border: 2px solid transparent; transition: all var(--t); }
     .emoji-opt:hover { background: var(--surface-3); }
-    .emoji-opt.selected { border-color: var(--primary); background: rgba(139,92,246,0.15); }
+    .emoji-opt.selected { border-color: var(--primary); background: rgba(157,127,234,0.15); }
 
     /* COLOR PICKER */
     .color-opts { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -328,11 +328,11 @@
     .chat-filter-tabs { display: flex; gap: 4px; }
     .cft { font-size: 11.5px; font-weight: 500; padding: 4px 10px; border-radius: 99px; cursor: pointer; color: var(--text-muted); transition: all var(--t); white-space: nowrap; }
     .cft:hover { color: var(--text); background: var(--surface-3); }
-    .cft.active { background: rgba(139,92,246,0.15); color: var(--primary); }
+    .cft.active { background: rgba(157,127,234,0.15); color: var(--primary); }
     .chat-conv-list { flex: 1; overflow-y: auto; }
     .chat-conv-item { display: flex; gap: 11px; padding: 12px 14px; cursor: pointer; transition: background var(--t); border-bottom: 1px solid var(--border-light); position: relative; }
     .chat-conv-item:hover { background: var(--surface-2); }
-    .chat-conv-item.active-conv { background: linear-gradient(135deg,rgba(139,92,246,0.12),rgba(236,72,153,0.06)); border-left: 2px solid var(--primary); }
+    .chat-conv-item.active-conv { background: linear-gradient(135deg,rgba(157,127,234,0.12),rgba(200,115,140,0.06)); border-left: 2px solid var(--primary); }
     .chat-conv-item.unread-conv .ci-name { font-weight: 700; }
     .ci-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; position: relative; }
     .ci-lang { position: absolute; bottom: -1px; right: -1px; font-size: 10px; width: 15px; height: 15px; background: var(--surface); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
@@ -344,13 +344,13 @@
     .ci-unread-dot { position: absolute; top: 14px; right: 12px; width: 7px; height: 7px; background: var(--primary); border-radius: 50%; }
     .chat-right { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
     .chat-right-header { padding: 14px 20px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 12px; flex-shrink: 0; background: var(--surface); }
-    .chat-messages { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; background: linear-gradient(180deg,rgba(139,92,246,0.02),transparent); }
+    .chat-messages { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; background: linear-gradient(180deg,rgba(157,127,234,0.02),transparent); }
     .msg-out { display: flex; justify-content: flex-end; }
-    .msg-out .mbubble { background: linear-gradient(135deg,#7C3AED,#8B5CF6); color: white; border-radius: 12px 2px 12px 12px; }
+    .msg-out .mbubble { background: linear-gradient(135deg,#7B5ED6,#9D7FEA); color: white; border-radius: 12px 2px 12px 12px; }
     .msg-in { display: flex; gap: 8px; align-items: flex-end; }
     .msg-in .mbubble { background: var(--surface-2); color: var(--text); border-radius: 2px 12px 12px 12px; }
     .msg-ai-indicator { display: flex; gap: 8px; align-items: flex-end; }
-    .msg-ai-indicator .mbubble { background: linear-gradient(135deg,rgba(139,92,246,0.2),rgba(236,72,153,0.12)); border: 1px solid rgba(139,92,246,0.2); color: var(--text); border-radius: 2px 12px 12px 12px; }
+    .msg-ai-indicator .mbubble { background: linear-gradient(135deg,rgba(157,127,234,0.2),rgba(200,115,140,0.12)); border: 1px solid rgba(157,127,234,0.2); color: var(--text); border-radius: 2px 12px 12px 12px; }
     .mbubble { padding: 9px 13px; font-size: 13px; line-height: 1.5; max-width: 72%; }
     .msg-bot-icon { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg,var(--primary),var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; color: white; font-weight: 700; }
     .msg-time { font-size: 10px; color: var(--text-muted); margin-top: 2px; padding: 0 2px; }
@@ -378,10 +378,10 @@
     .cal-time-label { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; }
     .cal-day-col { border-right: 1px solid var(--border-light); position: relative; cursor: crosshair; }
     .cal-day-col:last-child { border-right: none; }
-    .cal-hour-line { height: 56px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .cal-hour-line { height: 56px; border-bottom: 1px solid var(--border-light); }
     .cal-appt { position: absolute; left: 2px; right: 2px; border-radius: 6px; padding: 4px 6px; font-size: 11px; font-weight: 600; cursor: pointer; overflow: hidden; transition: filter var(--t); z-index: 1; }
-    .cal-appt:hover { filter: brightness(1.15); }
-    .cal-appt .ca-time { font-size: 10px; font-weight: 500; opacity: 0.8; }
+    .cal-appt:hover { filter: brightness(1.1); }
+    .cal-appt .ca-time { font-size: 10px; font-weight: 500; color: var(--text-muted); }
     .cal-appt .ca-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .view-btn { padding: 5px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 500; cursor: pointer; border: none; background: none; color: var(--text-muted); transition: all var(--t); }
     .view-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
@@ -420,14 +420,14 @@
     .client-status { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
     .cs-vip { background: rgba(245,158,11,0.15); color: var(--warning); }
     .cs-new { background: rgba(16,185,129,0.15); color: var(--success); }
-    .cs-regular { background: rgba(139,92,246,0.15); color: var(--primary); }
+    .cs-regular { background: rgba(157,127,234,0.15); color: var(--primary); }
     .cs-inactive { background: rgba(255,255,255,0.06); color: var(--text-muted); }
     .lang-flag-sm { font-size: 15px; }
 
     /* ===== KI-EINSTELLUNGEN ===== */
     .tone-opt { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-light); background: var(--surface-2); font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all var(--t); color: var(--text-muted); text-align: center; }
     .tone-opt:hover { border-color: var(--primary); color: var(--text); }
-    .tone-opt.active { border-color: var(--primary); background: rgba(139,92,246,0.15); color: var(--primary); }
+    .tone-opt.active { border-color: var(--primary); background: rgba(157,127,234,0.15); color: var(--primary); }
     .escalation-tag { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.15); font-size: 12.5px; color: var(--text); }
     @media (max-width: 900px) {
       #aiSettingsGrid { grid-template-columns: 1fr !important; }
@@ -436,7 +436,7 @@
 
     /* ===== BERICHTE ===== */
     .rev-bar-wrap { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 4px; }
-    .rev-bar { border-radius: 4px 4px 0 0; background: linear-gradient(180deg,var(--primary),rgba(139,92,246,0.4)); min-width: 14px; transition: opacity var(--t); cursor: pointer; }
+    .rev-bar { border-radius: 4px 4px 0 0; background: linear-gradient(180deg,var(--primary),rgba(157,127,234,0.4)); min-width: 14px; transition: opacity var(--t); cursor: pointer; }
     .rev-bar:hover { opacity: 0.8; }
     .rev-bar-label { font-size: 10px; color: var(--text-muted); white-space: nowrap; }
     .rev-bar-val { font-size: 10px; color: var(--text-muted); }
@@ -457,7 +457,7 @@
     .stab-content { display: none; } .stab-content.active { display: block; }
     .settings-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 900px) { .settings-grid-2 { grid-template-columns: 1fr; } }
-    .info-box { display: flex; gap: 10px; align-items: flex-start; background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.15); border-radius: 10px; padding: 12px 14px; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+    .info-box { display: flex; gap: 10px; align-items: flex-start; background: rgba(157,127,234,0.06); border: 1px solid rgba(157,127,234,0.15); border-radius: 10px; padding: 12px 14px; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
     .info-box svg { flex-shrink: 0; color: var(--primary); margin-top: 1px; }
 
     /* TOGGLE */
@@ -475,7 +475,7 @@
     .room-name-input::placeholder { color: var(--text-muted); }
     .room-services-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
     .room-svc-tag { font-size: 11px; padding: 3px 9px; border-radius: 99px; cursor: pointer; transition: all var(--t); border: 1px solid var(--border-light); background: var(--surface-3); color: var(--text-muted); }
-    .room-svc-tag.enabled { background: rgba(139,92,246,0.15); border-color: var(--primary); color: var(--primary); }
+    .room-svc-tag.enabled { background: rgba(157,127,234,0.15); border-color: var(--primary); color: var(--primary); }
 
     /* SERVICE CONFIG TABLE */
     .color-dot-btn { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); cursor: pointer; transition: transform var(--t); display: inline-block; }
@@ -511,7 +511,7 @@
     .wa-chip { font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 99px; background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3); color: #25D366; cursor: pointer; transition: all .15s; white-space: nowrap; }
     .wa-chip:hover { background: rgba(37,211,102,0.2); }
     .wa-msg-user { display: flex; justify-content: flex-end; }
-    .wa-msg-user .bubble { background: linear-gradient(135deg, #7C3AED, #8B5CF6); color: white; border-radius: 12px 0 12px 12px; padding: 10px 14px; max-width: 80%; font-size: 13px; line-height: 1.5; }
+    .wa-msg-user .bubble { background: linear-gradient(135deg, #7B5ED6, #9D7FEA); color: white; border-radius: 12px 0 12px 12px; padding: 10px 14px; max-width: 80%; font-size: 13px; line-height: 1.5; }
     .wa-msg-ai { display: flex; gap: 8px; align-items: flex-end; }
     .wa-msg-ai .bubble { background: var(--surface-2); color: var(--text); border-radius: 0 12px 12px 12px; padding: 10px 14px; max-width: 80%; font-size: 13px; line-height: 1.5; }
     .wa-msg-time { font-size: 10px; color: var(--text-muted); margin-top: 3px; padding: 0 4px; }
@@ -583,7 +583,7 @@
     .icon-btn.edit:hover { color: var(--primary); }
 
     /* Improved sidebar nav active state */
-    .nav-item.active { background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(236,72,153,0.08)) !important; border-color: rgba(139,92,246,0.3) !important; color: var(--text) !important; box-shadow: inset 0 0 0 1px rgba(139,92,246,0.15); }
+    .nav-item.active { background: linear-gradient(135deg, rgba(157,127,234,0.18), rgba(200,115,140,0.08)) !important; border-color: rgba(157,127,234,0.3) !important; color: var(--text) !important; box-shadow: inset 0 0 0 1px rgba(157,127,234,0.15); }
 
     /* Better topbar */
     .topbar { backdrop-filter: blur(12px); background: rgba(18,18,31,0.85) !important; }
@@ -659,16 +659,16 @@
     ═══════════════════════════════════════════════════════ */
     @media (min-width: 769px) {
       /* Sidebar hover enhancement */
-      .nav-item:hover { background: rgba(139,92,246,0.08); color: var(--text); border-color: rgba(139,92,246,0.15); }
+      .nav-item:hover { background: rgba(157,127,234,0.08); color: var(--text); border-color: rgba(157,127,234,0.15); }
 
       /* Better scroll styling */
       ::-webkit-scrollbar { width: 5px; height: 5px; }
       ::-webkit-scrollbar-track { background: transparent; }
-      ::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.25); border-radius: 99px; }
-      ::-webkit-scrollbar-thumb:hover { background: rgba(139,92,246,0.45); }
+      ::-webkit-scrollbar-thumb { background: rgba(157,127,234,0.25); border-radius: 99px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(157,127,234,0.45); }
 
       /* Subtle table row hover */
-      .client-table tr:hover td { background: rgba(139,92,246,0.04) !important; }
+      .client-table tr:hover td { background: rgba(157,127,234,0.04) !important; }
     }
 
     /* ═══════════════════════════════════════════════════════
@@ -701,16 +701,16 @@
 
     /* Sidebar — premium feel */
     .sidebar-logo {
-      background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(236,72,153,0.05));
-      border-bottom: 1px solid rgba(139,92,246,0.15);
+      background: linear-gradient(135deg, rgba(157,127,234,0.08), rgba(200,115,140,0.05));
+      border-bottom: 1px solid rgba(157,127,234,0.15);
       padding: 18px 20px;
     }
-    .logo-icon { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 16px rgba(139,92,246,0.4); }
+    .logo-icon { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 16px rgba(157,127,234,0.4); }
     .logo-text { font-size: 17px; letter-spacing: -0.3px; }
     .logo-badge {
-      background: linear-gradient(135deg, #8B5CF6, #EC4899);
+      background: linear-gradient(135deg, #9D7FEA, #C8738C);
       font-size: 8px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
-      box-shadow: 0 2px 8px rgba(139,92,246,0.4);
+      box-shadow: 0 2px 8px rgba(157,127,234,0.4);
     }
     .nav-section-label {
       font-size: 9.5px; letter-spacing: 1.2px;
@@ -724,17 +724,17 @@
       position: relative;
     }
     .nav-item.active {
-      background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(236,72,153,0.08));
-      border-color: rgba(139,92,246,0.25);
-      box-shadow: 0 2px 10px rgba(139,92,246,0.1), inset 0 0 0 1px rgba(139,92,246,0.15);
+      background: linear-gradient(135deg, rgba(157,127,234,0.18), rgba(200,115,140,0.08));
+      border-color: rgba(157,127,234,0.25);
+      box-shadow: 0 2px 10px rgba(157,127,234,0.1), inset 0 0 0 1px rgba(157,127,234,0.15);
     }
     .nav-item.active::before {
       content: '';
       position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-      width: 3px; height: 60%; background: linear-gradient(180deg, #8B5CF6, #EC4899);
+      width: 3px; height: 60%; background: linear-gradient(180deg, #9D7FEA, #C8738C);
       border-radius: 0 3px 3px 0;
     }
-    .nav-item:hover { background: rgba(139,92,246,0.07); }
+    .nav-item:hover { background: rgba(157,127,234,0.07); }
     .salon-selector { border-radius: 10px; border: 1px solid var(--border-light); }
     .salon-avatar { border-radius: 9px; width: 32px; height: 32px; }
 
@@ -750,10 +750,10 @@
       background: rgba(255,255,255,0.88);
       box-shadow: 0 1px 12px rgba(0,0,0,0.07);
     }
-    .search-box { border-radius: 10px; background: rgba(139,92,246,0.06); border-color: rgba(139,92,246,0.12); }
-    .search-box:focus-within { background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.35); box-shadow: 0 0 0 3px rgba(139,92,246,0.08); }
+    .search-box { border-radius: 10px; background: rgba(157,127,234,0.06); border-color: rgba(157,127,234,0.12); }
+    .search-box:focus-within { background: rgba(157,127,234,0.1); border-color: rgba(157,127,234,0.35); box-shadow: 0 0 0 3px rgba(157,127,234,0.08); }
     .topbar-btn { border-radius: 9px; }
-    .user-avatar { box-shadow: 0 0 0 2px rgba(139,92,246,0.3), 0 0 12px rgba(139,92,246,0.2); }
+    .user-avatar { box-shadow: 0 0 0 2px rgba(157,127,234,0.3), 0 0 12px rgba(157,127,234,0.2); }
 
     /* Status bar — refined */
     .status-bar {
@@ -778,8 +778,8 @@
       transform: translateY(-3px);
       box-shadow: 0 12px 32px rgba(0,0,0,0.25);
     }
-    .kpi-card.violet:hover { border-color: rgba(139,92,246,0.3); box-shadow: 0 12px 32px rgba(139,92,246,0.15); }
-    .kpi-card.pink:hover   { border-color: rgba(236,72,153,0.3);  box-shadow: 0 12px 32px rgba(236,72,153,0.12); }
+    .kpi-card.violet:hover { border-color: rgba(157,127,234,0.3); box-shadow: 0 12px 32px rgba(157,127,234,0.15); }
+    .kpi-card.pink:hover   { border-color: rgba(200,115,140,0.3);  box-shadow: 0 12px 32px rgba(200,115,140,0.12); }
     .kpi-card.green:hover  { border-color: rgba(16,185,129,0.3);  box-shadow: 0 12px 32px rgba(16,185,129,0.12); }
     .kpi-card.amber:hover  { border-color: rgba(245,158,11,0.3);  box-shadow: 0 12px 32px rgba(245,158,11,0.10); }
     .kpi-card::before { opacity: 0.35; width: 100px; height: 100px; top: -30px; right: -20px; }
@@ -788,8 +788,8 @@
       position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
       border-radius: 0 0 16px 16px;
     }
-    .kpi-card.violet::after { background: linear-gradient(90deg, transparent, rgba(139,92,246,0.4), transparent); }
-    .kpi-card.pink::after   { background: linear-gradient(90deg, transparent, rgba(236,72,153,0.3), transparent); }
+    .kpi-card.violet::after { background: linear-gradient(90deg, transparent, rgba(157,127,234,0.4), transparent); }
+    .kpi-card.pink::after   { background: linear-gradient(90deg, transparent, rgba(200,115,140,0.3), transparent); }
     .kpi-card.green::after  { background: linear-gradient(90deg, transparent, rgba(16,185,129,0.3), transparent); }
     .kpi-card.amber::after  { background: linear-gradient(90deg, transparent, rgba(245,158,11,0.25), transparent); }
     .kpi-value { font-size: 32px; font-weight: 800; letter-spacing: -1.5px; }
@@ -804,7 +804,7 @@
       box-shadow: 0 2px 12px rgba(0,0,0,0.12);
       transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .card:hover { border-color: rgba(139,92,246,0.15); box-shadow: 0 4px 20px rgba(0,0,0,0.18); }
+    .card:hover { border-color: rgba(157,127,234,0.15); box-shadow: 0 4px 20px rgba(0,0,0,0.18); }
     .card-header {
       padding: 14px 18px;
       background: linear-gradient(135deg, rgba(255,255,255,0.025), transparent);
@@ -816,11 +816,11 @@
     #overviewGreeting {
       margin-bottom: 20px;
       padding: 20px 24px;
-      background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(236,72,153,0.06));
-      border: 1px solid rgba(139,92,246,0.18);
+      background: linear-gradient(135deg, rgba(157,127,234,0.1), rgba(200,115,140,0.06));
+      border: 1px solid rgba(157,127,234,0.18);
       border-radius: 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      box-shadow: inset 0 1px 0 rgba(139,92,246,0.15);
+      box-shadow: inset 0 1px 0 rgba(157,127,234,0.15);
     }
     #overviewGreeting .greet-left h2 { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 3px; }
     #overviewGreeting .greet-left p  { font-size: 12.5px; color: var(--text-muted); }
@@ -833,23 +833,37 @@
 
     /* Buttons — refined */
     .btn { border-radius: 9px; letter-spacing: -0.1px; }
-    .btn-primary { box-shadow: 0 4px 16px rgba(139,92,246,0.3), inset 0 1px 0 rgba(255,255,255,0.15); }
-    .btn-primary:hover { box-shadow: 0 6px 22px rgba(139,92,246,0.45), inset 0 1px 0 rgba(255,255,255,0.15); }
+    .btn-primary { box-shadow: 0 4px 16px rgba(157,127,234,0.3), inset 0 1px 0 rgba(255,255,255,0.15); }
+    .btn-primary:hover { box-shadow: 0 6px 22px rgba(157,127,234,0.45), inset 0 1px 0 rgba(255,255,255,0.15); }
     .btn-ghost { border-color: rgba(255,255,255,0.08); }
 
     /* Modal — refined */
-    .modal { border-radius: 20px; border: 1px solid rgba(139,92,246,0.15); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
-    .modal-header { background: linear-gradient(135deg, rgba(139,92,246,0.06), transparent); }
+    .modal { border-radius: 20px; border: 1px solid rgba(157,127,234,0.15); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .modal-header { background: linear-gradient(135deg, rgba(157,127,234,0.06), transparent); }
 
     /* Page header h1 */
     .page-header-left h1 { font-size: 21px; font-weight: 750; letter-spacing: -0.5px; }
 
     /* form inputs */
-    .form-input:focus { box-shadow: 0 0 0 3px rgba(139,92,246,0.12); }
+    .form-input:focus { box-shadow: 0 0 0 3px rgba(157,127,234,0.12); }
 
     /* Fade-in for page content */
     .page.active { animation: pageIn 0.2s ease; }
     @keyframes pageIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+    /* Compact appointment status icon buttons */
+    .appt-status-btn{width:30px;height:30px;border-radius:8px;border:1px solid rgba(128,128,128,.25);background:var(--surface-2);color:var(--c,var(--text-muted));cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+    .appt-status-btn:hover{background:var(--surface-3,var(--surface-2));border-color:var(--c,var(--border));transform:scale(1.08)}
+
+    /* Toggle switch */
+    .toggle-switch{position:relative;display:inline-block;width:44px;height:24px;cursor:pointer}
+    .toggle-switch input{opacity:0;width:0;height:0}
+    .toggle-slider{position:absolute;inset:0;background:var(--border);border-radius:24px;transition:background .3s}
+    .toggle-slider::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .3s}
+    .toggle-switch input:checked+.toggle-slider{background:linear-gradient(135deg,var(--primary),#C8738C)}
+    .toggle-switch input:checked+.toggle-slider::before{transform:translateX(20px)}
+    .agent-card{transition:box-shadow .2s}
+    .agent-card:hover{box-shadow:0 4px 24px rgba(157,127,234,.12)}
 
   </style>
 </head>
@@ -859,7 +873,7 @@
 
 <!-- GLOBAL SEARCH OVERLAY -->
 <div id="globalSearchOverlay" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);align-items:flex-start;justify-content:center;padding-top:100px" onclick="if(event.target===this)closeSearch()">
-  <div style="width:min(600px,92vw);background:var(--surface);border:1px solid rgba(139,92,246,0.4);border-radius:16px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.6)">
+  <div style="width:min(600px,92vw);background:var(--surface);border:1px solid rgba(157,127,234,0.4);border-radius:16px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.6)">
     <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border-light)">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input id="globalSearchInput" type="text" placeholder="Kunden, Termine, Dienstleistungen suchen…" autocomplete="off" oninput="runGlobalSearch(this.value)" style="flex:1;background:none;border:none;outline:none;color:var(--text);font-size:15px">
@@ -1051,7 +1065,7 @@
         <label class="form-label" style="margin:0;flex:1">Bezahlt</label>
         <div class="tog" id="apptPaidToggle" data-on="false" onclick="toggleSetting(this)"><div class="tog-thumb"></div></div>
       </div>
-      <div id="recurringSection" style="margin-top:16px;padding:14px;background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.2);border-radius:10px">
+      <div id="recurringSection" style="margin-top:16px;padding:14px;background:rgba(157,127,234,0.06);border:1px solid rgba(157,127,234,0.2);border-radius:10px">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
           <label class="form-label" style="margin:0;flex:1;color:var(--primary);font-weight:600">Wiederholungsserie</label>
           <div class="tog" id="recurringToggle" data-on="false" onclick="toggleSetting(this);toggleRecurringFields()"><div class="tog-thumb"></div></div>
@@ -1086,17 +1100,27 @@
         </div>
       </div>
     </div>
-    <div class="modal-footer" style="flex-wrap:wrap;gap:6px">
-      <div id="apptDeleteBtn" style="margin-right:auto;display:none;display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btn-danger-ghost btn-sm" onclick="deleteApptFromModal()">Löschen</button>
-        <button class="btn btn-sm" id="apptConfirmBtn" style="background:rgba(16,185,129,.12);color:#10B981;border:1px solid rgba(16,185,129,.3);display:none" onclick="quickStatusAppt('confirmed')">✓ Bestätigen</button>
-        <button class="btn btn-sm" id="apptDoneBtn" style="background:rgba(16,185,129,.18);color:#10B981;border:1px solid rgba(16,185,129,.4);display:none;font-weight:700" onclick="quickStatusAppt('done')">✓ Erledigt</button>
-        <button class="btn btn-sm" id="apptNoShowBtn" style="background:rgba(245,158,11,.08);color:#F59E0B;border:1px solid rgba(245,158,11,.3);display:none" onclick="quickStatusAppt('no_show')" title="Kunde erschienen nicht">✗ No-Show</button>
-        <button class="btn btn-sm" id="apptCancelBtn" style="background:rgba(239,68,68,.08);color:#EF4444;border:1px solid rgba(239,68,68,.2);display:none" onclick="quickStatusAppt('cancelled')">✗ Stornieren</button>
+    <div class="modal-footer" style="gap:6px">
+      <div id="apptDeleteBtn" style="margin-right:auto;display:flex;gap:4px;align-items:center">
+        <button class="appt-status-btn" id="apptConfirmBtn" style="--c:#10B981;display:none" onclick="quickStatusAppt('confirmed')" title="Bestätigen">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <button class="appt-status-btn" id="apptDoneBtn" style="--c:#10B981;display:none" onclick="quickStatusAppt('done')" title="Erledigt / Wahrgenommen">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </button>
+        <button class="appt-status-btn" id="apptNoShowBtn" style="--c:#F59E0B;display:none" onclick="quickStatusAppt('no_show')" title="No-Show — Kunde nicht erschienen">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </button>
+        <button class="appt-status-btn" id="apptCancelBtn" style="--c:#EF4444;display:none" onclick="quickStatusAppt('cancelled')" title="Stornieren">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <button class="appt-status-btn" style="--c:#EF4444" onclick="deleteApptFromModal()" title="Termin löschen">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        </button>
       </div>
-      <button class="btn btn-ghost" onclick="closeModal('apptModal')">Abbrechen</button>
-      <button class="btn btn-primary" onclick="saveAppt()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('apptModal')">Abbrechen</button>
+      <button class="btn btn-primary btn-sm" onclick="saveAppt()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         Speichern
       </button>
     </div>
@@ -1242,8 +1266,8 @@
       <div class="form-group">
         <label class="form-label">Farbe</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap" id="staffColorPicker">
-          <div onclick="selectStaffColor('#8B5CF6')" style="width:28px;height:28px;border-radius:50%;background:#8B5CF6;cursor:pointer;border:2px solid white;transition:.15s" data-color="#8B5CF6"></div>
-          <div onclick="selectStaffColor('#EC4899')" style="width:28px;height:28px;border-radius:50%;background:#EC4899;cursor:pointer;border:2px solid transparent;transition:.15s" data-color="#EC4899"></div>
+          <div onclick="selectStaffColor('#9D7FEA')" style="width:28px;height:28px;border-radius:50%;background:#9D7FEA;cursor:pointer;border:2px solid white;transition:.15s" data-color="#9D7FEA"></div>
+          <div onclick="selectStaffColor('#C8738C')" style="width:28px;height:28px;border-radius:50%;background:#C8738C;cursor:pointer;border:2px solid transparent;transition:.15s" data-color="#C8738C"></div>
           <div onclick="selectStaffColor('#10B981')" style="width:28px;height:28px;border-radius:50%;background:#10B981;cursor:pointer;border:2px solid transparent;transition:.15s" data-color="#10B981"></div>
           <div onclick="selectStaffColor('#F59E0B')" style="width:28px;height:28px;border-radius:50%;background:#F59E0B;cursor:pointer;border:2px solid transparent;transition:.15s" data-color="#F59E0B"></div>
           <div onclick="selectStaffColor('#06B6D4')" style="width:28px;height:28px;border-radius:50%;background:#06B6D4;cursor:pointer;border:2px solid transparent;transition:.15s" data-color="#06B6D4"></div>
@@ -1317,7 +1341,7 @@
     </div>
     <div class="modal-footer" style="justify-content:space-between">
       <div style="display:flex;align-items:center;gap:8px">
-        <button class="btn btn-ghost btn-sm" id="adminDashBtn" onclick="window.location.href='admin.html'" style="display:none;color:var(--primary);border-color:rgba(139,92,246,.3)">
+        <button class="btn btn-ghost btn-sm" id="adminDashBtn" onclick="window.location.href='admin.html'" style="display:none;color:var(--primary);border-color:rgba(157,127,234,.3)">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           Admin-Dashboard
         </button>
@@ -1341,14 +1365,14 @@
       <svg class="logo-icon" viewBox="0 0 36 36" fill="none">
         <defs>
           <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#EC4899"/>
+            <stop offset="0%" stop-color="#B09AF0"/><stop offset="100%" stop-color="#C8738C"/>
           </linearGradient>
         </defs>
         <rect width="36" height="36" rx="10" fill="url(#lg1)" opacity="0.12"/>
         <rect width="36" height="36" rx="10" stroke="url(#lg1)" stroke-width="1.5" fill="none"/>
         <path d="M18 7L19.8 13.8L27 16L19.8 18.2L18 25L16.2 18.2L9 16L16.2 13.8L18 7Z" fill="url(#lg1)"/>
-        <circle cx="25" cy="25" r="2" fill="#EC4899" opacity="0.7"/>
-        <circle cx="11" cy="27" r="1.5" fill="#A78BFA" opacity="0.6"/>
+        <circle cx="25" cy="25" r="2" fill="#C8738C" opacity="0.7"/>
+        <circle cx="11" cy="27" r="1.5" fill="#B09AF0" opacity="0.6"/>
       </svg>
       <span class="logo-text">Abira</span>
       <span class="logo-badge">PRO</span>
@@ -1405,10 +1429,10 @@
         Broadcast
         <span class="nav-badge" style="background:var(--accent)" id="broadcastBadge" hidden>Neu</span>
       </a>
-      <a class="nav-item" href="javascript:void(0)" data-page="anfragen" onclick="navigateTo('anfragen');if(window.innerWidth<768)toggleSidebar()">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-        Anfragen
-        <span class="nav-badge" style="background:#EC4899" id="anfragenBadge" hidden>Neu</span>
+      <a class="nav-item" href="javascript:void(0)" data-page="agents" onclick="navigateTo('agents');if(window.innerWidth<768)toggleSidebar()">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="3"/><path d="M9 10h.01M15 10h.01"/></svg>
+        Agents
+        <span class="nav-badge" style="background:linear-gradient(135deg,#9D7FEA,#C8738C)" id="agentsBadge" hidden>KI</span>
       </a>
       <a class="nav-item" href="javascript:void(0)" data-page="einstellungen" onclick="navigateTo('einstellungen');if(window.innerWidth<768)toggleSidebar()">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
@@ -1484,20 +1508,20 @@
         <div class="kpi-grid">
           <div class="kpi-card violet">
             <div class="kpi-header"><span class="kpi-label">Heutige Gespräche</span><div class="kpi-icon violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div></div>
-            <div class="kpi-value" id="kpiConv">0</div>
-            <div class="kpi-change neutral" id="kpiConvSub">WhatsApp noch nicht verbunden</div>
+            <div class="kpi-value" id="kpiConv">—</div>
+            <div class="kpi-change neutral" id="kpiConvSub">Lade…</div>
             <div class="mini-chart"><div class="chart-bar" style="height:40%"></div><div class="chart-bar" style="height:60%"></div><div class="chart-bar" style="height:50%"></div><div class="chart-bar" style="height:80%"></div><div class="chart-bar" style="height:55%"></div><div class="chart-bar" style="height:70%"></div><div class="chart-bar" style="height:100%"></div></div>
           </div>
           <div class="kpi-card green">
             <div class="kpi-header"><span class="kpi-label">Termine heute</span><div class="kpi-icon green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div>
-            <div class="kpi-value" id="kpiTodayAppts">18</div>
-            <div class="kpi-change neutral" id="kpiTodayApptsSub">12 bestätigt · 6 ausstehend</div>
+            <div class="kpi-value" id="kpiTodayAppts">—</div>
+            <div class="kpi-change neutral" id="kpiTodayApptsSub">Lade…</div>
             <div class="mini-chart"><div class="chart-bar pink" style="height:50%"></div><div class="chart-bar pink" style="height:70%"></div><div class="chart-bar pink" style="height:90%"></div><div class="chart-bar pink" style="height:65%"></div><div class="chart-bar pink" style="height:80%"></div><div class="chart-bar pink" style="height:55%"></div><div class="chart-bar pink" style="height:75%"></div></div>
           </div>
           <div class="kpi-card pink">
             <div class="kpi-header"><span class="kpi-label">Monatseinnahmen</span><div class="kpi-icon pink"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div></div>
-            <div class="kpi-value" id="kpiMonthRev">€4.830</div>
-            <div class="kpi-change up" id="kpiMonthRevSub"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+€340 durch KI-Upselling</div>
+            <div class="kpi-value" id="kpiMonthRev">—</div>
+            <div class="kpi-change neutral" id="kpiMonthRevSub">Lade…</div>
             <div class="mini-chart"><div class="chart-bar" style="height:35%"></div><div class="chart-bar" style="height:55%"></div><div class="chart-bar" style="height:48%"></div><div class="chart-bar" style="height:72%"></div><div class="chart-bar" style="height:60%"></div><div class="chart-bar" style="height:85%"></div><div class="chart-bar" style="height:95%"></div></div>
           </div>
           <div class="kpi-card amber">
@@ -1646,6 +1670,21 @@
           </div>
         </div>
         <div class="kpi-grid" style="margin-bottom:20px" id="clientKpis"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;font-size:12px">
+          <div style="background:rgba(157,127,234,0.08);border:1px solid rgba(157,127,234,0.2);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:6px">
+            <span>🟣</span><span style="color:var(--text-muted)"><b style="color:var(--text)">Neukunde</b> — 1 Besuch</span>
+          </div>
+          <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:6px">
+            <span>🟢</span><span style="color:var(--text-muted)"><b style="color:var(--text)">Stammkunde</b> — ab 3 Besuche</span>
+          </div>
+          <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:6px">
+            <span>⭐</span><span style="color:var(--text-muted)"><b style="color:var(--text)">VIP</b> — 10+ Besuche <i>oder</i> €500+ Ausgaben</span>
+          </div>
+          <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:6px">
+            <span>⭐</span><span style="color:var(--text-muted)"><b style="color:var(--text)">Punkte</b> — +10 pro Termin · einlösbar via Treueprogramm</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="navigateTo('einstellungen')" style="font-size:11px;padding:6px 10px">Schwellen anpassen →</button>
+        </div>
         <div class="card">
           <div class="card-header">
             <div class="card-title">
@@ -1702,6 +1741,9 @@
           </button>
         </div>
 
+        <!-- AI Preview — what the AI currently reads from cloud -->
+        <div id="aiPreviewBox" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:18px;line-height:1.8"></div>
+
         <!-- Mode Selector -->
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px">
           <div id="modeCard-off" onclick="selectAiMode('off')" style="cursor:pointer;padding:18px 20px;border-radius:12px;border:2px solid var(--border);background:var(--surface);display:flex;gap:14px;align-items:flex-start;transition:all .2s">
@@ -1722,8 +1764,8 @@
               <div style="font-size:12px;color:var(--text-muted);margin-top:3px">Vordefinierte Fragen & Antworten. Schnell, präzise, keine KI-Kosten.</div>
             </div>
           </div>
-          <div id="modeCard-ai" onclick="selectAiMode('ai')" style="cursor:pointer;padding:18px 20px;border-radius:12px;border:2px solid var(--primary);background:rgba(139,92,246,.06);display:flex;gap:14px;align-items:flex-start;transition:all .2s">
-            <div style="width:42px;height:42px;border-radius:10px;background:rgba(139,92,246,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <div id="modeCard-ai" onclick="selectAiMode('ai')" style="cursor:pointer;padding:18px 20px;border-radius:12px;border:2px solid var(--primary);background:rgba(157,127,234,.06);display:flex;gap:14px;align-items:flex-start;transition:all .2s">
+            <div style="width:42px;height:42px;border-radius:10px;background:rgba(157,127,234,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2z"/><path d="M8 12h8M12 8v8"/></svg>
             </div>
             <div>
@@ -2129,7 +2171,7 @@
         </div>
 
         <!-- BOOKING LINK BANNER -->
-        <div style="background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(236,72,153,0.1));border:1px solid rgba(139,92,246,0.3);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="background:linear-gradient(135deg,rgba(157,127,234,0.15),rgba(200,115,140,0.1));border:1px solid rgba(157,127,234,0.3);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
           <div style="flex:1;min-width:200px">
             <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">🔗 Ihr persönlicher Buchungslink</div>
             <div style="font-size:12px;color:var(--text-muted)">Teilen Sie diesen Link mit Ihren Kunden — sie buchen direkt online.</div>
@@ -2553,7 +2595,7 @@
         </div>
 
         <!-- Upload progress -->
-        <div id="contractUploadStatus" style="display:none;margin-bottom:16px;padding:12px 16px;background:rgba(139,92,246,.1);border:1px solid var(--primary);border-radius:10px;font-size:13px;color:var(--primary)">
+        <div id="contractUploadStatus" style="display:none;margin-bottom:16px;padding:12px 16px;background:rgba(157,127,234,.1);border:1px solid var(--primary);border-radius:10px;font-size:13px;color:var(--primary)">
           Wird hochgeladen…
         </div>
 
@@ -2694,6 +2736,30 @@ Ihr Team von [Salon Name]"></textarea>
       </div>
 
       <!-- ===== MITARBEITER ===== -->
+      <!-- ===== AGENTS PAGE ===== -->
+      <div class="page" id="page-agents">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>KI-Agents</h1>
+            <p>Automatische Assistenten, die rund um die Uhr für Ihre Kunden arbeiten.</p>
+          </div>
+        </div>
+
+        <div id="agentsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:4px"></div>
+
+        <div class="card" style="margin-top:24px">
+          <div class="card-header">
+            <div class="card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              Agent-Aktivität
+            </div>
+          </div>
+          <div id="agentsLog" style="font-size:12.5px;color:var(--text-muted);padding:4px 0">
+            <div style="text-align:center;padding:20px;opacity:.6">Noch keine Aktivität</div>
+          </div>
+        </div>
+      </div>
+
       <div class="page" id="page-staff">
         <div class="page-header">
           <div class="page-header-left"><h1>Mitarbeiter</h1><p>Team verwalten – Schichten, Spezialisierungen und Online-Buchbarkeit.</p></div>
@@ -2738,7 +2804,7 @@ Ihr Team von [Salon Name]"></textarea>
 
 <script>
 // ===== CRITICAL NAV FUNCTIONS — standalone so syntax errors in main script don't break nav =====
-var PAGE_TITLES_NAV = { overview:'Übersicht', preisliste:'Preisliste', conversations:'Gespräche', appointments:'Termine', clients:'Kunden', ai:'KI-Einstellungen', reports:'Berichte', whatsapp:'WhatsApp-KI einrichten', einstellungen:'Einstellungen', staff:'Mitarbeiter', vertraege:'Verträge', nachrichten:'Nachrichten' };
+var PAGE_TITLES_NAV = { overview:'Übersicht', preisliste:'Preisliste', conversations:'Gespräche', appointments:'Termine', clients:'Kunden', ai:'KI-Einstellungen', reports:'Berichte', whatsapp:'WhatsApp-KI einrichten', einstellungen:'Einstellungen', staff:'Mitarbeiter', vertraege:'Verträge', nachrichten:'Nachrichten', agents:'KI-Agents' };
 function navigateTo(page) {
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   var target = document.getElementById('page-' + page);
@@ -2770,6 +2836,7 @@ function navigateTo(page) {
     }
     if (page === 'ai' && typeof renderAiSettingsFields === 'function') renderAiSettingsFields();
     if (page === 'staff' && typeof renderStaffPage === 'function') renderStaffPage();
+    if (page === 'agents' && typeof renderAgentsPage === 'function') renderAgentsPage();
     if (page === 'vertraege') loadContracts();
     if (page === 'broadcast') { loadBroadcastStats(); renderBroadcastHistory(); }
   } catch(e) {}
@@ -2816,10 +2883,10 @@ function toggleSidebar() {
 
 // ===== STATE =====
 const EMOJIS = ['💇‍♀️','💅','✨','🌿','💆‍♀️','🦵','💋','👁️','🌸','💎','🔥','⚡','🪄','🩺','💊','🧴','🌙','☀️','🎀','🏆'];
-const COLORS = ['#8B5CF6','#EC4899','#10B981','#F59E0B','#06B6D4','#EF4444','#6366F1','#F97316','#14B8A6','#A855F7'];
+const COLORS = ['#9D7FEA','#C8738C','#10B981','#F59E0B','#06B6D4','#EF4444','#6366F1','#F97316','#14B8A6','#A855F7'];
 
 let selectedEmoji = '✨';
-let selectedColor = '#8B5CF6';
+let selectedColor = '#9D7FEA';
 let deleteCallback = null;
 
 function getCategories() {
@@ -2834,13 +2901,13 @@ function saveCategories(cats) {
 }
 function getDefaultCategories() {
   return [
-    { id: 'cat_hair', name: 'Haarpflege', icon: '💇‍♀️', color: '#8B5CF6', expanded: true, services: [
+    { id: 'cat_hair', name: 'Haarpflege', icon: '💇‍♀️', color: '#9D7FEA', expanded: true, services: [
       { id: 's1', name: 'Haarschnitt Damen', priceMin: 35, priceMax: 55, duration: 45, desc: 'Waschen, Schneiden, Föhnen' },
       { id: 's2', name: 'Haarschnitt Herren', priceMin: 22, priceMax: 30, duration: 30, desc: '' },
       { id: 's3', name: 'Balayage / Sombre', priceMin: 120, priceMax: 180, duration: 180, desc: 'Modernes Farbverlauf-Technique' },
       { id: 's4', name: 'Pflegende Haarkur', priceMin: 15, priceMax: 25, duration: 20, desc: 'Intensivpflege als Add-on' },
     ]},
-    { id: 'cat_laser', name: 'Laser-Haarentfernung', icon: '⚡', color: '#EC4899', expanded: false, services: [
+    { id: 'cat_laser', name: 'Laser-Haarentfernung', icon: '⚡', color: '#C8738C', expanded: false, services: [
       { id: 's5', name: 'Laser Achseln', priceMin: 49, priceMax: 49, duration: 30, desc: '' },
       { id: 's6', name: 'Laser Bikini komplett', priceMin: 89, priceMax: 89, duration: 45, desc: '' },
       { id: 's7', name: 'Laser Beine komplett', priceMin: 99, priceMax: 129, duration: 60, desc: '' },
@@ -2874,14 +2941,14 @@ function _loadDemoSampleData() {
   const salonName = localStorage.getItem('wa_salon') || 'Ihr Studio';
   // Sample appointments
   const appts = [
-    { id:uid(), clientName:'Sara Al-Mansouri', serviceName:'Laser Achseln', serviceId:'s1', price:89, duration:45, status:'confirmed', color:'#8B5CF6', ...d(0,10,0), isNew:false, notes:'' },
-    { id:uid(), clientName:'Mia Schneider',    serviceName:'Balayage',        serviceId:'s5', price:120, duration:120, status:'confirmed', color:'#EC4899', ...d(0,13,0), isNew:false, notes:'' },
+    { id:uid(), clientName:'Sara Al-Mansouri', serviceName:'Laser Achseln', serviceId:'s1', price:89, duration:45, status:'confirmed', color:'#9D7FEA', ...d(0,10,0), isNew:false, notes:'' },
+    { id:uid(), clientName:'Mia Schneider',    serviceName:'Balayage',        serviceId:'s5', price:120, duration:120, status:'confirmed', color:'#C8738C', ...d(0,13,0), isNew:false, notes:'' },
     { id:uid(), clientName:'Fatma Yıldız',     serviceName:'Gesichtsbehandlung', serviceId:'s9', price:75, duration:60, status:'pending',   color:'#10B981', ...d(1,11,0), isNew:true, notes:'' },
-    { id:uid(), clientName:'Lena Koch',        serviceName:'Laser Beine',     serviceId:'s2', price:149, duration:60, status:'confirmed', color:'#8B5CF6', ...d(1,14,30), isNew:false, notes:'' },
+    { id:uid(), clientName:'Lena Koch',        serviceName:'Laser Beine',     serviceId:'s2', price:149, duration:60, status:'confirmed', color:'#9D7FEA', ...d(1,14,30), isNew:false, notes:'' },
     { id:uid(), clientName:'Anna Weber',       serviceName:'Wimpernverlängerung', serviceId:'s11', price:95, duration:90, status:'confirmed', color:'#F59E0B', ...d(2,10,0), isNew:false, notes:'' },
     { id:uid(), clientName:'Nour Khalil',      serviceName:'Laser Bikini',    serviceId:'s3', price:99, duration:45, status:'pending',   color:'#06B6D4', ...d(2,15,0), isNew:true, notes:'' },
     { id:uid(), clientName:'Julia Braun',      serviceName:'Augenbrauen',     serviceId:'s10', price:25, duration:30, status:'confirmed', color:'#10B981', ...d(3,9,30), isNew:false, notes:'' },
-    { id:uid(), clientName:'Sara Al-Mansouri', serviceName:'Laser Achseln Follow-up', serviceId:'s1', price:69, duration:30, status:'confirmed', color:'#8B5CF6', ...d(4,11,0), isNew:false, notes:'' },
+    { id:uid(), clientName:'Sara Al-Mansouri', serviceName:'Laser Achseln Follow-up', serviceId:'s1', price:69, duration:30, status:'confirmed', color:'#9D7FEA', ...d(4,11,0), isNew:false, notes:'' },
   ];
   localStorage.setItem('gd_appointments', JSON.stringify(appts));
   // Sample clients
@@ -2958,7 +3025,7 @@ window.addEventListener('DOMContentLoaded', function() {
   // Admin preview banner
   if (_isPreview) {
     const banner = document.createElement('div');
-    banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#7C3AED,#EC4899);color:white;font-size:13px;font-weight:700;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px';
+    banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#7B5ED6,#C8738C);color:white;font-size:13px;font-weight:700;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px';
     banner.innerHTML = `<span>👁 Admin-Vorschau${_previewName ? ': ' + _previewName : ''} — Klient-Dashboard</span><button onclick="window.location.href='admin.html'" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:6px;color:white;padding:4px 14px;cursor:pointer;font-weight:700;font-size:12px">← Zurück zum Admin</button>`;
     document.body.prepend(banner);
     document.body.style.paddingTop = '38px';
@@ -3023,7 +3090,7 @@ function renderPreisliste() {
 
   document.getElementById('plSummary').innerHTML = `
     <div class="pl-summary-card">
-      <div class="pl-summary-icon" style="background:rgba(139,92,246,0.12)">📂</div>
+      <div class="pl-summary-icon" style="background:rgba(157,127,234,0.12)">📂</div>
       <div class="pl-summary-info"><div class="pl-summary-value">${cats.length}</div><div class="pl-summary-label">Kategorien</div></div>
     </div>
     <div class="pl-summary-card">
@@ -3031,7 +3098,7 @@ function renderPreisliste() {
       <div class="pl-summary-info"><div class="pl-summary-value">${totalSvcs}</div><div class="pl-summary-label">Dienstleistungen</div></div>
     </div>
     <div class="pl-summary-card">
-      <div class="pl-summary-icon" style="background:rgba(236,72,153,0.12)">💰</div>
+      <div class="pl-summary-icon" style="background:rgba(200,115,140,0.12)">💰</div>
       <div class="pl-summary-info"><div class="pl-summary-value">bis €${maxPrice}</div><div class="pl-summary-label">Höchstpreis</div></div>
     </div>
   `;
@@ -3205,7 +3272,7 @@ function openCategoryModal(catId) {
   document.getElementById('catModalTitle').textContent = catId ? 'Kategorie bearbeiten' : 'Neue Kategorie';
   document.getElementById('catName').value = '';
   selectedEmoji = '✨';
-  selectedColor = '#8B5CF6';
+  selectedColor = '#9D7FEA';
 
   if (catId) {
     const cats = getCategories();
@@ -3333,7 +3400,8 @@ function openVerlauf(clientId) {
   const seriesMap = {};
   appts.filter(a => a.seriesId).forEach(a => {
     if (!seriesMap[a.seriesId]) seriesMap[a.seriesId] = { name: a.serviceName, total: a.sessionTotal||'?', done: 0 };
-    if (a.status !== 'cancelled' && a.date <= today) seriesMap[a.seriesId].done++;
+    const isCompleted = ['done','wahrgenommen','no_show'].includes(a.status);
+    if (a.status !== 'cancelled' && (a.date <= today || isCompleted)) seriesMap[a.seriesId].done++;
   });
   const seriesSummary = Object.values(seriesMap).map(sg =>
     `<div class="verlauf-stat"><div class="verlauf-stat-val" style="font-size:15px">${sg.done}/${sg.total}</div><div class="verlauf-stat-lbl">Serie: ${escHtml(sg.name||'—')}</div></div>`
@@ -3354,7 +3422,7 @@ function openVerlauf(clientId) {
     const statusLabels = { confirmed:'Bestätigt', cancelled:'Storniert', pending:'Ausstehend', completed:'Abgeschlossen', done:'Erledigt', rescheduled:'Verschoben' };
     const statusCls    = { confirmed:'done', cancelled:'cancelled', pending:'pending', completed:'done', done:'done', rescheduled:'pending' };
     document.getElementById('verlaufBody').innerHTML = appts.map(a => {
-      const color = statusColors[a.status] || '#8B5CF6';
+      const color = statusColors[a.status] || '#9D7FEA';
       const lbl   = statusLabels[a.status] || a.status || '';
       const cls   = statusCls[a.status] || 'pending';
       const dateStr = a.date ? new Date(a.date).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}) : '—';
@@ -3527,7 +3595,8 @@ let _cloudEverLoaded = false;  // stays true once ANY load succeeds — used to 
 function _syncToCloud(updates) {
   const salonId = _gdSalonId();
   if (!salonId || salonId === 'demo-local') return;
-  if (!_cloudDataLoaded) return;
+  // Allow settings sync even before cloud data is fully loaded (opening hours, AI settings etc.)
+  if (!_cloudDataLoaded && !updates.settings) return;
 
   // Safety guards: refuse to push empty arrays that would wipe non-empty cloud data.
   // This only fires if stale localStorage slips through (e.g. race condition on new device).
@@ -4111,7 +4180,7 @@ function buildPriceListAr(cats) {
 }
 
 // ===== EINSTELLUNGEN =====
-const CAL_COLORS = ['#8B5CF6','#EC4899','#10B981','#F59E0B','#06B6D4','#EF4444','#6366F1','#F97316','#14B8A6','#A855F7','#84CC16','#0EA5E9'];
+const CAL_COLORS = ['#9D7FEA','#C8738C','#10B981','#F59E0B','#06B6D4','#EF4444','#6366F1','#F97316','#14B8A6','#A855F7','#84CC16','#0EA5E9'];
 const DAYS_DE = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const DAYS_EN = ['mon','tue','wed','thu','fri','sat','sun'];
 
@@ -4482,7 +4551,7 @@ function _renderNotifPanel() {
     const isNew = n.at > lastSeen;
     const ago = _timeAgo(n.at);
     const clickFn = n.page ? `_notifGoTo('${n.page}'${n.date ? `,'${n.date}'` : ''})` : 'toggleNotifPanel()';
-    return `<div onclick="${clickFn}" style="padding:10px 16px;display:flex;gap:10px;align-items:flex-start;cursor:${n.page ? 'pointer' : 'default'};background:${isNew ? 'rgba(139,92,246,.06)' : 'transparent'};border-bottom:1px solid var(--border-light)">
+    return `<div onclick="${clickFn}" style="padding:10px 16px;display:flex;gap:10px;align-items:flex-start;cursor:${n.page ? 'pointer' : 'default'};background:${isNew ? 'rgba(157,127,234,.06)' : 'transparent'};border-bottom:1px solid var(--border-light)">
       <div style="font-size:20px;flex-shrink:0;margin-top:1px">${n.icon}</div>
       <div style="flex:1;min-width:0">
         <div style="font-size:12.5px;font-weight:600;color:var(--text)">${escHtml(n.title)}</div>
@@ -4631,7 +4700,7 @@ function addTreatmentRule() {
   if (empty) empty.style.display = 'none';
   const form = document.createElement('div');
   form.id = 'newRuleForm';
-  form.style.cssText = 'background:rgba(139,92,246,.07);border:1.5px solid var(--primary);border-radius:10px;padding:14px;margin-bottom:8px';
+  form.style.cssText = 'background:rgba(157,127,234,.07);border:1.5px solid var(--primary);border-radius:10px;padding:14px;margin-bottom:8px';
   form.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;gap:10px">
@@ -4688,7 +4757,7 @@ function deleteTreatmentRule(index) {
 function getDefaultSettings() {
   const cats = getDefaultCategories();
   const sc = {};
-  const defColors = ['#8B5CF6','#EC4899','#10B981','#F59E0B','#06B6D4','#EF4444','#6366F1','#F97316','#14B8A6','#A855F7'];
+  const defColors = ['#9D7FEA','#C8738C','#10B981','#F59E0B','#06B6D4','#EF4444','#6366F1','#F97316','#14B8A6','#A855F7'];
   let ci = 0;
   cats.flatMap(c => c.services).forEach(svc => {
     sc[svc.id] = { duration: svc.duration||45, buffer: 10, maxPerDay: 8, maxParallel: 1, color: defColors[ci++ % defColors.length] };
@@ -5115,7 +5184,7 @@ function selectAiMode(mode) {
     if(agentPanel)  agentPanel.style.display  = 'none';
     if(aiGrid)      aiGrid.style.display      = 'none';
   } else {
-    if(aiCard){ aiCard.style.border='2px solid var(--primary)'; aiCard.style.background='rgba(139,92,246,.06)'; }
+    if(aiCard){ aiCard.style.border='2px solid var(--primary)'; aiCard.style.background='rgba(157,127,234,.06)'; }
     if(faqPanel)    faqPanel.style.display    = 'none';
     if(agentPanel)  agentPanel.style.display  = 'block';
     if(aiGrid)      aiGrid.style.display      = 'grid';
@@ -5252,9 +5321,35 @@ function generateOutOfHoursMsg() {
   showToast('Nachricht aus Öffnungszeiten generiert ✓', 'success');
 }
 
+async function loadAiPreview() {
+  const salonId = _gdSalonId();
+  if (!salonId || salonId === 'demo-local') return;
+  const el = document.getElementById('aiPreviewBox');
+  if (!el) return;
+  try {
+    const res = await authFetch(`${BACKEND}/salons/${salonId}/ai-preview`);
+    if (!res.ok) return;
+    const d = await res.json();
+    const openHtml = d.openDays.length
+      ? d.openDays.map(x => `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(16,185,129,.1);color:#10B981;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600">${x.day} ${x.from}–${x.to}</span>`).join(' ')
+      : '<span style="color:var(--text-muted);font-size:12px">Keine Öffnungszeiten konfiguriert</span>';
+    const svcHtml = d.services.length
+      ? d.services.map(s => `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(157,127,234,.1);color:var(--primary);border-radius:6px;padding:2px 8px;font-size:12px">${s.name} · ${s.duration}${s.maxParallel>1?' · '+s.maxParallel+'x parallel':''}</span>`).join(' ')
+      : '<span style="color:var(--text-muted);font-size:12px">Keine Dienstleistungen konfiguriert</span>';
+    el.innerHTML = `
+      <div style="font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Was die KI sieht</div>
+      <div style="margin-bottom:6px"><span style="font-size:12px;color:var(--text-muted);margin-right:6px">Öffnungszeiten:</span>${openHtml}</div>
+      <div><span style="font-size:12px;color:var(--text-muted);margin-right:6px">Dienstleistungen:</span>${svcHtml}</div>
+      ${d.customInstructions ? `<div style="margin-top:6px"><span style="font-size:12px;color:var(--text-muted)">Anweisungen:</span> <span style="font-size:12px">${d.customInstructions.slice(0,80)}${d.customInstructions.length>80?'…':''}</span></div>` : ''}
+    `;
+    el.style.display = 'block';
+  } catch(e) {}
+}
+
 function renderAiSettingsFields() {
   const s = JSON.parse(localStorage.getItem('gd_ai_settings') || '{}');
   const set = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; };
+  loadAiPreview();
   set('greetDe', s.greetDe);
   set('greetAr', s.greetAr);
   set('greetTr', s.greetTr);
@@ -5267,6 +5362,9 @@ function renderAiSettingsFields() {
   if (!savedMsg) setTimeout(generateOutOfHoursMsg, 50);
   set('escalationPhone', s.escalationPhone || '');
   set('aiName', s.name);
+  // Load custom instructions — check cloud settings first, then localStorage
+  const ciCloud = cloudSettings.customInstructions ?? s.customInstructions ?? '';
+  set('agentCustomInstructions', ciCloud);
   set('autoReminder1h', s.reminder1h ?? 24);
   set('autoReminder2h', s.reminder2h ?? 2);
   set('autoLaserFollowDays', s.laserFollowDays ?? 21);
@@ -5351,7 +5449,7 @@ async function saveAiSettings() {
     const reviewH = parseInt(document.getElementById('autoReviewH')?.value) || 24;
     const googleReviewLink = document.getElementById('googleReviewLink')?.value.trim() || '';
     const rebookDays = parseInt(document.getElementById('autoRebookDays')?.value) || 0;
-    const settings = { tone, name, greetDe, greetAr, greetTr, greetEn, outOfHours, escalationPhone, escalationKws, reminder1h, reminder2h, laserFollowDays, reviewH, googleReviewLink, rebookDays };
+    const settings = { tone, name, greetDe, greetAr, greetTr, greetEn, outOfHours, escalationPhone, escalationKws, reminder1h, reminder2h, laserFollowDays, reviewH, googleReviewLink, rebookDays, customInstructions };
     localStorage.setItem('gd_ai_settings', JSON.stringify(settings));
     // Sync timing + out-of-hours settings to cloud
     const s = getSettings();
@@ -5360,6 +5458,7 @@ async function saveAiSettings() {
     s.outOfHoursMsg = outOfHours;
     s.googleReviewLink = googleReviewLink;
     s.rebookDays = rebookDays;
+    s.customInstructions = customInstructions;
     _saveSettingsObj(s); _syncToCloud({ settings: s });
   }
 
@@ -5480,14 +5579,14 @@ function getDefaultAppointments() {
   mon.setDate(today.getDate() - (dow === 0 ? 6 : dow - 1));
   const d = (off) => { const dt = new Date(mon); dt.setDate(mon.getDate() + off); return localDate(dt); };
   return [
-    { id:'a1', clientName:'Sara Al-Mansouri', serviceId:'s5', serviceName:'Laser Achseln',         roomId:'r2', date:d(0), time:'10:00', duration:30,  status:'confirmed', isNew:false, price:49,  notes:'', color:'#EC4899' },
-    { id:'a2', clientName:'Mia Schneider',    serviceId:'s1', serviceName:'Haarschnitt Damen',     roomId:'r1', date:d(0), time:'11:00', duration:45,  status:'confirmed', isNew:false, price:45,  notes:'', color:'#8B5CF6' },
+    { id:'a1', clientName:'Sara Al-Mansouri', serviceId:'s5', serviceName:'Laser Achseln',         roomId:'r2', date:d(0), time:'10:00', duration:30,  status:'confirmed', isNew:false, price:49,  notes:'', color:'#C8738C' },
+    { id:'a2', clientName:'Mia Schneider',    serviceId:'s1', serviceName:'Haarschnitt Damen',     roomId:'r1', date:d(0), time:'11:00', duration:45,  status:'confirmed', isNew:false, price:45,  notes:'', color:'#9D7FEA' },
     { id:'a3', clientName:'Fatma Yıldız',     serviceId:'s11',serviceName:'Wimpernverlängerung',   roomId:'r1', date:d(1), time:'14:00', duration:90,  status:'pending',   isNew:true,  price:95,  notes:'Erstkunde', color:'#10B981' },
-    { id:'a4', clientName:'Anna Weber',       serviceId:'s3', serviceName:'Balayage / Sombre',     roomId:'r1', date:d(2), time:'10:00', duration:180, status:'confirmed', isNew:false, price:150, notes:'', color:'#8B5CF6' },
-    { id:'a5', clientName:'Lena Koch',        serviceId:'s6', serviceName:'Laser Bikini komplett', roomId:'r2', date:d(2), time:'11:00', duration:45,  status:'confirmed', isNew:false, price:89,  notes:'', color:'#EC4899' },
+    { id:'a4', clientName:'Anna Weber',       serviceId:'s3', serviceName:'Balayage / Sombre',     roomId:'r1', date:d(2), time:'10:00', duration:180, status:'confirmed', isNew:false, price:150, notes:'', color:'#9D7FEA' },
+    { id:'a5', clientName:'Lena Koch',        serviceId:'s6', serviceName:'Laser Bikini komplett', roomId:'r2', date:d(2), time:'11:00', duration:45,  status:'confirmed', isNew:false, price:89,  notes:'', color:'#C8738C' },
     { id:'a6', clientName:'Julia Braun',      serviceId:'s9', serviceName:'Gesichtsbehandlung',    roomId:'r1', date:d(3), time:'15:00', duration:60,  status:'confirmed', isNew:false, price:75,  notes:'', color:'#10B981' },
     { id:'a7', clientName:'Maria Santos',     serviceId:'s10',serviceName:'Augenbrauen-Styling',   roomId:'r1', date:d(4), time:'09:00', duration:30,  status:'pending',   isNew:true,  price:25,  notes:'', color:'#10B981' },
-    { id:'a8', clientName:'Sara Al-Mansouri', serviceId:'s6', serviceName:'Laser Bikini komplett', roomId:'r2', date:d(4), time:'11:30', duration:45,  status:'confirmed', isNew:false, price:89,  notes:'', color:'#EC4899' },
+    { id:'a8', clientName:'Sara Al-Mansouri', serviceId:'s6', serviceName:'Laser Bikini komplett', roomId:'r2', date:d(4), time:'11:30', duration:45,  status:'confirmed', isNew:false, price:89,  notes:'', color:'#C8738C' },
   ];
 }
 
@@ -5565,7 +5664,7 @@ function renderCalWeek(weekStart) {
   days.forEach((d,i) => {
     const isToday = d.getTime() === today.getTime();
     const ds = localDate(d);
-    const dayCount = appts.filter(a => a.date === ds && a.status !== 'cancelled').length;
+    const dayCount = appts.filter(a => a.date === ds && a.status !== 'cancelled' && a.status !== 'rescheduled').length;
     const pct = Math.min(Math.round(dayCount / maxDaySlots * 100), 100);
     const barColor = pct >= 80 ? 'var(--danger)' : pct >= 50 ? 'var(--warning)' : 'var(--success)';
     const capLabel = dayCount > 0 ? `<div style="font-size:9px;color:var(--text-muted);margin-top:4px;display:flex;align-items:center;gap:4px"><div style="flex:1;height:3px;background:var(--surface-3);border-radius:99px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${barColor};border-radius:99px;transition:width .3s"></div></div><span>${dayCount}</span></div>` : '';
@@ -5581,7 +5680,7 @@ function renderCalWeek(weekStart) {
 
   days.forEach(d => {
     const dateStr = localDate(d);
-    const dayAppts = appts.filter(a => a.date === dateStr);
+    const dayAppts = appts.filter(a => a.date === dateStr && a.status !== 'cancelled' && a.status !== 'rescheduled');
     body += `<div class="cal-day-col" style="position:relative" data-date="${dateStr}" onclick="calColClick(event,'${dateStr}')">`;
     for (let h = CAL_START_H; h <= CAL_END_H; h++) body += `<div class="cal-hour-line" data-h="${h}"></div>`;
 
@@ -5610,14 +5709,14 @@ function renderCalWeek(weekStart) {
       if (topMin < 0 || topMin >= (CAL_END_H - CAL_START_H) * 60) return;
       const top = (topMin / 60) * ROW_H;
       const height = Math.max(((appt.duration || 45) / 60) * ROW_H, 24);
-      const color = appt.color || sc[appt.serviceId]?.color || '#8B5CF6';
+      const color = appt.color || sc[appt.serviceId]?.color || '#9D7FEA';
       const cancelled = appt.status === 'cancelled';
       const done = appt.status === 'done';
       const colW = totalCols > 1 ? `width:calc(${100/totalCols}% - 3px);left:calc(${col*100/totalCols}%);` : '';
       const paidDot = appt.paid ? `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10B981;margin-left:3px;flex-shrink:0" title="Bezahlt"></span>` : '';
       const pendingIcon = appt.status==='pending' ? `<span style="font-size:9px;background:rgba(245,158,11,.25);color:#F59E0B;border-radius:3px;padding:1px 3px;margin-left:2px">?</span>` : '';
       const doneIcon = done ? `<span style="font-size:9px;background:rgba(107,114,128,.25);color:#9ca3af;border-radius:3px;padding:1px 4px;margin-left:2px">✓</span>` : '';
-      body += `<div class="cal-appt" style="top:${top}px;height:${height}px;${colW}background:${done?'rgba(107,114,128,.08)':color+'22'};border-left:3px solid ${done?'#6b7280':color};color:${done?'#9ca3af':color};${cancelled?'opacity:.45;':''}" onclick="openApptView('${appt.id}')" title="${escHtml(appt.clientName)} — ${escHtml(appt.serviceName)}${done?' (Erledigt)':''}">
+      body += `<div class="cal-appt" style="top:${top}px;height:${height}px;${colW}background:${done?'rgba(107,114,128,.06)':color+'15'};border-left:3px solid ${done?'#6b7280':color};${cancelled?'opacity:.4;':''}" onclick="openApptView('${appt.id}')" title="${escHtml(appt.clientName)} — ${escHtml(appt.serviceName)}${done?' (Erledigt)':''}">
         <div class="ca-time" style="display:flex;align-items:center;gap:2px">${appt.time}${pendingIcon}${doneIcon}${paidDot}</div>
         <div class="ca-name" style="color:${done?'var(--text-muted)':'var(--text)'}">${escHtml(appt.clientName)}</div>
         ${height > 46 ? `<div style="font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(appt.serviceName)}${appt.sessionNum?` · ${appt.sessionNum}/${appt.sessionTotal}`:''}</div>` : ''}
@@ -5641,12 +5740,12 @@ function renderCalList(weekStart) {
   for (let i = 0; i < 7; i++) {
     const d = new Date(weekStart); d.setDate(weekStart.getDate()+i);
     const dateStr = localDate(d);
-    const da = appts.filter(a=>a.date===dateStr).sort((a,b)=>a.time.localeCompare(b.time));
+    const da = appts.filter(a=>a.date===dateStr && a.status !== 'cancelled' && a.status !== 'rescheduled').sort((a,b)=>a.time.localeCompare(b.time));
     if (!da.length) continue; found = true;
     const isToday = d.getTime() === today.getTime();
     html += `<div style="padding:10px 20px;background:var(--surface-2);border-bottom:1px solid var(--border-light);font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px">${DAY_FULL[i]}, ${d.toLocaleDateString('de-DE',{day:'numeric',month:'long'})}${isToday?' <span style="color:var(--primary)">· Heute</span>':''}</div>`;
     da.forEach(appt => {
-      const c = appt.color || '#8B5CF6';
+      const c = appt.color || '#9D7FEA';
       html += `<div class="cal-list-card" onclick="openApptView('${appt.id}')">
         <div style="width:50px;text-align:center;flex-shrink:0"><div style="font-size:14px;font-weight:700;color:var(--text)">${appt.time}</div><div style="font-size:10px;color:var(--text-muted)">${formatDuration(appt.duration)}</div></div>
         <div style="width:4px;height:40px;border-radius:99px;background:${c};flex-shrink:0"></div>
@@ -5690,7 +5789,7 @@ function getAvailableSlots(dateStr, serviceId, isNewClient) {
   const rooms = (s.rooms||[]).filter(r => r.services.includes(serviceId));
 
   // existing appointments that day (not cancelled)
-  const existing = getAppointments().filter(a => a.date===dateStr && a.status!=='cancelled');
+  const existing = getAppointments().filter(a => a.date===dateStr && a.status!=='cancelled' && a.status!=='rescheduled');
   const svcCount = existing.filter(a=>a.serviceId===serviceId).length;
   if (svcCount >= maxPerDay) return { slots:[], reason:`Max. ${maxPerDay} Termine pro Tag für diesen Service bereits erreicht.` };
 
@@ -5912,22 +6011,49 @@ function saveAppt() {
     }
     showToast('Termin aktualisiert.','success');
   } else if (isRecurring) {
-    const baseDate = new Date(dateStr + 'T12:00:00');
-    for (let i = 0; i < recurCount; i++) {
-      const d = new Date(baseDate); d.setDate(d.getDate() + i * recurWeeks * 7);
-      appts.push({ id:uid(), clientName, clientPhone, serviceId:svcId, serviceName:svc?.name||'', roomId, date:localDate(d), time, duration, status:'confirmed', isNew, paid:false, price, notes: i===0?notes:`Sitzung ${i+1} von ${recurCount}${notes?'\n'+notes:''}`, color, seriesId, sessionNum:i+1, sessionTotal:recurCount });
+    // Only book the FIRST session — client chooses their own time for the rest via WA reminder
+    appts.push({ id:uid(), clientName, clientPhone, serviceId:svcId, serviceName:svc?.name||'', roomId, date:dateStr, time, duration, status:'confirmed', isNew, paid:false, price, notes, color, seriesId, sessionNum:1, sessionTotal:recurCount, recurWeeks });
+    // Send WA message reminding client to book the remaining sessions themselves
+    if (clientPhone) {
+      const salonName = localStorage.getItem('gd_salon_name') || 'Ihr Studio';
+      const dateFormatted = new Date(dateStr+'T12:00:00').toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit'});
+      const msg = `Hallo ${clientName}! 👋\n\nIhr 1. Termin für *${svc?.name||'Ihre Behandlung'}* am *${dateFormatted} um ${time} Uhr* ist gebucht ✓\n\nFür die weiteren ${recurCount-1} Sitzungen (alle ${recurWeeks} Woche${recurWeeks===1?'':'n'}) schreiben Sie uns einfach hier — wir finden gemeinsam den passenden Termin für Sie. 😊\n\n*${salonName}*`;
+      const salonId = _gdSalonId();
+      if (salonId && _isLiveSalon()) {
+        authFetch(BACKEND+'/salons/'+salonId+'/notify', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ to: clientPhone, message: msg }) }).catch(()=>{});
+      }
     }
-    showToast(`${recurCount} Termine (Serie) erstellt! 📅`,'success');
+    showToast(`Sitzung 1 gebucht — WA-Erinnerung gesendet für die ${recurCount-1} weiteren Termine 📅`,'success');
   } else {
-    appts.push({ id:uid(), clientName, clientPhone, serviceId:svcId, serviceName:svc?.name||'', roomId, date:dateStr, time, duration, status:'confirmed', isNew, paid, price, notes, color });
-    showToast('Termin gespeichert! 🎉','success');
+    // Auto-detect session number: count previous non-cancelled appointments for same client + service
+    const prevAppts = clientPhone
+      ? appts.filter(a => a.clientPhone === clientPhone && a.serviceId === svcId && a.status !== 'cancelled')
+      : appts.filter(a => a.clientName === clientName && a.serviceId === svcId && a.status !== 'cancelled');
+    const autoSessionNum = prevAppts.length + 1;
+    // Try to inherit seriesId from the most recent appointment for this service (links the chain)
+    const lastInSeries = [...prevAppts].sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time))[0];
+    const inheritedSeriesId = lastInSeries?.seriesId;
+    const inheritedTotal = lastInSeries?.sessionTotal;
+    const sessionExtra = autoSessionNum > 1
+      ? { sessionNum: autoSessionNum, seriesId: inheritedSeriesId, sessionTotal: inheritedTotal }
+      : {};
+    appts.push({ id:uid(), clientName, clientPhone, serviceId:svcId, serviceName:svc?.name||'', roomId, date:dateStr, time, duration, status:'confirmed', isNew, paid, price, notes, color, ...sessionExtra });
+    if (autoSessionNum > 1) {
+      showToast(`Sitzung ${autoSessionNum}${inheritedTotal ? ' von '+inheritedTotal : ''} für ${clientName} gespeichert! 🎉`,'success');
+    } else {
+      showToast('Termin gespeichert! 🎉','success');
+    }
   }
   saveAppointments(appts);
   // Update client lastVisit + spent
   _syncClientStats(clientName);
   // Send WA booking confirmation if enabled
   if (!editId && getSettings().toggles?.autoConfirmWA && clientPhone) {
-    _sendBookingConfirmationWA({ clientName, clientPhone, serviceName: svc?.name||'', date: dateStr, time, duration, price, seriesId, sessionNum: isRecurring?1:undefined, sessionTotal: isRecurring?recurCount:undefined });
+    const prevForWA = clientPhone
+      ? appts.filter(a => a.clientPhone === clientPhone && a.serviceId === svcId && a.status !== 'cancelled')
+      : [];
+    const snForWA = isRecurring ? 1 : (prevForWA.length > 0 ? prevForWA.length : undefined);
+    _sendBookingConfirmationWA({ clientName, clientPhone, serviceName: svc?.name||'', date: dateStr, time, duration, price, seriesId, sessionNum: snForWA, sessionTotal: isRecurring ? recurCount : undefined });
   }
   closeModal('apptModal');
   renderCalendar();
@@ -6168,7 +6294,7 @@ function renderClients(filter, lang) {
       : `<span style="font-size:11px;color:var(--text-muted)">—</span>`;
     return `<tr>
       <td><div class="ct-avatar" style="background:${bg}">${init}</div></td>
-      <td><div style="font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:5px">${escHtml(c.name)}${c.birthday&&c.birthday.slice(5)===localDate(new Date()).slice(5)?'<span title="Geburtstag heute">🎂</span>':''}</div>${c.notes?`<div style="font-size:11px;color:var(--text-muted)">${escHtml(c.notes)}</div>`:''}${appts.find(a=>a.isNew)?'<div style="font-size:10px;color:var(--success)">Neukunden-Schutz aktiv</div>':''}${(()=>{const td=localDate(new Date());const sg={};appts.filter(a=>a.seriesId).forEach(a=>{if(!sg[a.seriesId])sg[a.seriesId]={name:a.serviceName,total:a.sessionTotal||'?',done:0};if(a.status!=='cancelled'&&a.date<=td)sg[a.seriesId].done++;});return Object.values(sg).map(g=>`<div style="font-size:10px;color:var(--info)">Serie: ${escHtml(g.name||'—')} · ${g.done}/${g.total} Sitzungen</div>`).join('');})()}</td>
+      <td><div style="font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:5px">${escHtml(c.name)}${c.birthday&&c.birthday.slice(5)===localDate(new Date()).slice(5)?'<span title="Geburtstag heute">🎂</span>':''}</div>${c.notes?`<div style="font-size:11px;color:var(--text-muted)">${escHtml(c.notes)}</div>`:''}${appts.find(a=>a.isNew)?'<div style="font-size:10px;color:var(--success)">Neukunden-Schutz aktiv</div>':''}${(()=>{const td=localDate(new Date());const sg={};appts.filter(a=>a.seriesId).forEach(a=>{if(!sg[a.seriesId])sg[a.seriesId]={name:a.serviceName,total:a.sessionTotal||'?',done:0};const _comp=['done','wahrgenommen','no_show'].includes(a.status);if(a.status!=='cancelled'&&(a.date<=td||_comp))sg[a.seriesId].done++;});return Object.values(sg).map(g=>`<div style="font-size:10px;color:var(--info)">Serie: ${escHtml(g.name||'—')} · ${g.done}/${g.total} Sitzungen</div>`).join('');})()}</td>
       <td style="color:var(--text-muted)">${escHtml(c.phone||'—')}</td>
       <td class="lang-flag-sm">${langFlags[c.lang]||''}</td>
       <td style="color:var(--text-muted)">${c.lastVisit||'—'}</td>
@@ -6243,20 +6369,19 @@ function renderReports() {
   const msPerDay = 86400000;
 
   // Current period: [now-period, now]
-  const filtered = appts.filter(a => {
+  const inPeriod = appts.filter(a => {
     const diff = (now - new Date(a.date+'T12:00:00')) / msPerDay;
-    return diff >= 0 && diff <= period && a.status !== 'cancelled';
+    return diff >= 0 && diff <= period;
   });
+  const filtered = inPeriod.filter(a => a.status !== 'cancelled' && a.status !== 'no_show');
   // Previous period: [now-2*period, now-period]
   const prevFiltered = appts.filter(a => {
     const diff = (now - new Date(a.date+'T12:00:00')) / msPerDay;
-    return diff > period && diff <= period * 2 && a.status !== 'cancelled';
+    return diff > period && diff <= period * 2 && a.status !== 'cancelled' && a.status !== 'no_show';
   });
-  // Cancelled in period (for no-show rate)
-  const cancelled = appts.filter(a => {
-    const diff = (now - new Date(a.date+'T12:00:00')) / msPerDay;
-    return diff >= 0 && diff <= period && a.status === 'cancelled';
-  });
+  // Cancelled + no-show in period
+  const cancelled = inPeriod.filter(a => a.status === 'cancelled');
+  const noShows   = inPeriod.filter(a => a.status === 'no_show');
 
   const totalRev = filtered.reduce((s,a)=>s+(a.price||0),0);
   const prevRev  = prevFiltered.reduce((s,a)=>s+(a.price||0),0);
@@ -6264,8 +6389,9 @@ function renderReports() {
   const prevBook = prevFiltered.length;
   const avgVal   = bookings ? Math.round(totalRev/bookings) : 0;
   const clients  = getClients();
-  const noShowRate = (bookings + cancelled.length) > 0
-    ? Math.round((cancelled.length / (bookings + cancelled.length)) * 100) : 0;
+  const totalAttempted = bookings + cancelled.length + noShows.length;
+  const noShowRate = totalAttempted > 0
+    ? Math.round(((cancelled.length + noShows.length) / totalAttempted) * 100) : 0;
 
   function pctChange(curr, prev) {
     if (!prev) return null;
@@ -6292,7 +6418,7 @@ function renderReports() {
   if (kpiEl) kpiEl.innerHTML = `
     <div class="kpi-card violet"><div class="kpi-header"><span class="kpi-label">Umsatz (Periode)</span><div class="kpi-icon violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div></div><div class="kpi-value">€${totalRev.toLocaleString('de-DE')}</div>${changeBadge(totalRev, prevRev, '€')}</div>
     <div class="kpi-card green"><div class="kpi-header"><span class="kpi-label">Buchungen</span><div class="kpi-icon green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div><div class="kpi-value">${bookings}</div>${changeBadge(bookings, prevBook)}</div>
-    <div class="kpi-card pink"><div class="kpi-header"><span class="kpi-label">Storno-/No-Show-Rate</span><div class="kpi-icon pink"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div></div><div class="kpi-value" style="color:${noShowRate>20?'var(--danger)':noShowRate>10?'var(--warning)':'var(--success)'}">${noShowRate}%</div><div class="kpi-change neutral">${cancelled.length} Stornierungen (${period} Tage)</div></div>
+    <div class="kpi-card pink"><div class="kpi-header"><span class="kpi-label">Storno- &amp; No-Show-Rate</span><div class="kpi-icon pink"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div></div><div class="kpi-value" style="color:${noShowRate>20?'var(--danger)':noShowRate>10?'var(--warning)':'var(--success)'}">${noShowRate}%</div><div class="kpi-change neutral">${cancelled.length} Storniert · ${noShows.length} No-Show</div></div>
     <div class="kpi-card amber"><div class="kpi-header"><span class="kpi-label">Neukunden</span><div class="kpi-icon amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/><line x1="20" y1="8" x2="20" y2="14"/></svg></div></div><div class="kpi-value">${newInPeriod || filtered.filter(a=>a.isNew).length}</div><div class="kpi-change neutral">von ${clients.length} Kunden gesamt</div></div>
   `;
 
@@ -6312,7 +6438,7 @@ function renderReports() {
       labels.push(i===0 ? 'Heute' : d.toLocaleDateString('de-DE',{day:'numeric',month:'numeric'}));
     }
     const maxVal = Math.max(...vals, ...prevVals, 1);
-    chartEl.innerHTML = vals.map((v,i) => `<div class="rev-bar-wrap" title="${labels[i]}: €${v} (Vorzeitraum: €${prevVals[i]})"><div class="rev-bar-val" style="font-size:10px;color:var(--text-muted)">${v?'€'+v:''}</div><div style="display:flex;align-items:flex-end;gap:1px;flex:1"><div class="rev-bar" style="height:${Math.max((v/maxVal)*120,4)}px;flex:1"></div><div style="height:${Math.max((prevVals[i]/maxVal)*120,2)}px;flex:1;background:rgba(139,92,246,0.2);border-radius:3px 3px 0 0"></div></div></div>`).join('');
+    chartEl.innerHTML = vals.map((v,i) => `<div class="rev-bar-wrap" title="${labels[i]}: €${v} (Vorzeitraum: €${prevVals[i]})"><div class="rev-bar-val" style="font-size:10px;color:var(--text-muted)">${v?'€'+v:''}</div><div style="display:flex;align-items:flex-end;gap:1px;flex:1"><div class="rev-bar" style="height:${Math.max((v/maxVal)*120,4)}px;flex:1"></div><div style="height:${Math.max((prevVals[i]/maxVal)*120,2)}px;flex:1;background:rgba(157,127,234,0.2);border-radius:3px 3px 0 0"></div></div></div>`).join('');
     labelEl.innerHTML = labels.map(l=>`<div class="rev-bar-label" style="flex:1;text-align:center">${l}</div>`).join('');
   }
 
@@ -6653,6 +6779,35 @@ function renderOverviewAppointments() {
   const noShows = allAppts.filter(a=>a.status==='cancelled' && a.date<=today).length;
   if (noShowCard) noShowCard.textContent = totalDone ? (Math.round(noShows/totalDone*100)+'%') : '0%';
 
+  // Update Heutige Gespräche KPI — live salons fetch from backend, demo uses local
+  const kpiConvEl = document.getElementById('kpiConv');
+  const kpiConvSub = document.getElementById('kpiConvSub');
+  const user = JSON.parse(localStorage.getItem('gd_user')||'{}');
+  if (!_isLiveSalon() || user.accountType === 'demo') {
+    // Demo counter already handled by the interval above — do nothing here
+  } else {
+    // Live salon: fetch today's stats from backend
+    const salonId = _gdSalonId();
+    authFetch(`${BACKEND}/salons/${salonId}/stats/today`)
+      .then(r => r.ok ? r.json() : null)
+      .then(stats => {
+        if (!stats) return;
+        if (kpiConvEl) kpiConvEl.textContent = stats.todayConversations;
+        if (kpiConvSub) {
+          if (stats.todayConversations === 0) {
+            kpiConvSub.className = 'kpi-change neutral';
+            kpiConvSub.textContent = 'Noch keine Gespräche heute';
+          } else {
+            kpiConvSub.className = 'kpi-change up';
+            kpiConvSub.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>${stats.todayAiReplies} KI-Antworten gesendet`;
+          }
+        }
+      })
+      .catch(() => {
+        if (kpiConvEl) kpiConvEl.textContent = '—';
+      });
+  }
+
   // Nav badge: Termine (upcoming this week including today)
   const weekEnd = new Date(now); weekEnd.setDate(now.getDate()+6);
   const weekEndStr = localDate(weekEnd);
@@ -6660,11 +6815,17 @@ function renderOverviewAppointments() {
   const nbAppts = document.getElementById('navBadgeAppts');
   if (nbAppts) { if(upcomingCount>0){nbAppts.textContent=upcomingCount;nbAppts.style.display='';}else{nbAppts.style.display='none';} }
 
-  // Nav badge: Gespräche (unread, only demo)
+  // Nav badge: Gespräche (unread for both demo and live)
   const nbConv = document.getElementById('navBadgeConv');
   if (nbConv) {
     const user = JSON.parse(localStorage.getItem('gd_user')||'{}');
-    const unread = user.accountType==='demo' ? CONV_DATA.filter(c=>c.unread).length : 0;
+    let unread = 0;
+    if (user.accountType === 'demo') {
+      unread = CONV_DATA.filter(c=>c.unread).length;
+    } else {
+      // Live: count conversations with new messages since last seen
+      unread = _liveUnreadCount();
+    }
     if(unread>0){nbConv.textContent=unread;nbConv.style.display='';}else{nbConv.style.display='none';}
   }
 
@@ -6695,7 +6856,7 @@ function renderOverviewAppointments() {
     });
     const sorted = Object.entries(svcCount).sort((a,b) => b[1]-a[1]).slice(0, 5);
     const maxVal = sorted[0]?.[1] || 1;
-    const grads = ['linear-gradient(90deg,#8B5CF6,#A78BFA)','linear-gradient(90deg,#EC4899,#F9A8D4)','linear-gradient(90deg,#06B6D4,#67E8F9)','linear-gradient(90deg,#10B981,#6EE7B7)','linear-gradient(90deg,#F59E0B,#FCD34D)'];
+    const grads = ['linear-gradient(90deg,#9D7FEA,#B09AF0)','linear-gradient(90deg,#C8738C,#F9A8D4)','linear-gradient(90deg,#06B6D4,#67E8F9)','linear-gradient(90deg,#10B981,#6EE7B7)','linear-gradient(90deg,#F59E0B,#FCD34D)'];
     topSvcEl.innerHTML = sorted.length ? sorted.map(([name, count], i) => {
       const pct = Math.round((count / maxVal) * 100);
       return `<div style="padding:8px 16px">
@@ -6743,7 +6904,7 @@ function renderOverviewAppointments() {
     } else {
       const todayMD = (today.slice(5)); // MM-DD
       const recent = [...allCl].sort((a,b)=>(b.lastVisit||'').localeCompare(a.lastVisit||'')).slice(0,4);
-      const colors=['linear-gradient(135deg,#8B5CF6,#EC4899)','linear-gradient(135deg,#06B6D4,#8B5CF6)','linear-gradient(135deg,#10B981,#06B6D4)','linear-gradient(135deg,#F59E0B,#EC4899)'];
+      const colors=['linear-gradient(135deg,#9D7FEA,#C8738C)','linear-gradient(135deg,#06B6D4,#9D7FEA)','linear-gradient(135deg,#10B981,#06B6D4)','linear-gradient(135deg,#F59E0B,#C8738C)'];
       clEl.innerHTML = recent.map((c,i)=>{
         const isBday = c.birthday && c.birthday.slice(5) === todayMD;
         return `<div style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border-light);cursor:pointer" onclick="navigateTo('clients')">
@@ -6762,7 +6923,7 @@ function renderOverviewAppointments() {
       // Birthday alert banner for today
       const bdayToday = allCl.filter(c => c.birthday && c.birthday.slice(5) === todayMD);
       if (bdayToday.length) {
-        clEl.insertAdjacentHTML('afterbegin', `<div style="margin:8px 12px;padding:8px 12px;background:rgba(236,72,153,0.1);border:1px solid rgba(236,72,153,0.25);border-radius:8px;font-size:12.5px;color:var(--accent);display:flex;align-items:center;gap:8px">
+        clEl.insertAdjacentHTML('afterbegin', `<div style="margin:8px 12px;padding:8px 12px;background:rgba(200,115,140,0.1);border:1px solid rgba(200,115,140,0.25);border-radius:8px;font-size:12.5px;color:var(--accent);display:flex;align-items:center;gap:8px">
           <span style="font-size:18px">🎂</span>
           <span><strong>${bdayToday.map(c=>c.name.split(' ')[0]).join(', ')}</strong> ${bdayToday.length===1?'hat':'haben'} heute Geburtstag!</span>
         </div>`);
@@ -6873,26 +7034,49 @@ function renderConversations() {
     });
 }
 
+// ── Unread tracking for live salons ──────────────────────────
+function _liveSeenKey() { return 'gd_conv_seen_' + (_gdSalonId()||'x'); }
+function _getLiveSeen() { try { return JSON.parse(localStorage.getItem(_liveSeenKey())||'{}'); } catch(e){ return {}; } }
+function _markLiveSeen(phone) {
+  const m = _getLiveSeen(); m[phone] = new Date().toISOString();
+  try { localStorage.setItem(_liveSeenKey(), JSON.stringify(m)); } catch(e){}
+}
+function _liveUnreadCount() {
+  if (!_liveConvData || !_liveConvData.length) return 0;
+  const seen = _getLiveSeen();
+  return _liveConvData.filter(function(c) {
+    if (_liveConvStatus(c.phone) === 'resolved') return false;
+    if (c.lastRole !== 'user') return false; // only count when last msg is from client
+    const seenAt = seen[c.phone];
+    if (!seenAt) return true; // never opened → unread
+    return c.lastTime && new Date(c.lastTime) > new Date(seenAt);
+  }).length;
+}
+
 function _startConvPoll(salonId) {
   if (_liveConvPollTimer) clearInterval(_liveConvPollTimer);
   _liveConvPollTimer = setInterval(function() {
-    if (window._currentPage !== 'conversations') return;
     authFetch(BACKEND + '/salons/' + salonId + '/conversations')
       .then(function(r){ return r.json(); })
       .then(function(data) {
         if (!Array.isArray(data)) return;
-        const newData = data;
-        // Check if there are new messages (compare lastTime of active phone or total count)
         const prevActive = _liveConvData.find(function(c){ return c.phone === _liveActivePhone; });
-        const newActive  = newData.find(function(c){ return c.phone === _liveActivePhone; });
-        _liveConvData = newData;
+        const newActive  = data.find(function(c){ return c.phone === _liveActivePhone; });
+        _liveConvData = data;
         _renderLiveConvList();
-        // If active conversation has new messages → reload it silently
+        // Update nav badge for new messages
+        const nbConv = document.getElementById('navBadgeConv');
+        if (nbConv && window._currentPage !== 'conversations') {
+          const cnt = _liveUnreadCount();
+          if (cnt > 0) { nbConv.textContent = cnt; nbConv.style.display = ''; }
+          else { nbConv.style.display = 'none'; }
+        }
+        // If active conversation has new messages → reload it
         if (_liveActivePhone && newActive && prevActive && newActive.lastTime !== prevActive.lastTime) {
           _openLiveConv(_liveActivePhone);
         }
       }).catch(function(){});
-  }, 4000); // poll every 4 seconds
+  }, 4000);
 }
 
 function _renderLiveConvList() {
@@ -6939,11 +7123,12 @@ function _renderLiveConvList() {
 
 function _openLiveConv(phone) {
   _liveActivePhone = phone;
+  _markLiveSeen(phone); // mark as read for unread badge
   _renderLiveConvList();
   const right = document.getElementById('chatRight');
   const msgs = document.getElementById('chatMessages');
   const hdr  = document.getElementById('chatHeader');
-  if (right) right.style.display = '';
+  if (right) right.style.display = 'flex';
   if (msgs) msgs.innerHTML = '<div style="padding:16px;text-align:center;color:var(--text-muted);font-size:13px">Lade…</div>';
 
   // Update header with phone + action buttons
@@ -7241,7 +7426,7 @@ function renderWaStatus() {
           Unser Team richtet Ihren WhatsApp-KI-Assistenten für Sie ein.<br>
           Sobald alles aktiv ist, erscheint hier Ihr Verbindungsstatus.
         </div>
-        <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:8px;padding:12px;font-size:12px;color:var(--text-muted)">
+        <div style="background:rgba(157,127,234,0.08);border:1px solid rgba(157,127,234,0.2);border-radius:8px;padding:12px;font-size:12px;color:var(--text-muted)">
           Bei Fragen wenden Sie sich an Ihr Abira-Team.
         </div>
       </div>`;
@@ -7501,7 +7686,7 @@ function runGlobalSearch(q) {
 }
 function _gsHighlight() {
   document.querySelectorAll('.gs-item').forEach((el,i) => {
-    el.style.background = i === _searchIdx ? 'rgba(139,92,246,0.15)' : '';
+    el.style.background = i === _searchIdx ? 'rgba(157,127,234,0.15)' : '';
   });
 }
 document.addEventListener('keydown', e => {
@@ -7557,11 +7742,11 @@ function printWeekPlan() {
     const d = new Date(ws); d.setDate(ws.getDate()+i);
     const ds = localDate(d);
     const da = appts.filter(a => a.date === ds && a.status !== 'cancelled').sort((a,b)=>a.time.localeCompare(b.time));
-    rows += `<tr style="background:${i%2===0?'#f8f7ff':'#fff'}"><td style="padding:10px 14px;font-weight:600;color:#4B3FA5;border-right:2px solid #e5e5f0;min-width:110px">${DAY_NAMES_FULL[i]}<br><small style="font-weight:400;color:#888">${d.toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</small></td><td style="padding:10px 14px">${da.length ? da.map(a=>`<div style="margin-bottom:6px;padding:6px 10px;background:rgba(139,92,246,.07);border-left:3px solid #8B5CF6;border-radius:4px"><strong>${a.time}</strong> · ${a.clientName} <span style="color:#888">— ${a.serviceName}</span> <span style="float:right;color:#10B981;font-weight:600">€${a.price||0}${a.paid?' ✓':''}</span></div>`).join('') : '<span style="color:#bbb;font-size:12px">Keine Termine</span>'}</td></tr>`;
+    rows += `<tr style="background:${i%2===0?'#f8f7ff':'#fff'}"><td style="padding:10px 14px;font-weight:600;color:#4B3FA5;border-right:2px solid #e5e5f0;min-width:110px">${DAY_NAMES_FULL[i]}<br><small style="font-weight:400;color:#888">${d.toLocaleDateString('de-DE',{day:'numeric',month:'short'})}</small></td><td style="padding:10px 14px">${da.length ? da.map(a=>`<div style="margin-bottom:6px;padding:6px 10px;background:rgba(157,127,234,.07);border-left:3px solid #9D7FEA;border-radius:4px"><strong>${a.time}</strong> · ${a.clientName} <span style="color:#888">— ${a.serviceName}</span> <span style="float:right;color:#10B981;font-weight:600">€${a.price||0}${a.paid?' ✓':''}</span></div>`).join('') : '<span style="color:#bbb;font-size:12px">Keine Termine</span>'}</td></tr>`;
   }
   const win = window.open('','_blank');
-  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Abira Wochenplan</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#1a1a2e;max-width:800px;margin:0 auto}h1{color:#8B5CF6;margin-bottom:4px}p{color:#888;margin-bottom:20px}table{width:100%;border-collapse:collapse;border:1px solid #e5e5f0;border-radius:8px;overflow:hidden}@media print{button{display:none!important}}</style></head><body>
-    <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h1>Abira Wochenplan</h1><p>${user.salon||'Ihr Studio'} · ${fmt(ws)} – ${fmt(we)}</p></div><button onclick="window.print()" style="background:#8B5CF6;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px">🖨 Drucken</button></div>
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Abira Wochenplan</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#1a1a2e;max-width:800px;margin:0 auto}h1{color:#9D7FEA;margin-bottom:4px}p{color:#888;margin-bottom:20px}table{width:100%;border-collapse:collapse;border:1px solid #e5e5f0;border-radius:8px;overflow:hidden}@media print{button{display:none!important}}</style></head><body>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h1>Abira Wochenplan</h1><p>${user.salon||'Ihr Studio'} · ${fmt(ws)} – ${fmt(we)}</p></div><button onclick="window.print()" style="background:#9D7FEA;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px">🖨 Drucken</button></div>
     <table>${rows}</table></body></html>`);
   win.document.close();
 }
@@ -7636,12 +7821,12 @@ function promptWaitlistBook(id) {
   // Inject CSS
   const style = document.createElement('style');
   style.textContent = `
-    #supportChatBtn{position:fixed;bottom:24px;right:24px;z-index:8000;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#7C3AED);border:none;cursor:pointer;box-shadow:0 4px 20px rgba(139,92,246,.5);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+    #supportChatBtn{position:fixed;bottom:24px;right:24px;z-index:8000;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#7B5ED6);border:none;cursor:pointer;box-shadow:0 4px 20px rgba(157,127,234,.5);display:flex;align-items:center;justify-content:center;transition:transform .2s}
     #supportChatBtn:hover{transform:scale(1.1)}
     #supportChatBtn .sup-badge{position:absolute;top:-3px;right:-3px;width:18px;height:18px;background:#EF4444;border-radius:50%;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
     #supportChatBox{position:fixed;bottom:86px;right:24px;z-index:8000;width:320px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;max-height:420px}
     #supportChatBox.open{display:flex}
-    .sup-header{background:linear-gradient(135deg,var(--primary),#7C3AED);padding:14px 16px;display:flex;align-items:center;gap:10px}
+    .sup-header{background:linear-gradient(135deg,var(--primary),#7B5ED6);padding:14px 16px;display:flex;align-items:center;gap:10px}
     .sup-header-info{flex:1}
     .sup-header-name{font-size:14px;font-weight:700;color:#fff}
     .sup-header-status{font-size:11px;color:rgba(255,255,255,.75)}
@@ -7649,7 +7834,7 @@ function promptWaitlistBook(id) {
     .sup-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
     .sup-msg{max-width:80%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.5}
     .sup-msg.in{background:var(--surface-2);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
-    .sup-msg.out{background:linear-gradient(135deg,var(--primary),#7C3AED);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+    .sup-msg.out{background:linear-gradient(135deg,var(--primary),#7B5ED6);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
     .sup-input-area{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px}
     .sup-input{flex:1;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text);font-size:13px;outline:none;font-family:inherit}
     .sup-send{background:var(--primary);border:none;border-radius:8px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -7771,6 +7956,170 @@ async function sendSupportMsg() {
   } catch(e) {}
 }
 
+// ===== KI-AGENTS =====
+const AGENT_DEFS = [
+  {
+    id: 'reminder',
+    icon: '⏰',
+    name: 'Termin-Erinnerung',
+    desc: 'Sendet automatisch eine WhatsApp-Erinnerung vor jedem Termin.',
+    defaultTemplate: 'Hallo {name}! 👋 Erinnerung an Ihren Termin morgen um {time} Uhr bei {salon}. Bis dann! 💜',
+    configFields: [
+      { key: 'hours', label: 'Stunden vorher', type: 'number', default: 24, min: 1, max: 72 }
+    ]
+  },
+  {
+    id: 'welcome',
+    icon: '👋',
+    name: 'Willkommens-Nachricht',
+    desc: 'Begrüßt neue Kunden automatisch mit einer persönlichen WhatsApp-Nachricht.',
+    defaultTemplate: 'Hallo {name}! 🌸 Willkommen bei {salon}! Wir freuen uns, Sie als neuen Kunden zu begrüßen. Bei Fragen sind wir immer für Sie da. 💜',
+    configFields: []
+  },
+  {
+    id: 'followup',
+    icon: '⭐',
+    name: 'Nachfass-Agent',
+    desc: 'Fragt nach dem Termin automatisch nach dem Feedback des Kunden.',
+    defaultTemplate: 'Hallo {name}! 😊 Wie war Ihr Besuch bei uns? Wir hoffen, es hat Ihnen gefallen! Wir freuen uns auf Ihren nächsten Besuch. 💜',
+    configFields: [
+      { key: 'hours', label: 'Stunden nach Termin', type: 'number', default: 2, min: 1, max: 48 }
+    ]
+  },
+  {
+    id: 'reengagement',
+    icon: '💌',
+    name: 'Reaktivierungs-Agent',
+    desc: 'Meldet sich bei Kunden, die längere Zeit nicht da waren.',
+    defaultTemplate: 'Hallo {name}! 🌷 Wir vermissen Sie bei {salon}! Kommen Sie uns wieder besuchen — wir freuen uns auf Sie. 💜',
+    configFields: [
+      { key: 'days', label: 'Inaktiv seit (Tage)', type: 'number', default: 30, min: 7, max: 180 }
+    ]
+  }
+];
+
+function getAgentsConfig() {
+  try { return JSON.parse(localStorage.getItem('gd_agents_cfg') || '{}'); } catch(e) { return {}; }
+}
+function saveAgentsConfig(cfg) {
+  localStorage.setItem('gd_agents_cfg', JSON.stringify(cfg));
+  if (_isLiveSalon()) {
+    const salonId = _gdSalonId();
+    if (salonId) authFetch(BACKEND + '/salons/' + salonId + '/agents', {
+      method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(cfg)
+    }).catch(() => {});
+  }
+}
+
+function renderAgentsPage() {
+  const grid = document.getElementById('agentsGrid');
+  if (!grid) return;
+  const cfg = getAgentsConfig();
+  grid.innerHTML = AGENT_DEFS.map(a => {
+    const ac = cfg[a.id] || {};
+    const isOn = !!ac.active;
+    const fields = a.configFields.map(f => `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+        <label style="font-size:12.5px;color:var(--text-muted)">${f.label}</label>
+        <input type="${f.type}" value="${ac[f.key] ?? f.default}" min="${f.min ?? ''}" max="${f.max ?? ''}"
+          style="width:72px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text);font-size:13px;text-align:center"
+          onchange="updateAgentField('${a.id}','${f.key}',this.value)">
+      </div>`).join('');
+    const stats = ac.stats || {};
+    return `<div class="card agent-card" id="agentCard_${a.id}">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="font-size:28px;width:48px;height:48px;background:${isOn ? 'linear-gradient(135deg,rgba(157,127,234,.2),rgba(200,115,140,.1))' : 'var(--surface-2)'};border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid ${isOn ? 'rgba(157,127,234,.3)' : 'var(--border)'};transition:all .3s">${a.icon}</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text)">${a.name}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">${a.desc}</div>
+          </div>
+        </div>
+        <label class="toggle-switch" style="flex-shrink:0">
+          <input type="checkbox" ${isOn ? 'checked' : ''} onchange="toggleAgent('${a.id}',this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      ${isOn ? `
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+        <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Nachrichtenvorlage</div>
+        <textarea rows="3" style="width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-size:12.5px;resize:vertical;font-family:inherit;box-sizing:border-box"
+          onchange="updateAgentField('${a.id}','template',this.value)">${ac.template || a.defaultTemplate}</textarea>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Variablen: {name} {salon} {time} {date}</div>
+        ${fields}
+        <div style="display:flex;gap:12px;margin-top:12px">
+          <div style="flex:1;text-align:center;background:var(--surface-2);border-radius:8px;padding:8px">
+            <div style="font-size:18px;font-weight:700;color:var(--primary)">${stats.sent || 0}</div>
+            <div style="font-size:11px;color:var(--text-muted)">Nachrichten</div>
+          </div>
+          <div style="flex:1;text-align:center;background:var(--surface-2);border-radius:8px;padding:8px">
+            <div style="font-size:11px;font-weight:600;color:var(--text)">${stats.lastRun ? new Date(stats.lastRun).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '—'}</div>
+            <div style="font-size:11px;color:var(--text-muted)">Letzter Lauf</div>
+          </div>
+        </div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+
+  // Load stats from backend for live salons
+  if (_isLiveSalon()) {
+    const salonId = _gdSalonId();
+    if (salonId) authFetch(BACKEND + '/salons/' + salonId + '/agents')
+      .then(r => r.json())
+      .then(data => {
+        if (data && typeof data === 'object') {
+          const merged = Object.assign({}, cfg, data);
+          localStorage.setItem('gd_agents_cfg', JSON.stringify(merged));
+          renderAgentsPage();
+        }
+      }).catch(() => {});
+  }
+
+  // Activity log
+  const logEl = document.getElementById('agentsLog');
+  if (logEl) {
+    const log = JSON.parse(localStorage.getItem('gd_agents_log') || '[]').slice(-20).reverse();
+    if (!log.length) {
+      logEl.innerHTML = '<div style="text-align:center;padding:20px;opacity:.6">Noch keine Aktivität</div>';
+    } else {
+      logEl.innerHTML = '<div style="display:flex;flex-direction:column;gap:6px">' +
+        log.map(e => `<div style="display:flex;gap:10px;align-items:center;padding:7px 10px;background:var(--surface-2);border-radius:8px">
+          <span>${e.icon}</span>
+          <span style="flex:1;color:var(--text)">${e.msg}</span>
+          <span style="color:var(--text-muted);white-space:nowrap">${new Date(e.ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</span>
+        </div>`).join('') + '</div>';
+    }
+  }
+}
+
+function toggleAgent(id, on) {
+  const cfg = getAgentsConfig();
+  if (!cfg[id]) cfg[id] = {};
+  cfg[id].active = on;
+  if (on && !cfg[id].template) {
+    const def = AGENT_DEFS.find(a => a.id === id);
+    if (def) cfg[id].template = def.defaultTemplate;
+    def?.configFields.forEach(f => { if (!cfg[id][f.key]) cfg[id][f.key] = f.default; });
+  }
+  saveAgentsConfig(cfg);
+  renderAgentsPage();
+  showToast(on ? 'Agent aktiviert ✓' : 'Agent deaktiviert', on ? 'success' : 'info');
+}
+
+function updateAgentField(id, key, val) {
+  const cfg = getAgentsConfig();
+  if (!cfg[id]) cfg[id] = {};
+  cfg[id][key] = key === 'hours' || key === 'days' ? parseInt(val) : val;
+  saveAgentsConfig(cfg);
+}
+
+function _logAgentActivity(icon, msg) {
+  const log = JSON.parse(localStorage.getItem('gd_agents_log') || '[]');
+  log.push({ icon, msg, ts: new Date().toISOString() });
+  if (log.length > 50) log.splice(0, log.length - 50);
+  localStorage.setItem('gd_agents_log', JSON.stringify(log));
+}
+
 // ===== MITARBEITER (STAFF) =====
 function getStaff() {
   try { return JSON.parse(localStorage.getItem('gd_staff') || '[]'); } catch { return []; }
@@ -7780,7 +8129,7 @@ function _persistStaff(s) {
   _syncToCloud({ settings: { ...JSON.parse(localStorage.getItem('gd_settings')||'{}'), staff: s } });
 }
 
-let _selStaffColor = '#8B5CF6';
+let _selStaffColor = '#9D7FEA';
 function selectStaffColor(c) {
   _selStaffColor = c;
   document.querySelectorAll('#staffColorPicker div').forEach(d => {
@@ -7792,7 +8141,7 @@ function selectStaffColor(c) {
 function openStaffModal(id) {
   document.getElementById('editStaffId').value = id || '';
   document.getElementById('staffModalTitle').textContent = id ? 'Mitarbeiter bearbeiten' : 'Mitarbeiter hinzufügen';
-  _selStaffColor = '#8B5CF6';
+  _selStaffColor = '#9D7FEA';
   document.getElementById('staffName').value = '';
   document.getElementById('staffRole').value = '';
   document.getElementById('staffPhone').value = '';
@@ -7804,7 +8153,7 @@ function openStaffModal(id) {
       document.getElementById('staffRole').value  = s.role  || '';
       document.getElementById('staffPhone').value = s.phone || '';
       document.getElementById('staffBookable').checked = s.bookable !== false;
-      _selStaffColor = s.color || '#8B5CF6';
+      _selStaffColor = s.color || '#9D7FEA';
     }
   }
   selectStaffColor(_selStaffColor);
@@ -7873,7 +8222,7 @@ function renderStaffPage() {
     const totalAppts = appts.filter(a => a.staffId === s.id && a.status !== 'cancelled').length;
     return `<div style="background:var(--surface);border:1px solid var(--border-light);border-radius:12px;padding:20px">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-        <div style="width:48px;height:48px;border-radius:50%;background:${s.color||'#8B5CF6'};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:white;flex-shrink:0">${s.initials||'??'}</div>
+        <div style="width:48px;height:48px;border-radius:50%;background:${s.color||'#9D7FEA'};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:white;flex-shrink:0">${s.initials||'??'}</div>
         <div style="flex:1;min-width:0">
           <div style="font-size:14px;font-weight:700;color:var(--text)">${escHtml(s.name)}</div>
           <div style="font-size:12px;color:var(--text-muted)">${escHtml(s.role||'Mitarbeiter')}</div>
@@ -7915,7 +8264,7 @@ window.saveStaff = saveStaff_;
 // ===== LOYALTY POINTS INFO =====
 function getLoyaltyLevel(points) {
   if (points >= 200) return { label: 'Gold VIP 🥇', color: '#F59E0B' };
-  if (points >= 100) return { label: 'Silber ⭐',   color: '#8B5CF6' };
+  if (points >= 100) return { label: 'Silber ⭐',   color: '#9D7FEA' };
   if (points >= 50)  return { label: 'Bronze 🥉',   color: '#10B981' };
   return { label: 'Starter',                         color: '#8888AA' };
 }
@@ -8108,7 +8457,7 @@ async function sendSupportTicket() {
 
 <!-- ===== ONBOARDING WIZARD ===== -->
 <style>
-.ob-svc-active { border-color: var(--primary) !important; background: rgba(139,92,246,.1); color: var(--text); }
+.ob-svc-active { border-color: var(--primary) !important; background: rgba(157,127,234,.1); color: var(--text); }
 .ob-svc-active .ob-circle { border-color: var(--primary); background: var(--primary); color: white; content:'✓'; }
 </style>
 <div id="onboardingOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:2000;align-items:center;justify-content:center;padding:20px">
@@ -8116,7 +8465,7 @@ async function sendSupportTicket() {
 
     <!-- Step indicator -->
     <div style="padding:24px 28px 0;display:flex;align-items:center;justify-content:space-between">
-      <div style="font-size:13px;font-weight:600;background:linear-gradient(135deg,#A78BFA,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Abira Setup</div>
+      <div style="font-size:13px;font-weight:600;background:linear-gradient(135deg,#B09AF0,#C8738C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Abira Setup</div>
       <div style="display:flex;gap:6px">
         <div class="ob-dot ob-dot-1" style="width:8px;height:8px;border-radius:50%;background:var(--primary)"></div>
         <div class="ob-dot ob-dot-2" style="width:8px;height:8px;border-radius:50%;background:var(--border-light)"></div>
@@ -8213,215 +8562,6 @@ async function sendSupportTicket() {
   </div>
 </div>
 
-<!-- ===== PAGE: ANFRAGEN ===== -->
-<script>
-// injected inline — page-anfragen is built dynamically
-(function(){
-  const BACKEND = 'https://glowdesk-backend-production.up.railway.app';
-  let _anfragenData = [];
-  let _activeChatSession = null;
-  let _chatPollInterval = null;
-  let _chatLastTs = 0;
-
-  // Build the page once and inject it
-  const pageDiv = document.createElement('div');
-  pageDiv.className = 'page';
-  pageDiv.id = 'page-anfragen';
-  pageDiv.innerHTML = `
-    <div class="page-header">
-      <div class="page-header-left">
-        <h1>Anfragen</h1>
-        <p>Kontaktanfragen von der Website &amp; Live-Chat</p>
-      </div>
-      <button class="btn btn-ghost btn-sm" onclick="loadAnfragen()">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
-        Aktualisieren
-      </button>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
-      <div class="card" style="padding:20px">
-        <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Neue Anfragen</div>
-        <div id="anfrCount" style="font-size:28px;font-weight:800;color:var(--primary)">—</div>
-      </div>
-      <div class="card" style="padding:20px">
-        <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Live Chats aktiv</div>
-        <div id="anfrChats" style="font-size:28px;font-weight:800;color:#EC4899">—</div>
-      </div>
-    </div>
-    <!-- Tabs -->
-    <div style="display:flex;gap:8px;margin-bottom:16px">
-      <button id="tabAnfragenBtn" class="btn btn-primary btn-sm" onclick="showAnfragenTab('list')">📋 Anfragen</button>
-      <button id="tabChatBtn" class="btn btn-ghost btn-sm" onclick="showAnfragenTab('chat')">💬 Live Chats</button>
-    </div>
-    <!-- LIST TAB -->
-    <div id="anfrListTab">
-      <div class="card">
-        <div id="anfrList" style="display:flex;flex-direction:column;gap:0">
-          <div style="padding:40px;text-align:center;color:var(--text-muted);font-size:14px">Lade Anfragen…</div>
-        </div>
-      </div>
-    </div>
-    <!-- CHAT TAB -->
-    <div id="anfrChatTab" style="display:none">
-      <div style="display:grid;grid-template-columns:280px 1fr;gap:16px;height:520px">
-        <div class="card" style="overflow-y:auto;padding:0">
-          <div id="chatSessionList" style="display:flex;flex-direction:column">
-            <div style="padding:16px;font-size:13px;color:var(--text-muted)">Keine aktiven Chats</div>
-          </div>
-        </div>
-        <div class="card" style="display:flex;flex-direction:column;padding:0;overflow:hidden">
-          <div id="chatPanelHeader" style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px">
-            <div id="chatPanelName" style="font-size:14px;font-weight:700;color:var(--text)">Chat wählen</div>
-          </div>
-          <div id="chatPanelMsgs" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px">
-            <div style="color:var(--text-muted);font-size:13px;text-align:center;margin-top:40px">Wählen Sie einen Chat aus der Liste</div>
-          </div>
-          <div id="chatPanelInput" style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;display:none">
-            <input id="adminChatInput" class="form-input" placeholder="Antwort schreiben…" style="flex:1;font-size:13px" onkeydown="if(event.key==='Enter')sendAdminReply()">
-            <button class="btn btn-primary btn-sm" onclick="sendAdminReply()">Senden</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-  // Insert before the onboarding div
-  const mainContent = document.querySelector('.main-content');
-  if (mainContent) mainContent.appendChild(pageDiv);
-
-  window.showAnfragenTab = function(tab) {
-    document.getElementById('anfrListTab').style.display = tab==='list' ? 'block' : 'none';
-    document.getElementById('anfrChatTab').style.display = tab==='chat' ? 'block' : 'none';
-    document.getElementById('tabAnfragenBtn').className = tab==='list' ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm';
-    document.getElementById('tabChatBtn').className = tab==='chat' ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm';
-    if (tab==='chat') loadChatSessions();
-  };
-
-  window.loadAnfragen = async function() {
-    const token = localStorage.getItem('gd_session_token');
-    if (!token) return;
-    try {
-      const res = await fetch(BACKEND+'/leads', { headers: { Authorization: 'Bearer '+token } });
-      if (!res.ok) return;
-      _anfragenData = await res.json();
-      const newCount = _anfragenData.filter(l=>l.status==='new'||l.status==='chat_active').length;
-      const chatCount = _anfragenData.filter(l=>l.source==='live_chat').length;
-      document.getElementById('anfrCount').textContent = newCount;
-      document.getElementById('anfrChats').textContent = chatCount;
-      if (newCount > 0) {
-        const badge = document.getElementById('anfragenBadge');
-        if (badge) { badge.hidden = false; badge.textContent = newCount; }
-      }
-      renderAnfrList();
-    } catch(e) {}
-  };
-
-  function renderAnfrList() {
-    const el = document.getElementById('anfrList');
-    if (!el) return;
-    if (!_anfragenData.length) { el.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-muted);font-size:14px">Noch keine Anfragen</div>'; return; }
-    el.innerHTML = _anfragenData.map(l => {
-      const statusColor = l.status==='new'?'#EC4899':l.status==='approved'?'#10B981':l.status==='chat_active'?'#8B5CF6':'#9090B8';
-      const statusLabel = l.status==='new'?'Neu':l.status==='approved'?'Freigegeben':l.status==='chat_active'?'Chat aktiv':l.status;
-      const date = l.created_at ? new Date(l.created_at).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
-      return `<div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;transition:background .15s" onmouseenter="this.style.background='var(--surface-2)'" onmouseleave="this.style.background=''">
-        <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(236,72,153,.15));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${l.source==='live_chat'?'💬':'📩'}</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:14px;font-weight:600;color:var(--text)">${l.name||'—'}</div>
-          <div style="font-size:12px;color:var(--text-muted)">${l.salon_name||''} ${l.phone?'· '+l.phone:''}</div>
-          ${l.message?`<div style="font-size:12px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:400px">"${l.message}"</div>`:''}
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
-          <span style="font-size:11px;font-weight:600;color:${statusColor};background:${statusColor}22;padding:3px 8px;border-radius:99px">${statusLabel}</span>
-          <span style="font-size:11px;color:var(--text-muted)">${date}</span>
-        </div>
-        ${l.status!=='approved'?`<button class="btn btn-ghost btn-sm" onclick="approveAnfrage('${l.id}','${l.name||''}','${l.phone||''}')" style="font-size:12px;white-space:nowrap">✅ Account erstellen</button>`:''}
-      </div>`;
-    }).join('');
-  }
-
-  window.approveAnfrage = async function(leadId, name, phone) {
-    if (!confirm(`Account für "${name}" erstellen?`)) return;
-    const token = localStorage.getItem('gd_session_token');
-    try {
-      const res = await fetch(BACKEND+'/leads/'+leadId+'/approve', {
-        method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
-        body: JSON.stringify({ password: Math.random().toString(36).slice(-8) })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        showToast('Account erstellt! Zugangsdaten per WhatsApp an '+phone+' gesendet.','success');
-        loadAnfragen();
-      } else { showToast(data.error||'Fehler','error'); }
-    } catch(e) { showToast('Netzwerkfehler','error'); }
-  };
-
-  window.loadChatSessions = async function() {
-    const token = localStorage.getItem('gd_session_token');
-    try {
-      const res = await fetch(BACKEND+'/leads/chats', { headers: { Authorization: 'Bearer '+token } });
-      const sessions = await res.json();
-      const el = document.getElementById('chatSessionList');
-      if (!sessions.length) { el.innerHTML = '<div style="padding:16px;font-size:13px;color:var(--text-muted)">Keine aktiven Chats</div>'; return; }
-      el.innerHTML = sessions.map(s => `
-        <div onclick="openAdminChat('${s.sessionId}','${(s.name||'Besucher').replace(/'/g,"\\'")}',this)" style="padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s" onmouseenter="this.style.background='var(--surface-2)'" onmouseleave="this.style.background=''">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
-            <span style="font-size:13px;font-weight:600;color:var(--text)">${s.name||'Besucher'}</span>
-            ${s.unread>0?`<span style="background:#EC4899;color:#fff;font-size:10px;padding:2px 7px;border-radius:99px">${s.unread}</span>`:''}
-          </div>
-          <div style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.lastMessage||''}</div>
-        </div>`).join('');
-    } catch(e) {}
-  };
-
-  window.openAdminChat = async function(sessionId, name, el) {
-    _activeChatSession = sessionId;
-    _chatLastTs = 0;
-    document.getElementById('chatPanelName').textContent = name;
-    document.getElementById('chatPanelInput').style.display = 'flex';
-    clearInterval(_chatPollInterval);
-    await renderAdminChatMsgs(sessionId);
-    _chatPollInterval = setInterval(() => renderAdminChatMsgs(_activeChatSession), 5000);
-  };
-
-  async function renderAdminChatMsgs(sessionId) {
-    const token = localStorage.getItem('gd_session_token');
-    try {
-      const res = await fetch(BACKEND+'/leads/chats/'+sessionId, { headers: { Authorization: 'Bearer '+token } });
-      const data = await res.json();
-      const el = document.getElementById('chatPanelMsgs');
-      if (!el || !data.messages) return;
-      el.innerHTML = data.messages.map(m => {
-        const isAdmin = m.role==='admin';
-        return `<div style="max-width:80%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.5;${isAdmin?'align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-bottom-right-radius:4px':'align-self:flex-start;background:var(--surface-2);color:var(--text);border-bottom-left-radius:4px'}">${m.text}</div>`;
-      }).join('');
-      el.scrollTop = el.scrollHeight;
-    } catch(e) {}
-  }
-
-  window.sendAdminReply = async function() {
-    if (!_activeChatSession) return;
-    const input = document.getElementById('adminChatInput');
-    const msg = (input.value||'').trim();
-    if (!msg) return;
-    input.value = '';
-    const token = localStorage.getItem('gd_session_token');
-    try {
-      await fetch(BACKEND+'/leads/chats/'+_activeChatSession+'/reply', {
-        method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
-        body: JSON.stringify({ message: msg })
-      });
-      await renderAdminChatMsgs(_activeChatSession);
-    } catch(e) { showToast('Fehler beim Senden','error'); }
-  };
-
-  // Hook into navigateTo
-  const _origNavigateTo = window.navigateTo;
-  window.navigateTo = function(page) {
-    _origNavigateTo(page);
-    if (page==='anfragen') loadAnfragen();
-  };
-})();
-</script>
 
 <script>
 // ── Onboarding Wizard ─────────────────────────────────────
@@ -8484,9 +8624,9 @@ function obNext(fromStep) {
     // Create default categories from selection
     const existing = JSON.parse(localStorage.getItem('abira_categories') || '[]');
     if (!existing.length) {
-      const cats = [{ id: 'cat_ob', name: 'Dienstleistungen', color: '#8B5CF6', services: Array.from(_obSelectedServices).map(name => ({
+      const cats = [{ id: 'cat_ob', name: 'Dienstleistungen', color: '#9D7FEA', services: Array.from(_obSelectedServices).map(name => ({
         id: 'svc_ob_' + Date.now() + Math.random().toString(36).slice(2,6),
-        name, priceMin: 0, priceMax: 0, duration: 60, color: '#8B5CF6'
+        name, priceMin: 0, priceMax: 0, duration: 60, color: '#9D7FEA'
       }))}];
       localStorage.setItem('abira_categories', JSON.stringify(cats));
       _syncToCloud({ settings: { ...getSettings(), categories: cats } });
